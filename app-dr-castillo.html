@@ -65,34 +65,36 @@
     </section>
   </main>
 
-  <footer class="jc-footer">App #1 Privada — Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029291) · Instalable como PWA/APK</footer>
+  <footer class="jc-footer">App #1 Privada — Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029091) · Instalable como PWA/APK</footer>
 
   <script>
+    const _el = id => document.getElementById(id);
+    const _val = id => (_el(id)?.value || '').trim();
     const saved = localStorage.getItem('jc_api_base');
-    if (saved) document.getElementById('apiBase').value = saved;
-    function getBase(){ return document.getElementById('apiBase').value.trim().replace(/\/+$/, ''); }
+    if (saved && _el('apiBase')) _el('apiBase').value = saved;
+    function getBase(){ return _val('apiBase').replace(/\/+$/, ''); }
     function guardarApi(){
       localStorage.setItem('jc_api_base', getBase());
       fetch(getBase() + '/api/panel-status').then(r => {
-        document.getElementById('connBadge').textContent = r.ok ? 'ONLINE ✅' : 'HTTP ' + r.status;
-      }).catch(() => { document.getElementById('connBadge').textContent = 'Sin enlace (revisa Wi-Fi/Túnel)'; });
+        if (_el('connBadge')) _el('connBadge').textContent = r.ok ? 'ONLINE ✅' : 'HTTP ' + r.status;
+      }).catch(() => { if (_el('connBadge')) _el('connBadge').textContent = 'Sin enlace (revisa Wi-Fi/Túnel)'; });
     }
     function verTab(id, btn){
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      btn.classList.add('active');
+      _el('tab-' + id)?.classList.add('active');
+      btn?.classList.add('active');
     }
     async function guardarInforme(){
       const payload = {
-        codAtencion: document.getElementById('codAtencion').value.trim(),
-        paciente: document.getElementById('paciente').value.trim(),
-        clinica: document.getElementById('clinica').value.trim(),
-        especimen: document.getElementById('especimen').value.trim(),
-        macroDesc: document.getElementById('macroDesc').value.trim(),
-        microDesc: document.getElementById('microDesc').value.trim(),
-        diagnostico: document.getElementById('diagnostico').value.trim(),
-        doctor: 'DR. JOSEPH C. CASTILLO CUENCA (CMP 56435 / RNE 029291)'
+        codAtencion: _val('codAtencion'),
+        paciente: _val('paciente'),
+        clinica: _val('clinica'),
+        especimen: _val('especimen'),
+        macroDesc: _val('macroDesc'),
+        microDesc: _val('microDesc'),
+        diagnostico: _val('diagnostico'),
+        doctor: 'DR. JOSEPH C. CASTILLO CUENCA (CMP 56435 / RNE 029091)'
       };
       if (!payload.codAtencion) { document.getElementById('resInforme').textContent = 'Ingrese el Código de Atención.'; return; }
       document.getElementById('resInforme').textContent = 'Guardando en PC1 Master...';
@@ -102,7 +104,7 @@
       } catch(e){ document.getElementById('resInforme').textContent = 'Error de conexión con ' + getBase() + ': ' + e.message; }
     }
     async function cargarInforme(){
-      const cod = document.getElementById('codAtencion').value.trim();
+      const cod = (document.getElementById('codAtencion')?.value || '').trim();
       if (!cod) return;
       try {
         const r = await fetch(getBase() + '/api/pacientes-recientes');
@@ -110,12 +112,12 @@
         const lista = d.pacientes || [];
         const item = lista.find(p => String(p.codAtencion||p.cod_atencion||'').toLowerCase().includes(cod.toLowerCase()) || String(p.dni||'').includes(cod));
         if (item){
-          document.getElementById('paciente').value = item.paciente || '';
-          document.getElementById('clinica').value = item.clinica || '';
-          document.getElementById('especimen').value = item.especimen || '';
-          document.getElementById('macroDesc').value = item.macroDesc || '';
-          document.getElementById('microDesc').value = item.microDesc || '';
-          document.getElementById('diagnostico').value = item.diagnostico || '';
+          const _el_paciente=document.getElementById('paciente'); if(_el_paciente) _el_paciente.value = item.paciente || '';
+          const _el_clinica=document.getElementById('clinica'); if(_el_clinica) _el_clinica.value = item.clinica || '';
+          const _el_especimen=document.getElementById('especimen'); if(_el_especimen) _el_especimen.value = item.especimen || '';
+          const _el_macroDesc=document.getElementById('macroDesc'); if(_el_macroDesc) _el_macroDesc.value = item.macroDesc || '';
+          const _el_microDesc=document.getElementById('microDesc'); if(_el_microDesc) _el_microDesc.value = item.microDesc || '';
+          const _el_diagnostico=document.getElementById('diagnostico'); if(_el_diagnostico) _el_diagnostico.value = item.diagnostico || '';
           document.getElementById('resInforme').textContent = 'Informe ' + cod + ' cargado.';
         } else { document.getElementById('resInforme').textContent = 'No encontrado: ' + cod; }
       } catch(e){ document.getElementById('resInforme').textContent = 'Error: ' + e.message; }
