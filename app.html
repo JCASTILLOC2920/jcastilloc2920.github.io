@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>JC PATH LAB • Consola Colmena Móvil</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="css/all.min.css">
 <style>
 :root{--bg:#0b1120;--card:#151f32;--border:#263554;--cyan:#38bdf8;--green:#10b981;--blue:#2563eb;--text:#f8fafc;--muted:#94a3b8;}
@@ -122,7 +122,7 @@ nav.bottom-nav{background:#ffffff;border-top:1px solid #cbd5e1;display:flex;just
         <span id="badge360" style="background:var(--blue);color:#fff;padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;">26Q-395</span>
       </div>
       <div style="height:190px;background:#090d16;border:1px solid #334155;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-        <img id="img360" src="icon-512.png" onerror="this.src='icon-192.png'" style="max-height:86%;max-width:86%;transition:transform 0.08s linear;">
+        <img id="img360" src="favicon.png" onerror="this.src='favicon.png'" style="max-height:86%;max-width:86%;transition:transform 0.08s linear;">
         <button onclick="verPin3d(1)" style="position:absolute;top:56%;left:54%;width:24px;height:24px;border-radius:50%;background:#10b981;color:#fff;border:2px solid #fff;font-weight:900;font-size:0.7rem;cursor:pointer;">1</button>
         <button onclick="verPin3d(2)" style="position:absolute;top:62%;left:32%;width:24px;height:24px;border-radius:50%;background:#ef4444;color:#fff;border:2px solid #fff;font-weight:900;font-size:0.7rem;cursor:pointer;">2</button>
         <button onclick="verPin3d(3)" style="position:absolute;top:30%;left:45%;width:24px;height:24px;border-radius:50%;background:#38bdf8;color:#fff;border:2px solid #fff;font-weight:900;font-size:0.7rem;cursor:pointer;">3</button>
@@ -238,8 +238,7 @@ async function enviarChatMovil() {
     });
     if (r.ok) {
       const d = await r.json();
-      const resp = (d.respuesta || 'Orden procesada por Consola Colmena.').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/
-/g, '<br>');
+      const resp = (d.respuesta || 'Orden procesada por Consola Colmena.').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
       agregarMensaje(resp, 'bot');
       hablarMovil(d.respuesta || 'Listo doctor.');
       if (d.accion && d.accion.tipo === 'CREAR_REGISTRO' && d.accion.datos) {
@@ -321,7 +320,7 @@ function filtrarInformesMovil(qRaw='') {
     const med = p.medSolicitante || 'Dr. Solicitante';
     const clin = p.clinica || 'Sede Central';
     const imgU = (p.img01 || '').replace(/'/g, '');
-    const waMsg = encodeURIComponent(`*JC PATH LAB - DR. JOSÉ CASTILLO*
+    const waMsg = encodeURIComponent(`*JC PATH LAB - DR. JOSEHP CHRISTOPHER CASTILLO CUENCA*
 Informe *${c}* (${nom}) listo para entrega.`);
     return `<div class="p-card">
       <div class="p-top"><div class="p-name">${nom}<span class="p-age">${edad}</span></div><span class="p-status ${isF?'ok':'pend'}"><i class="fa-solid ${isF?'fa-circle-check':'fa-clock'}"></i> ${isF?'Listo para Imprimir':'En Proceso'}</span></div>

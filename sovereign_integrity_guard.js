@@ -1,7 +1,7 @@
 // sovereign_integrity_guard.js
 // ============================================================================
 // JC PATH LAB - PROTOCOLO DE INMUTABILIDAD Y BLINDAJE MATEMÁTICO ANTI-REGRESIÓN
-// Director General y Patólogo Principal: Dr. José Castillo
+// Director General y Patólogo Principal: Dr. Josehp Christopher Castillo Cuenca
 // Directiva Suprema: 100% Offline Soberano • Cero Alucinaciones • Cero Pérdida de Datos
 // Fundamento Matemático: Retículo de Información Monótona (Information Lattice Monotonicity)
 // ============================================================================

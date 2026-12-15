@@ -2,7 +2,7 @@
  * LA COLMENA SOBERANA - JC PATH LAB
  * MÓDULO DE VISIÓN IA PARA MACROSCOPÍA PATOLÓGICA (NORMAS CAP/OMS)
  * Integrado con CORTANA Super-Cerebro (Puerto 8010) y Clúster LAN
- * Mando Supremo: Dr. José Castillo
+ * Mando Supremo: Dr. Josehp Christopher Castillo Cuenca
  */
 
 (function() {

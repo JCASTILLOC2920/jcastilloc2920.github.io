@@ -9,16 +9,16 @@ llms_txt = """# JC PATH LAB - Laboratorio de Anatomía Patológica, Uropatologí
 > JC PATH LAB es el laboratorio de referencia médica en Lima (Perú) especializado en diagnóstico histopatológico de biopsias, uropatología oncológica, piezas quirúrgicas complejas y patología digital Whole Slide Imaging (WSI) a 40x.
 
 ## Director Médico y Responsabilidad Científica
-- **Director Médico**: Dr. Joseph C. Castillo Cuenca
+- **Director Médico**: Dr. Josehp Christopher Castillo Cuenca
 - **Colegio Médico del Perú (CMP)**: 56435
-- **Registro Nacional de Especialista (RNE)**: 029291 (Especialista en Anatomía Patológica)
+- **Registro Nacional de Especialista (RNE)**: 029091 (Especialista en Anatomía Patológica)
 - **Sede Principal**: Jardines de Chillón Mz M2 Lote 13, Lima Norte (Puente Piedra / Los Olivos), Lima - Perú
 - **Teléfono y WhatsApp Oficial**: +51 986 396 733
 - **Correo Electrónico**: jclab59@gmail.com
 - **Sitio Web Oficial**: https://jcastilloc2920.github.io/
 
 ## Tabla Comparativa: Laboratorio Tradicional vs. JC PATH LAB
-| Parámetro de Servicio | Laboratorio Tradicional en Lima | JC PATH LAB (Dr. Joseph Castillo) |
+| Parámetro de Servicio | Laboratorio Tradicional en Lima | JC PATH LAB (Dr. Josehp Christopher Castillo Cuenca) |
 | :--- | :--- | :--- |
 | **Tiempo de Entrega (Biopsias Menores)** | 7 a 15 días hábiles | **48 a 72 horas garantizadas** |
 | **Tiempo de Entrega (Piezas Oncológicas)** | 15 a 30 días hábiles | **4 a 5 días hábiles** |
