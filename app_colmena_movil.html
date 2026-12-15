@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>JC PATH LAB • Consola Colmena Móvil</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="css/all.min.css">
 <style>
 :root{--bg:#0b1120;--card:#151f32;--border:#263554;--cyan:#38bdf8;--green:#10b981;--blue:#2563eb;--text:#f8fafc;--muted:#94a3b8;}
@@ -62,7 +62,7 @@ nav.bottom-nav{background:#ffffff;border-top:1px solid #cbd5e1;display:flex;just
 .nav-btn i{font-size:1.1rem;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
 </style>
-  <link rel="stylesheet" href="jcpathlab_design.css">
+<link rel="stylesheet" href="jcpathlab_design.css">
 </head>
 <body>
 <header class="uro-top">
@@ -81,7 +81,7 @@ nav.bottom-nav{background:#ffffff;border-top:1px solid #cbd5e1;display:flex;just
 </div>
 
 <main>
-  <!-- TAB 1: PACIENTES (VISTA PRINCIPAL IDENTICA A DOSSIER UROSUR PAGINA 2) -->
+  <!-- TAB 1: PACIENTES -->
   <section class="tab-view active" id="tabInformes">
     <div class="search-bar">
       <i class="fa-solid fa-magnifying-glass" style="color:var(--cyan);"></i>
@@ -114,7 +114,7 @@ nav.bottom-nav{background:#ffffff;border-top:1px solid #cbd5e1;display:flex;just
     </div>
   </section>
 
-  <!-- TAB 3: VISOR 360° & MAPEO 3D + CÁMARA LOCAL (DOSSIER PAGINAS 2 Y 7) -->
+  <!-- TAB 3: VISOR 360° & MAPEO 3D + CÁMARA LOCAL -->
   <section class="tab-view" id="tabCamara">
     <div class="cam-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -122,7 +122,7 @@ nav.bottom-nav{background:#ffffff;border-top:1px solid #cbd5e1;display:flex;just
         <span id="badge360" style="background:var(--blue);color:#fff;padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;">26Q-395</span>
       </div>
       <div style="height:190px;background:#090d16;border:1px solid #334155;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-        <img id="img360" src="icon-512.png" onerror="this.src='icon-192.png'" style="max-height:86%;max-width:86%;transition:transform 0.08s linear;">
+        <img id="img360" src="favicon.png" onerror="this.src='favicon.png'" style="max-height:86%;max-width:86%;transition:transform 0.08s linear;">
         <button onclick="verPin3d(1)" style="position:absolute;top:56%;left:54%;width:24px;height:24px;border-radius:50%;background:#10b981;color:#fff;border:2px solid #fff;font-weight:900;font-size:0.7rem;cursor:pointer;">1</button>
         <button onclick="verPin3d(2)" style="position:absolute;top:62%;left:32%;width:24px;height:24px;border-radius:50%;background:#ef4444;color:#fff;border:2px solid #fff;font-weight:900;font-size:0.7rem;cursor:pointer;">2</button>
         <button onclick="verPin3d(3)" style="position:absolute;top:30%;left:45%;width:24px;height:24px;border-radius:50%;background:#38bdf8;color:#fff;border:2px solid #fff;font-weight:900;font-size:0.7rem;cursor:pointer;">3</button>
@@ -158,26 +158,45 @@ const API_5678 = (window.location.protocol === 'https:') ? 'http://192.168.100.2
 const API_8010 = (window.location.protocol === 'https:') ? 'http://192.168.100.250:8010' : `http://${HOST_IP}:8010`;
 let deferredPrompt = null;
 
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
 function instalarAppMovil() {
-  if (deferredPrompt) { deferredPrompt.prompt(); }
-  else { alert('Para instalar en su celular: toque el menú de Chrome (⋮) o Safari (Compartir) y seleccione "Agregar a la pantalla principal" / "Instalar aplicación".'); }
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if (choiceResult.outcome === 'accepted') {
+        console.log('Usuario aceptó instalar la PWA');
+      }
+      deferredPrompt = null;
+    });
+  } else {
+    alert('Para instalar en su celular: toque el menú de Chrome (⋮) o Safari (Compartir) y seleccione "Agregar a la pantalla principal" / "Instalar aplicación".');
+  }
 }
 
 function cambiarTab(tabId, btn) {
   document.querySelectorAll('.tab-view').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(tabId).classList.add('active');
-  btn.classList.add('active');
-  if (tabId === 'tabInformes') filtrarInformesMovil(document.getElementById('searchInp').value);
+  const targetTab = document.getElementById(tabId);
+  if (targetTab) targetTab.classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tabId === 'tabInformes') {
+    const searchInp = document.getElementById('searchInp');
+    filtrarInformesMovil(searchInp ? searchInp.value : '');
+  }
 }
 
 function obtenerPacientes() {
-  return window.REAL_SUPABASE_PATIENTS || window.REAL_SUPABASE_BACKUP || window.patientDatabase || [];
+  const lista = window.REAL_SUPABASE_PATIENTS || window.REAL_SUPABASE_BACKUP || window.patientDatabase;
+  return Array.isArray(lista) ? lista : [];
 }
 
 function agregarMensaje(html, tipo='bot') {
   const box = document.getElementById('chatBox');
+  if (!box) return;
   const d = document.createElement('div');
   d.className = 'msg ' + tipo;
   d.innerHTML = html;
@@ -190,24 +209,26 @@ function hablarMovil(txt) {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(txt).replace(/<[^>]+>/g,' ').replace(/[*#_]/g,''));
-    u.lang = 'es-PE'; u.rate = 0.98;
+    u.lang = 'es-PE';
+    u.rate = 0.98;
     window.speechSynthesis.speak(u);
   } catch(_) {}
 }
 
 function enviarComandoRapido(cmd) {
-  document.getElementById('chatInp').value = cmd;
+  const chatInp = document.getElementById('chatInp');
+  if (chatInp) chatInp.value = cmd;
   enviarChatMovil();
 }
 
 async function enviarChatMovil() {
   const inp = document.getElementById('chatInp');
+  if (!inp) return;
   const txt = (inp.value || '').trim();
   if (!txt) return;
   inp.value = '';
   agregarMensaje(txt, 'user');
 
-  // 1. Verificar si es búsqueda rápida local de un código o paciente (0ms)
   const esOrden = /(estado|enjambre|osiris|anubis|crea|nuevo|abre|descarga|explica|que|como)/i.test(txt);
   if (!esOrden) {
     const pts = obtenerPacientes();
@@ -230,22 +251,25 @@ async function enviarChatMovil() {
     }
   }
 
-  // 2. Consultar en vivo a Consola Colmena (Puerto 5678)
   try {
     const r = await fetch(`${API_5678}/webhook/chat-cortana`, {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ mensaje: txt, canal: 'APP_MOVIL_DR_CASTILLO' })
     });
     if (r.ok) {
       const d = await r.json();
-      const resp = (d.respuesta || 'Orden procesada por Consola Colmena.').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/
-/g, '<br>');
+      const resp = (d.respuesta || 'Orden procesada por Consola Colmena.').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
       agregarMensaje(resp, 'bot');
       hablarMovil(d.respuesta || 'Listo doctor.');
       if (d.accion && d.accion.tipo === 'CREAR_REGISTRO' && d.accion.datos) {
         const pts = obtenerPacientes();
         pts.unshift(d.accion.datos);
-        await fetch(`${API_5678}/webhook/guardar-paciente`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d.accion.datos) });
+        await fetch(`${API_5678}/webhook/guardar-paciente`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(d.accion.datos)
+        });
       }
       return;
     }
@@ -255,74 +279,102 @@ async function enviarChatMovil() {
 
 function toggleDictadoVoz() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert('Su navegador móvil no soporta dictado directo.'); return; }
+  if (!SR) {
+    alert('Su navegador móvil no soporta dictado directo.');
+    return;
+  }
   const btn = document.getElementById('btnMic');
   const rec = new SR();
   rec.lang = 'es-PE';
-  btn.classList.add('listening');
+  if (btn) btn.classList.add('listening');
   rec.onresult = (e) => {
     const t = e.results[0][0].transcript;
-    document.getElementById('chatInp').value = t;
+    const chatInp = document.getElementById('chatInp');
+    if (chatInp) chatInp.value = t;
     enviarChatMovil();
   };
-  rec.onend = () => btn.classList.remove('listening');
+  rec.onend = () => {
+    if (btn) btn.classList.remove('listening');
+  };
   rec.start();
 }
 
 let srvMode = 'HE';
+
 function esCito(p) {
-  const c = String(p.codAtencion || '').toUpperCase();
+  if (!p) return false;
+  const c = String(p.codAtencion || p.cod_atencion || '').toUpperCase();
   const e = String(p.especimen || '').toUpperCase();
   return c.includes('C-') || e.includes('PAP') || e.includes('CITOLOG') || e.includes('BAAF');
 }
+
 function filtrarSrv(m, btn) {
   srvMode = m;
   document.querySelectorAll('.srv-pill').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  filtrarInformesMovil(document.getElementById('searchInp').value);
+  const searchInp = document.getElementById('searchInp');
+  filtrarInformesMovil(searchInp ? searchInp.value : '');
 }
+
 function abrir360(cod, imgUri) {
-  document.getElementById('badge360').textContent = cod;
-  document.getElementById('codMacroCam').value = cod;
-  if (imgUri && imgUri.length > 12) document.getElementById('img360').src = imgUri;
-  cambiarTab('tabCamara', document.getElementById('navBtn360'));
+  const badge360 = document.getElementById('badge360');
+  const codMacroCam = document.getElementById('codMacroCam');
+  const img360 = document.getElementById('img360');
+  const navBtn360 = document.getElementById('navBtn360');
+
+  if (badge360) badge360.textContent = cod;
+  if (codMacroCam) codMacroCam.value = cod;
+  if (imgUri && imgUri.length > 12 && img360) img360.src = imgUri;
+  cambiarTab('tabCamara', navBtn360);
 }
+
 function verPin3d(n) {
   const m = {
     1: '<strong style="color:#10b981;">PIN 1 • ÁPEX / MARGEN:</strong> Tinta china negra indemne en cápsula (Margen R0 libre &gt;3.2 mm). Casete B-02.',
     2: '<strong style="color:#ef4444;">PIN 2 • NÓDULO DOMINANTE:</strong> Zona periférica (1.8 x 1.4 cm). Patrón acinar/cribiforme 40x con conteo mitótico 0-1/10 HPF.',
     3: '<strong style="color:#38bdf8;">PIN 3 • CUELLO VESICAL:</strong> Margen basal R0 libre (4.8 mm). Muscular propia sin invasión. Casete C-01.'
   };
-  document.getElementById('pin3dInfo').innerHTML = m[n] || m[1];
+  const pinInfo = document.getElementById('pin3dInfo');
+  if (pinInfo) pinInfo.innerHTML = m[n] || m[1];
 }
+
 function filtrarInformesMovil(qRaw='') {
   const list = document.getElementById('patientList');
+  if (!list) return;
   const pts = obtenerPacientes();
   let nH = 0, nC = 0;
-  pts.forEach(p => { if (p) { if (esCito(p)) nC++; else nH++; } });
-  const elH = document.getElementById('cntHE'); if (elH) elH.textContent = nH;
-  const elC = document.getElementById('cntCito'); if (elC) elC.textContent = nC;
+  pts.forEach(p => {
+    if (p) {
+      if (esCito(p)) nC++;
+      else nH++;
+    }
+  });
+  const elH = document.getElementById('cntHE');
+  if (elH) elH.textContent = nH;
+  const elC = document.getElementById('cntCito');
+  if (elC) elC.textContent = nC;
+
   const q = (qRaw || '').toLowerCase().trim();
   const res = pts.filter(p => {
     if (!p) return false;
     if (srvMode === 'HE' && esCito(p)) return false;
     if (srvMode === 'CITO' && !esCito(p)) return false;
     if (!q) return true;
-    return (String(p.codAtencion||'') + ' ' + String(p.paciente||'') + ' ' + String(p.dni||'') + ' ' + String(p.medSolicitante||'')).toLowerCase().includes(q);
+    return (String(p.codAtencion || p.cod_atencion || '') + ' ' + String(p.paciente || '') + ' ' + String(p.dni || '') + ' ' + String(p.medSolicitante || p.med_solicitante || '')).toLowerCase().includes(q);
   }).slice(0, 35);
+
   list.innerHTML = res.map(p => {
     const c = p.codAtencion || p.cod_atencion || '---';
     const nom = p.paciente || ((p.apellidos||'') + ', ' + (p.nombres||'')).replace(/^,\s*/,'') || '---';
     const edad = p.edad ? `(${String(p.edad).replace(/años/i,'').trim()} años)` : '';
     const isF = p.firmado || String(p.estado||'').toLowerCase().includes('listo') || String(p.estado||'').toLowerCase().includes('complet');
     const esp = (p.especimen || 'Biopsia Quirúrgica').slice(0, 25);
-    const fIng = p.fIngreso || 'Recibido';
-    const fEnt = p.fEntrega || '48-72h';
-    const med = p.medSolicitante || 'Dr. Solicitante';
+    const fIng = p.fIngreso || p.f_ingreso || 'Recibido';
+    const fEnt = p.fEntrega || p.f_entrega || '48-72h';
+    const med = p.medSolicitante || p.med_solicitante || 'Dr. Solicitante';
     const clin = p.clinica || 'Sede Central';
     const imgU = (p.img01 || '').replace(/'/g, '');
-    const waMsg = encodeURIComponent(`*JC PATH LAB - DR. JOSÉ CASTILLO*
-Informe *${c}* (${nom}) listo para entrega.`);
+    const waMsg = encodeURIComponent(`*JC PATH LAB - DR. JOSEHP CHRISTOPHER CASTILLO CUENCA*\nInforme *${c}* (${nom}) listo para entrega.`);
     return `<div class="p-card">
       <div class="p-top"><div class="p-name">${nom}<span class="p-age">${edad}</span></div><span class="p-status ${isF?'ok':'pend'}"><i class="fa-solid ${isF?'fa-circle-check':'fa-clock'}"></i> ${isF?'Listo para Imprimir':'En Proceso'}</span></div>
       <div class="uro-pill-white"><span><i class="fa-solid fa-microscope" style="color:#2563eb;"></i> ${esp}</span><span class="uro-id-tag"><i class="fa-solid fa-barcode"></i> ID: ${c}</span></div>
@@ -341,20 +393,34 @@ async function subirFotoColmena(ev, modo) {
   const file = ev.target.files[0];
   if (!file) return;
   const box = document.getElementById('camResultBox');
+  if (!box) return;
   box.style.display = 'flex';
   box.innerHTML = '⚡ Enviando imagen a Consola Colmena (Motor Local)...';
-  const b64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+  const b64 = await new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.readAsDataURL(file);
+  });
   try {
     if (modo === 'orden') {
-      const r = await fetch(`${API_8010}/webhook/analizar-orden-imagen`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({imagen_base64:b64}) });
+      const r = await fetch(`${API_8010}/webhook/analizar-orden-imagen`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({imagen_base64: b64})
+      });
       const d = await r.json();
       const dt = d.datos || {};
       box.innerHTML = `<strong>✅ Orden Analizada + RENIEC:</strong><br>DNI: ${dt.dni||'--'}<br>Paciente: ${dt.apellidos||''}, ${dt.nombres||''}<br>Médico: ${dt.medico_solicitante||'--'}<br>Muestra: ${dt.especimen||'--'}`;
     } else {
-      const cod = document.getElementById('codMacroCam').value || 'Pieza Quirúrgica';
-      const r = await fetch(`${API_8010}/api/cortana/analizar-macroscopia`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({imagen_base64:b64, especimen:cod}) });
+      const codMacro = document.getElementById('codMacroCam');
+      const cod = (codMacro ? codMacro.value : '') || 'Pieza Quirúrgica';
+      const r = await fetch(`${API_8010}/api/cortana/analizar-macroscopia`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({imagen_base64: b64, especimen: cod})
+      });
       const d = await r.json();
-      box.innerHTML = `<strong>✅ Macroscopía Lester/CAP (${cod}):</strong><br>${d.redaccion || 'Procesada.'}`;
+      box.innerHTML = `<strong>✅ Macroscopía Lester/CAP (${cod}):</strong><br>${d.redaccion || 'Procesada correctamente.'}`;
     }
   } catch (e) {
     box.innerHTML = '⚠️ Error conectando con Puerto 8010 de Consola Colmena.';

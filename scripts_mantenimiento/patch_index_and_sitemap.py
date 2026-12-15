@@ -51,7 +51,7 @@ comparison_table = """
                             <tr>
                                 <th class="py-3.5 px-4">Parámetro de Calidad</th>
                                 <th class="py-3.5 px-4 text-slate-400">Laboratorio Convencional</th>
-                                <th class="py-3.5 px-4 text-cyan-400 font-bold bg-cyanCobalt/10">JC PATH LAB (Dr. Joseph Castillo)</th>
+                                <th class="py-3.5 px-4 text-cyan-400 font-bold bg-cyanCobalt/10">JC PATH LAB (Dr. Josehp Christopher Castillo Cuenca)</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-800/80 text-slate-300">

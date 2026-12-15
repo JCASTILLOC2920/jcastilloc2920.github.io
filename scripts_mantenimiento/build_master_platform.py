@@ -9,9 +9,9 @@ html_content = """<!DOCTYPE html>
     <title>JC PATH LAB | Laboratorio de Anatomía Patológica, Biopsias y Patología Digital en Lima</title>
     
     <!-- SEO Meta Tags Supremos -->
-    <meta name="description" content="Laboratorio de Anatomía Patológica y Uropatología en Lima dirigido por el Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029291). Biopsias gástricas, próstata, piezas oncológicas, patología digital WSI, morfometría IA a 40x y entrega en 48-72h. Cobertura en todo el Perú.">
-    <meta name="keywords" content="laboratorio anatomia patologica lima, biopsias lima, uropatologia, patologia digital WSI, patologo lima norte, biopsia prostata tru-cut, papanicolaou lima, biopsia gastrica, doctor joseph castillo cuenca, jc path lab">
-    <meta name="author" content="Dr. Joseph C. Castillo Cuenca">
+    <meta name="description" content="Laboratorio de Anatomía Patológica y Uropatología en Lima dirigido por el Dr. Josehp Christopher Castillo Cuenca (CMP 56435 / RNE 029091). Biopsias gástricas, próstata, piezas oncológicas, patología digital WSI, morfometría IA a 40x y entrega en 48-72h. Cobertura en todo el Perú.">
+    <meta name="keywords" content="laboratorio anatomia patologica lima, biopsias lima, uropatologia, patologia digital WSI, patologo lima norte, biopsia prostata tru-cut, papanicolaou lima, biopsia gastrica, doctor josehp castillo cuenca, jc path lab">
+    <meta name="author" content="Dr. Josehp Christopher Castillo Cuenca">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://jcastilloc2920.github.io/">
 
@@ -93,7 +93,7 @@ html_content = """<!DOCTYPE html>
         {
           "@type": "Physician",
           "@id": "https://jcastilloc2920.github.io/#director",
-          "name": "Dr. Joseph C. Castillo Cuenca",
+          "name": "Dr. Josehp Christopher Castillo Cuenca",
           "jobTitle": "Director Médico y Médico Especialista en Anatomía Patológica",
           "medicalSpecialty": "Pathology",
           "identifier": [
@@ -105,7 +105,7 @@ html_content = """<!DOCTYPE html>
             {
               "@type": "PropertyValue",
               "name": "RNE",
-              "value": "029291"
+              "value": "029091"
             }
           ],
           "worksFor": {
@@ -159,7 +159,7 @@ html_content = """<!DOCTYPE html>
                             Servidor WSI Online
                         </span>
                     </div>
-                    <p class="text-[10px] text-slate-400 font-medium tracking-wide">ANATOMÍA PATOLÓGICA &bull; CMP 56435 / RNE 029291</p>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-wide">ANATOMÍA PATOLÓGICA &bull; CMP 56435 / RNE 029091</p>
                 </div>
             </a>
 
@@ -203,7 +203,7 @@ html_content = """<!DOCTYPE html>
             </h1>
             
             <p class="mt-6 text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-                Dirigido por el <strong class="text-white font-semibold">Dr. Joseph C. Castillo Cuenca</strong> (CMP 56435 / RNE 029291). Brindamos certeza médica con tecnología Whole Slide Imaging (WSI), análisis morfométrico a 40x y trazabilidad quirúrgica total.
+                Dirigido por el <strong class="text-white font-semibold">Dr. Josehp Christopher Castillo Cuenca</strong> (CMP 56435 / RNE 029091). Brindamos certeza médica con tecnología Whole Slide Imaging (WSI), análisis morfométrico a 40x y trazabilidad quirúrgica total.
             </p>
 
             <!-- CONMUTADOR INTERACTIVO HERO (El Gancho Principal) -->
@@ -436,7 +436,7 @@ html_content = """<!DOCTYPE html>
                                     <i class="fa-solid fa-file-pdf text-red-400 text-base"></i>
                                     <div class="text-[10px]">
                                         <strong class="block text-white">Informe_26Q_387.pdf</strong>
-                                        <span class="text-slate-400 text-[8px]">Firmado Dr. Joseph Castillo</span>
+                                        <span class="text-slate-400 text-[8px]">Firmado Dr. Josehp Christopher Castillo Cuenca</span>
                                     </div>
                                 </div>
                             </div>
@@ -456,7 +456,7 @@ html_content = """<!DOCTYPE html>
                     <span class="text-xs font-bold text-cyan-400 uppercase tracking-wide">EJE 01 &bull; Gestión Móvil</span>
                     <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Despacho Digital Automatizado & Visor Macroscópico 360°</h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Apenas el Dr. Joseph Castillo firma digitalmente el informe histopatológico, nuestro sincronizador despacha el informe en alta resolución directamente al teléfono del cirujano y de la clínica colaboradora.
+                        Apenas el Dr. Josehp Christopher Castillo Cuenca firma digitalmente el informe histopatológico, nuestro sincronizador despacha el informe en alta resolución directamente al teléfono del cirujano y de la clínica colaboradora.
                     </p>
                     <div class="grid grid-cols-2 gap-4 pt-2">
                         <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/60">
@@ -597,14 +597,14 @@ html_content = """<!DOCTYPE html>
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="glass-panel rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row gap-8 items-center">
                 <div class="w-36 h-36 rounded-2xl overflow-hidden border-2 border-cyanCobalt shadow-xl flex-shrink-0">
-                    <img src="assets/fotos_hd/ofcinaprincipal1.jpg" onerror="this.src='OFCINAPRINCIPAL1.jpg'" alt="Dr. Joseph C. Castillo Cuenca" class="w-full h-full object-cover">
+                    <img src="assets/fotos_hd/ofcinaprincipal1.jpg" onerror="this.src='OFCINAPRINCIPAL1.jpg'" alt="Dr. Josehp Christopher Castillo Cuenca" class="w-full h-full object-cover">
                 </div>
                 <div class="space-y-3 text-center md:text-left flex-1">
                     <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Dirección Médica Científica</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Dr. Joseph C. Castillo Cuenca</h2>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Dr. Josehp Christopher Castillo Cuenca</h2>
                     <div class="flex flex-wrap gap-3 justify-center md:justify-start text-xs font-mono text-slate-300">
                         <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700">CMP: <strong>56435</strong></span>
-                        <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700">RNE: <strong>029291</strong> (Anatomía Patológica)</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700">RNE: <strong>029091</strong> (Anatomía Patológica)</span>
                     </div>
                     <p class="text-sm text-slate-300 leading-relaxed pt-1">
                         Especialista con dedicación exclusiva al diagnóstico anatomopatológico, uropatología oncológica y patología digital. Líder en la implementación de la primera estación Whole Slide Imaging y copiloto de morfometría algorítmica en Lima Norte.
@@ -682,7 +682,7 @@ html_content = """<!DOCTYPE html>
                     Especialistas en Anatomía Patológica, Uropatología y Diagnóstico Digital WSI. Máxima certeza diagnóstica en Lima y todo el Perú.
                 </p>
                 <div class="text-[11px] text-slate-500">
-                    CMP 56435 &bull; RNE 029291
+                    CMP 56435 &bull; RNE 029091
                 </div>
             </div>
 
@@ -723,7 +723,7 @@ html_content = """<!DOCTYPE html>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-900 text-center text-[11px] text-slate-500">
-            &copy; 2026 JC PATH LAB. Todos los derechos reservados. Dirigido por el Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029291).
+            &copy; 2026 JC PATH LAB. Todos los derechos reservados. Dirigido por el Dr. Josehp Christopher Castillo Cuenca (CMP 56435 / RNE 029091).
         </div>
     </footer>
 
@@ -904,7 +904,7 @@ html_content = """<!DOCTYPE html>
                 // Respaldo WhatsApp Inteligente
                 appendMessage('bot', `
                     <strong>Atención Médica Directa:</strong><br>
-                    Para cotizaciones inmediatas o consultas sobre tu orden médica, contáctate directamente con el Dr. Joseph Castillo en WhatsApp:
+                    Para cotizaciones inmediatas o consultas sobre tu orden médica, contáctate directamente con el Dr. Josehp Christopher Castillo Cuenca en WhatsApp:
                     <a href="https://wa.me/51986396733?text=${encodeURIComponent('Hola Dr. Castillo, tengo la siguiente consulta: ' + mensajeUsuario)}" target="_blank" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] block text-center">
                         <i class="fa-brands fa-whatsapp"></i> Continuar por WhatsApp (+51 986 396 733)
                     </a>

@@ -13,9 +13,9 @@ def get_html_content():
     <title>JC PATH LAB | Laboratorio de Anatomía Patológica, Biopsias y Patología Digital WSI 40x en Lima</title>
     
     <!-- SEO Meta Tags Supremos -->
-    <meta name="description" content="Laboratorio de Anatomía Patológica y Uropatología en Lima dirigido por el Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029291). Biopsias gástricas, próstata Tru-Cut, piezas oncológicas, patología digital WSI 40x, simulador ImmunoQuery y entrega en 48-72h. Cobertura en todo el Perú.">
-    <meta name="keywords" content="laboratorio anatomia patologica lima, biopsias lima, uropatologia, patologia digital WSI, immunoquery, patologo lima norte, biopsia prostata tru-cut, papanicolaou lima, biopsia gastrica, doctor joseph castillo cuenca, jc path lab">
-    <meta name="author" content="Dr. Joseph C. Castillo Cuenca">
+    <meta name="description" content="Laboratorio de Anatomía Patológica y Uropatología en Lima dirigido por el Dr. Josehp Christopher Castillo Cuenca (CMP 56435 / RNE 029091). Biopsias gástricas, próstata Tru-Cut, piezas oncológicas, patología digital WSI 40x, simulador ImmunoQuery y entrega en 48-72h. Cobertura en todo el Perú.">
+    <meta name="keywords" content="laboratorio anatomia patologica lima, biopsias lima, uropatologia, patologia digital WSI, immunoquery, patologo lima norte, biopsia prostata tru-cut, papanicolaou lima, biopsia gastrica, doctor josehp castillo cuenca, jc path lab">
+    <meta name="author" content="Dr. Josehp Christopher Castillo Cuenca">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://jcastilloc2920.github.io/">
 
@@ -100,7 +100,7 @@ def get_html_content():
         {
           "@type": "Physician",
           "@id": "https://jcastilloc2920.github.io/#director",
-          "name": "Dr. Joseph C. Castillo Cuenca",
+          "name": "Dr. Josehp Christopher Castillo Cuenca",
           "jobTitle": "Director Médico y Médico Especialista en Anatomía Patológica",
           "medicalSpecialty": "Pathology",
           "identifier": [
@@ -112,7 +112,7 @@ def get_html_content():
             {
               "@type": "PropertyValue",
               "name": "RNE",
-              "value": "029291"
+              "value": "029091"
             }
           ],
           "worksFor": {
@@ -291,7 +291,7 @@ def get_html_content():
                     <span>SERVIDOR WSI FÍSICO LOCAL: ONLINE (0.25 µm/px)</span>
                 </span>
                 <span class="text-slate-600">|</span>
-                <span class="text-slate-400">CMP 56435 &bull; RNE 029291</span>
+                <span class="text-slate-400">CMP 56435 &bull; RNE 029091</span>
             </div>
             <div class="flex items-center gap-5 text-slate-300">
                 <a href="tel:+51986396733" class="hover:text-cyan-400 transition-colors">
@@ -326,7 +326,7 @@ def get_html_content():
                             WSI 40x Live
                         </span>
                     </div>
-                    <p class="text-[10px] text-slate-400 font-medium tracking-wide">DR. JOSEPH C. CASTILLO CUENCA &bull; ANATOMÍA PATOLÓGICA</p>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-wide">DR. JOSEHP CHRISTOPHER CASTILLO CUENCA &bull; ANATOMÍA PATOLÓGICA</p>
                 </div>
             </a>
 
@@ -399,7 +399,7 @@ def get_html_content():
             </h1>
             
             <p class="mt-6 text-base sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-                Dirigido por el <strong class="text-white font-semibold">Dr. Joseph C. Castillo Cuenca</strong> (CMP 56435 / RNE 029291). Certeza médica incuestionable con microscopía digital gigapíxel a 40x, trazabilidad de muestras sin pérdida y copilotaje bayesiano de inmunohistoquímica.
+                Dirigido por el <strong class="text-white font-semibold">Dr. Josehp Christopher Castillo Cuenca</strong> (CMP 56435 / RNE 029091). Certeza médica incuestionable con microscopía digital gigapíxel a 40x, trazabilidad de muestras sin pérdida y copilotaje bayesiano de inmunohistoquímica.
             </p>
 
             <!-- METRIC STRIP SUPREMO -->
@@ -1076,7 +1076,7 @@ def get_html_content():
                             <tr>
                                 <th class="py-3.5 px-4">Parámetro de Calidad</th>
                                 <th class="py-3.5 px-4 text-slate-400">Laboratorio Convencional</th>
-                                <th class="py-3.5 px-4 text-cyan-400 font-bold bg-cyanCobalt/10">JC PATH LAB (Dr. Joseph Castillo)</th>
+                                <th class="py-3.5 px-4 text-cyan-400 font-bold bg-cyanCobalt/10">JC PATH LAB (Dr. Josehp Christopher Castillo Cuenca)</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-800/80 text-slate-300">
@@ -1159,14 +1159,14 @@ def get_html_content():
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="glass-panel rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row gap-8 items-center">
                 <div class="w-36 h-36 rounded-2xl overflow-hidden border-2 border-cyanCobalt shadow-xl flex-shrink-0">
-                    <img src="assets/fotos_hd/ofcinaprincipal1.jpg" onerror="this.src='OFCINAPRINCIPAL1.jpg'" alt="Dr. Joseph C. Castillo Cuenca" class="w-full h-full object-cover">
+                    <img src="assets/fotos_hd/ofcinaprincipal1.jpg" onerror="this.src='OFCINAPRINCIPAL1.jpg'" alt="Dr. Josehp Christopher Castillo Cuenca" class="w-full h-full object-cover">
                 </div>
                 <div class="space-y-3 text-center md:text-left flex-1">
                     <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Dirección Médica Científica</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Dr. Joseph C. Castillo Cuenca</h2>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Dr. Josehp Christopher Castillo Cuenca</h2>
                     <div class="flex flex-wrap gap-3 justify-center md:justify-start text-xs font-mono text-slate-300">
                         <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700">CMP: <strong>56435</strong></span>
-                        <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700">RNE: <strong>029291</strong> (Anatomía Patológica)</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700">RNE: <strong>029091</strong> (Anatomía Patológica)</span>
                     </div>
                     <p class="text-sm text-slate-300 leading-relaxed pt-1">
                         Especialista con dedicación exclusiva al diagnóstico anatomopatológico, uropatología oncológica y patología digital. Líder en la implementación de la primera estación Whole Slide Imaging y copiloto de morfometría algorítmica en Lima Norte.
@@ -1253,7 +1253,7 @@ def get_html_content():
                     Especialistas en Anatomía Patológica, Uropatología y Diagnóstico Digital WSI. Máxima certeza diagnóstica en Lima y todo el Perú.
                 </p>
                 <div class="text-[11px] text-slate-500 font-mono">
-                    CMP 56435 &bull; RNE 029291
+                    CMP 56435 &bull; RNE 029091
                 </div>
             </div>
 
@@ -1300,7 +1300,7 @@ def get_html_content():
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-900 text-center text-[11px] text-slate-500">
-            &copy; 2026 JC PATH LAB. Todos los derechos reservados. Director Médico: Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029291).
+            &copy; 2026 JC PATH LAB. Todos los derechos reservados. Director Médico: Dr. Josehp Christopher Castillo Cuenca (CMP 56435 / RNE 029091).
         </div>
     </footer>
 
@@ -1742,7 +1742,7 @@ def get_html_content():
                 desc: "El archivo gigapíxel y el informe se resguardan en un clúster RAID local bajo custodia médico-legal de 20 años (Ley N° 26842). Cero riesgo de pérdidas de tacos o láminas. El informe con microfotografías HD y firma digital con CMP/RNE se despacha al WhatsApp y app del cirujano en 48-72h.",
                 specs: [
                     { label: "CUSTODIA:", val: "20 Años Ley N° 26842", color: "text-emerald-300" },
-                    { label: "FIRMA DIGITAL:", val: "CMP 56435 / RNE 029291", color: "text-cyan-300" },
+                    { label: "FIRMA DIGITAL:", val: "CMP 56435 / RNE 029091", color: "text-cyan-300" },
                     { label: "DESPACHO:", val: "48 - 72 Horas", color: "text-purple-300" },
                     { label: "FORMATO:", val: "PDF Interactivo Seguro", color: "text-amber-400" }
                 ]
@@ -1807,7 +1807,7 @@ def get_html_content():
                   "Orden ID: JC-2026-Q918\\n" +
                   "Estado: BÓVEDA CUSTODIA PERMANENTE VÁLIDA\\n" +
                   "Huella Digital SHA-256:\\n" + hashSimulado + "\\n\\n" +
-                  "Firma: Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029291)\\n" +
+                  "Firma: Dr. Josehp Christopher Castillo Cuenca (CMP 56435 / RNE 029091)\\n" +
                   "Sello de Tiempo: 2026-11-06 08:45:12 UTC-05\\n" +
                   "Resultado: Integridad 100% Verificada. Muestra protegida sin riesgo de pérdida.");
         }
@@ -1997,7 +1997,7 @@ def get_html_content():
                 if (s === 'neg') activeMarkersList.push(`${ab.name} (-)`);
             });
             const textMarkers = activeMarkersList.length > 0 ? activeMarkersList.join(', ') : 'Panel completo sugerido';
-            const whatsappMsg = `Estimado Dr. Joseph Castillo, en el simulador ImmunoQuery seleccioné: ${dil.title} con perfil [${textMarkers}]. Deseo cotizar este panel para una biopsia.`;
+            const whatsappMsg = `Estimado Dr. Josehp Christopher Castillo Cuenca, en el simulador ImmunoQuery seleccioné: ${dil.title} con perfil [${textMarkers}]. Deseo cotizar este panel para una biopsia.`;
             document.getElementById('btnImmunoOrderWhatsapp').href = `https://wa.me/51986396733?text=${encodeURIComponent(whatsappMsg)}`;
         }
 
@@ -2056,7 +2056,7 @@ def get_html_content():
                 
                 appendMessage('bot', `
                     <strong>Atención Médica Directa:</strong><br>
-                    Para cotizaciones inmediatas o consultas sobre tu orden médica, contáctate directamente con el Dr. Joseph Castillo en WhatsApp:
+                    Para cotizaciones inmediatas o consultas sobre tu orden médica, contáctate directamente con el Dr. Josehp Christopher Castillo Cuenca en WhatsApp:
                     <a href="https://wa.me/51986396733?text=${encodeURIComponent('Hola Dr. Castillo, tengo la siguiente consulta: ' + mensajeUsuario)}" target="_blank" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] block text-center">
                         <i class="fa-brands fa-whatsapp"></i> Continuar por WhatsApp (+51 986 396 733)
                     </a>

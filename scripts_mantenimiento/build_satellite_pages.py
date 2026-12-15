@@ -73,7 +73,7 @@ def get_base_header(title, desc, canonical, active_key=""):
                         <span class="text-lg font-extrabold text-white">JC PATH LAB</span>
                         <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">WSI Online</span>
                     </div>
-                    <p class="text-[9px] text-slate-400">DR. JOSEPH C. CASTILLO CUENCA &bull; CMP 56435 / RNE 029291</p>
+                    <p class="text-[9px] text-slate-400">DR. JOSEHP CHRISTOPHER CASTILLO CUENCA &bull; CMP 56435 / RNE 029091</p>
                 </div>
             </a>
 
@@ -103,7 +103,7 @@ def get_base_footer():
             <div class="space-y-2">
                 <strong class="text-white text-base block">JC PATH LAB</strong>
                 <p class="text-[11px] leading-relaxed">Laboratorio de Anatomía Patológica & Uropatología de Referencia. Diagnósticos en 48-72h con Servidor WSI propio.</p>
-                <div class="text-[11px] text-cyan-400 font-mono">CMP 56435 &bull; RNE 029291</div>
+                <div class="text-[11px] text-cyan-400 font-mono">CMP 56435 &bull; RNE 029091</div>
             </div>
             <div>
                 <strong class="text-white block mb-2.5 text-xs uppercase tracking-wider">Especialidades</strong>
@@ -135,7 +135,7 @@ def get_base_footer():
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-slate-900 text-center text-[10px] text-slate-500">
-            &copy; 2026 JC PATH LAB &bull; Dr. Joseph C. Castillo Cuenca. Todos los derechos reservados.
+            &copy; 2026 JC PATH LAB &bull; Dr. Josehp Christopher Castillo Cuenca. Todos los derechos reservados.
         </div>
     </footer>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -147,7 +147,7 @@ def get_base_footer():
 # 1. PÁGINA: BIOPSIA PRÓSTATA UROLOGÍA
 p1 = get_base_header(
     "Biopsia de Próstata Tru-Cut en Lima | Score Gleason & ISUP en 72 Horas | JC PATH LAB",
-    "Servicio de Biopsia de Próstata Tru-Cut hasta 12 cilindros en Lima y provincias. Score Gleason, Grupos Grado ISUP, panel PIN-4 y entrega en 72h por el Dr. Joseph Castillo (CMP 56435 / RNE 029291).",
+    "Servicio de Biopsia de Próstata Tru-Cut hasta 12 cilindros en Lima y provincias. Score Gleason, Grupos Grado ISUP, panel PIN-4 y entrega en 72h por el Dr. Josehp Christopher Castillo Cuenca (CMP 56435 / RNE 029091).",
     "https://jcastilloc2920.github.io/biopsia-prostata-urologia.html",
     "prostata"
 ) + """
@@ -156,7 +156,7 @@ p1 = get_base_header(
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyanCobalt/20 text-cyan-400 border border-cyanCobalt/40 uppercase tracking-wider">Especialidad de Uropatología Oncológica</span>
             <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-4 leading-tight">Biopsia de Próstata Tru-Cut: Mapeo de 12 Cilindros en 72 Horas</h1>
             <p class="text-slate-300 mt-4 text-sm sm:text-base leading-relaxed">
-                Evaluación histopatológica de máxima precisión dirigida por el <strong>Dr. Joseph C. Castillo Cuenca</strong> (RNE 029291). Informe detallado cilindro por cilindro con Score Gleason, Grupos Grado ISUP/OMS, invasión perineural y panel PIN-4 ante focos mínimos de atipia.
+                Evaluación histopatológica de máxima precisión dirigida por el <strong>Dr. Josehp Christopher Castillo Cuenca</strong> (RNE 029091). Informe detallado cilindro por cilindro con Score Gleason, Grupos Grado ISUP/OMS, invasión perineural y panel PIN-4 ante focos mínimos de atipia.
             </p>
             <div class="mt-6 flex flex-wrap gap-3 justify-center">
                 <a href="https://wa.me/51986396733?text=Hola%20Dr.%20Castillo,%20deseo%20cotizar%20una%20Biopsia%20de%20Pr%C3%B3stata%20Tru-Cut" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 font-bold text-white shadow-lg hover:scale-105 transition-all text-xs flex items-center gap-2">
@@ -231,7 +231,7 @@ print("SUCCESS: biopsia-prostata-urologia.html generated")
 # 2. PÁGINA: BIOPSIA GÁSTRICA ENDOSCOPÍA
 p2 = get_base_header(
     "Biopsia Gástrica y Endoscopía en Lima | Helicobacter pylori en 48h | JC PATH LAB",
-    "Diagnóstico de biopsias gástricas en 48 horas en Lima. Detección de Helicobacter pylori con Giemsa, metaplasia intestinal, atrofia y adenocarcinoma gástrico por el Dr. Joseph Castillo.",
+    "Diagnóstico de biopsias gástricas en 48 horas en Lima. Detección de Helicobacter pylori con Giemsa, metaplasia intestinal, atrofia y adenocarcinoma gástrico por el Dr. Josehp Christopher Castillo Cuenca.",
     "https://jcastilloc2920.github.io/biopsia-gastrica-endoscopia.html",
     "gastrica"
 ) + """
@@ -276,7 +276,7 @@ print("SUCCESS: biopsia-gastrica-endoscopia.html generated")
 # 3. PÁGINA: INMUNOHISTOQUÍMICA LIMA
 p3 = get_base_header(
     "Inmunohistoquímica en Lima | Paneles Oncológicos Ki-67, HER2, PIN-4 | JC PATH LAB",
-    "Servicio de Inmunohistoquímica (IHQ) rápida en Lima y provincias. Paneles mamarios (RE, RP, HER2, Ki-67), urológicos (PIN-4) y neuroendocrinos por el Dr. Joseph Castillo.",
+    "Servicio de Inmunohistoquímica (IHQ) rápida en Lima y provincias. Paneles mamarios (RE, RP, HER2, Ki-67), urológicos (PIN-4) y neuroendocrinos por el Dr. Josehp Christopher Castillo Cuenca.",
     "https://jcastilloc2920.github.io/inmunohistoquimica-lima.html",
     "ihq"
 ) + """
@@ -371,7 +371,7 @@ print("SUCCESS: convenios-clinicas-provincias.html generated")
 # 5. PÁGINA: TRADUCTOR DE INFORMES Y SEGUNDA OPINIÓN
 p5 = get_base_header(
     "¿Qué Significa tu Resultado de Biopsia? Segunda Opinión Médica | JC PATH LAB",
-    "Explicación médica de resultados de biopsia: metaplasia intestinal, displasia, adenocarcinoma Gleason, gastritis atrófica. Solicita revisión de láminas y tacos con el Dr. Joseph Castillo.",
+    "Explicación médica de resultados de biopsia: metaplasia intestinal, displasia, adenocarcinoma Gleason, gastritis atrófica. Solicita revisión de láminas y tacos con el Dr. Josehp Christopher Castillo Cuenca.",
     "https://jcastilloc2920.github.io/traductor-informes-biopsia.html",
     "traductor"
 ) + """
@@ -380,7 +380,7 @@ p5 = get_base_header(
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 uppercase tracking-wider">Imán de Pacientes & Orientación Médica</span>
             <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-4 leading-tight">¿No Entiendes tu Resultado de Biopsia?</h1>
             <p class="text-slate-300 mt-4 text-sm sm:text-base leading-relaxed">
-                Términos como <em>metaplasia intestinal</em>, <em>displasia</em> o <em>Gleason 3+4</em> suelen asustar a los pacientes. Consulta gratis a nuestro asistente o solicita una <strong>Segunda Opinión Formal (Revisión de Láminas y Tacos de Parafina)</strong> con el Dr. Joseph C. Castillo Cuenca (CMP 56435 / RNE 029291).
+                Términos como <em>metaplasia intestinal</em>, <em>displasia</em> o <em>Gleason 3+4</em> suelen asustar a los pacientes. Consulta gratis a nuestro asistente o solicita una <strong>Segunda Opinión Formal (Revisión de Láminas y Tacos de Parafina)</strong> con el Dr. Josehp Christopher Castillo Cuenca (CMP 56435 / RNE 029091).
             </p>
             <div class="mt-6 flex flex-wrap gap-3 justify-center">
                 <a href="https://wa.me/51986396733?text=Hola%20Dr.%20Castillo,%20tengo%20un%20informe%20de%20biopsia%20que%20deseo%20que%20revise" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 font-bold text-white shadow-lg hover:scale-105 transition-all text-xs flex items-center gap-2">
@@ -426,7 +426,7 @@ print("SUCCESS: traductor-informes-biopsia.html generated")
 # 6. PÁGINA: VALIDAR INFORME QR (Navboost SEO Traffic Trap)
 p6 = get_base_header(
     "Validador Oficial de Informes Histopatológicos | JC PATH LAB",
-    "Portal oficial de verificación y trazabilidad de informes anatomopatológicos de JC PATH LAB mediante código QR y firma digital del Dr. Joseph Castillo.",
+    "Portal oficial de verificación y trazabilidad de informes anatomopatológicos de JC PATH LAB mediante código QR y firma digital del Dr. Josehp Christopher Castillo Cuenca.",
     "https://jcastilloc2920.github.io/validar.html",
     "validar"
 ) + """
@@ -456,8 +456,8 @@ p6 = get_base_header(
                 <div class="grid grid-cols-2 gap-4 pt-4 text-xs">
                     <div>
                         <span class="text-slate-400 block text-[10px]">DIRECTOR MÉDICO FIRMANTE:</span>
-                        <strong class="text-white">Dr. Joseph C. Castillo Cuenca</strong>
-                        <span class="text-slate-500 block text-[10px]">CMP 56435 / RNE 029291</span>
+                        <strong class="text-white">Dr. Josehp Christopher Castillo Cuenca</strong>
+                        <span class="text-slate-500 block text-[10px]">CMP 56435 / RNE 029091</span>
                     </div>
                     <div>
                         <span class="text-slate-400 block text-[10px]">ESTADO EN SERVIDOR:</span>
