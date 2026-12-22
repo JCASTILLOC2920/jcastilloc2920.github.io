@@ -92,3 +92,13 @@ body.jc-body {
   .jc-btn { width: 100%; }
   body.jc-body { padding-bottom: 68px; }
 }
+
+/* 6. Monitores 2K (1440p), 4K y Ultrawide (21:9) */
+@media (min-width: 1800px) {
+  :root { --jc-max-w: 1440px; font-size: 17px; }
+  .jc-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+}
+@media (min-width: 2400px) {
+  :root { --jc-max-w: 1680px; font-size: 18.5px; }
+  .jc-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; }
+}

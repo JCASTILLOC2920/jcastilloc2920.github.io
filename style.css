@@ -3647,7 +3647,7 @@ html {
     width: 100vw;
     height: 100vh;
     background: linear-gradient(rgba(10, 25, 50, 0.88), rgba(10, 25, 50, 0.88)), 
-                url('BIOPSIAGASTRICA.png');
+                url('BIOPSIAGASTRICA.webp');
     background-size: cover;
     background-position: center;
     backdrop-filter: blur(4px);

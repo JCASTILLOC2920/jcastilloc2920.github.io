@@ -5,6 +5,26 @@
 
 
 <head>
+<script>
+(function(){
+  var V='20261218_2258';
+  try{
+    if(localStorage.getItem('jc_data_ver')!==V){
+      localStorage.setItem('jc_data_ver',V);
+      var tareas=[];
+      if('caches' in window){
+        tareas.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
+      }
+      if('serviceWorker' in navigator){
+        tareas.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
+      }
+      if(tareas.length){
+        Promise.all(tareas).then(function(){location.reload();}).catch(function(){});
+      }
+    }
+  }catch(e){}
+})();
+</script>
 
 
 <script>
@@ -172,7 +192,7 @@ function parseAtencionSortKey(cod) {
         sessionStorage.removeItem('patient_26Q-383');
 
 
-    } catch(e){}
+    } catch(e){ if (window.logError) window.logError('reportes.html:175 - Session Purge', e); }
 
 
 })();
@@ -262,7 +282,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-            if (btn) {
+            if (btn && typeof btn.getAttribute === 'function') {
 
 
 
@@ -1066,6 +1086,7 @@ function parseAtencionSortKey(cod) {
 
 
 
+            if (currentUser && currentUser.usuario === 'admin') { try { localStorage.removeItem('currentUser'); } catch(e) {} currentUser = null; }
             if (!currentUser) {
 
 
@@ -1360,7 +1381,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-                        window.location.href = 'index.html';
+                        window.location.href = 'https://jcastilloc2920.github.io/';
 
 
 
@@ -1894,7 +1915,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-                window.location.href = 'index.html';
+                window.location.href = 'https://jcastilloc2920.github.io/';
 
 
 
@@ -2242,120 +2263,37 @@ function parseAtencionSortKey(cod) {
 
 
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slice Reportes - JC Path Lab</title>
-    <link rel="apple-touch-icon" href="favicon.png">
-    <link rel="apple-touch-icon" sizes="192x192" href="favicon.png">
-    <link rel="apple-touch-icon" sizes="512x512" href="favicon.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+
+
+
+
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+
+
+
+
+
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+
+
+
+
+
     <link rel="icon" type="image/png" href="favicon.png">
-    <style>
-        body { background-color:#0F172A; color:#F8FAFC; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; padding:20px; }
-        #app-container { max-width:1200px; margin:0 auto; }
-        header { border-bottom:2px solid #0284C7; padding-bottom:15px; margin-bottom:25px; display:flex; justify-content:space-between; align-items:center; }
-        header h1 { margin:0; color:#0284C7; font-size:24px; }
-        #badge-wsi { background:#10B981; color:#0F172A; padding:5px 12px; border-radius:4px; font-weight:bold; font-size:12px; }
-        section { background:#1E293B; padding:20px; border-radius:8px; margin-bottom:20px; box-shadow:0 4px 6px rgba(0,0,0,.3); }
-        section h2 { margin-top:0; color:#38BDF8; font-size:18px; }
-        #searchInput, #statusFilter { padding:10px; background:#0F172A; border:1px solid #334155; color:#F8FAFC; border-radius:4px; }
-        #searchInput { flex:1; min-width:250px; }
-        #btnSearch { padding:10px 20px; background:#0284C7; color:#F8FAFC; border:none; border-radius:4px; font-weight:bold; cursor:pointer; }
-        table { width:100%; border-collapse:collapse; text-align:left; }
-        th, td { padding:12px; }
-        th { border-bottom:1px solid #334155; color:#94A3B8; }
-        tr:nth-child(even) { background:#1E293B; }
-        .status-firmado { background:#10B981; color:#0F172A; padding:3px 8px; border-radius:3px; font-size:11px; font-weight:bold; }
-        .btn-pdf { background:#0284C7; color:white; border:none; padding:5px 10px; border-radius:3px; cursor:pointer; }
-    </style>
-</head>
-<body>
-    <div id="app-container">
-        <header>
-            <h1>JC PATH LAB — ARCHIVO DE REPORTES</h1>
-            <span id="badge-wsi">SISTEMA ACTIVO ZERO-LOSS</span>
-        </header>
-        <main>
-            <section id="slice-controls">
-                <h2>Filtros y Segmentación de Casos</h2>
-                <div style="display:flex; gap:15px; flex-wrap:wrap;">
-                    <input type="text" id="searchInput" placeholder="Buscar por paciente o código...">
-                    <select id="statusFilter">
-                        <option value="ALL">Todos los Estados</option>
-                        <option value="READY">Firmado / Listo</option>
-                        <option value="PENDING">En Proceso</option>
-                    </select>
-                    <button id="btnSearch">Buscar</button>
-                </div>
-            </section>
-            <section id="slice-results">
-                <h2>Listado de Reportes</h2>
-                <div id="reportTableContainer" style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Correlativo</th>
-                                <th>Paciente</th>
-                                <th>Diagnóstico Preliminar</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody id="reportTableBody">
-                            <tr>
-                                <td colspan="5" style="text-align:center; color:#64748B;">Cargando registros del sistema...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </main>
-    </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const searchInput = document.getElementById('searchInput');
-            const statusFilter = document.getElementById('statusFilter');
-            const btnSearch = document.getElementById('btnSearch');
-            const reportTableBody = document.getElementById('reportTableBody');
-
-            function loadReports() {
-                const query = searchInput.value.toLowerCase();
-                const status = statusFilter.value;
-                
-                reportTableBody.innerHTML = `
-                    <tr>
-                        <td style="font-family:'JetBrains Mono', monospace; color:#38BDF8;">26Q-383</td>
-                        <td>Paciente Ejemplo JC Path Lab</td>
-                        <td>Evaluación Anatomopatológica Integral</td>
-                        <td><span class="status-firmado">FIRMADO</span></td>
-                        <td><button class="btn-pdf" onclick="alert('Descargando PDF 1-Clic para caso 26Q-383')">PDF 1-Clic</button></td>
-                    </tr>
-                `;
-            }
-
-            btnSearch.addEventListener('click', () => {
-                loadReports();
-            });
-
-            loadReports();
-        });
-    </script>
-</body>
-</html>
 
 
 
 
 
-    <script>(function(){ try { if (localStorage.getItem('app_data_version') !== '20261103_v660') { localStorage.setItem('app_data_version', '20261103_v660'); sessionStorage.removeItem('activeTablePage'); sessionStorage.removeItem('manualServiceSelected'); sessionStorage.removeItem('activePillFilter'); } } catch(e){} })();</script>
+    <script>(function(){ try { if (localStorage.getItem('app_data_version') !== '20261103_v660') { localStorage.setItem('app_data_version', '20261103_v660'); sessionStorage.removeItem('activeTablePage'); sessionStorage.removeItem('manualServiceSelected'); sessionStorage.removeItem('activePillFilter'); } } catch(e){ if (window.logError) window.logError('reportes.html:2270 - App Version Init', e); } })();</script>
 
 
 
 
 
-    <script src="pwa_init.js?v=20261108_elite_soberano" defer></script>
+    <script src="pwa_init.js?v=20261127_v1310" defer></script>
 
 
 
@@ -2385,7 +2323,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-        <link rel="preload" href="real_supabase_backup.js?v=20261106_v1252_macro_live" as="script">
+        <!-- preload real_supabase_backup.js retirado del head para renderizado CSS instantaneo -->
 
 
 
@@ -2421,7 +2359,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-    <script src="responsive_scaler.js?v=20261108_elite_soberano" defer></script>
+    <script src="responsive_scaler.js?v=20261127_v1310" defer></script>
 
 
 
@@ -7716,59 +7654,15 @@ html body .connection-status.online {
 
 
 html body .services-tabs .tab-btn {
-
-
-
-
-
   font-family: var(--jc-font) !important;
-
-
-
-
-
-  border-radius: 12px !important;
-
-
-
-
-
-  font-weight: 700 !important;
-
-
-
-
-
-  padding: 10px 18px !important;
-
-
-
-
-
-  border: 1px solid var(--jc-line) !important;
-
-
-
-
-
-  background: rgba(14, 21, 38, 0.6) !important;
-
-
-
-
-
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  padding: 12px 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(14, 21, 38, 0.8) !important;
   color: var(--jc-text-dim) !important;
-
-
-
-
-
   transition: all 0.2s ease !important;
-
-
-
-
-
 }
 
 
@@ -7812,77 +7706,25 @@ html body .services-tabs .tab-btn:hover {
 
 
 html body .services-tabs .tab-btn.active[data-service="Q"] {
-
-
-
-
-
-  background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(192, 132, 252, 0.22)) !important;
-
-
-
-
-
-  border-color: var(--jc-cyan) !important;
-
-
-
-
-
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid #0284c7 !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  padding: 12px 24px !important;
   color: #ffffff !important;
-
-
-
-
-
-  box-shadow: 0 0 18px rgba(0, 242, 254, 0.3) !important;
-
-
-
-
-
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
 }
 
-
-
-
-
-
-
-
-
-
-
 html body .services-tabs .tab-btn.active[data-service="C"] {
-
-
-
-
-
-  background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(192, 132, 252, 0.25)) !important;
-
-
-
-
-
-  border-color: var(--jc-eos) !important;
-
-
-
-
-
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid #e11d48 !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  padding: 12px 24px !important;
   color: #ffffff !important;
-
-
-
-
-
-  box-shadow: 0 0 18px rgba(244, 63, 94, 0.3) !important;
-
-
-
-
-
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
 }
 
 
@@ -13148,150 +12990,306 @@ html body .report-editor-container {
 
 
 
-    <link rel="stylesheet" href="cortana_chat.css?v=20261108_elite_soberano">
+    <!-- cortana_chat.css retirado (404) -->
 
     <!-- global_styles.css v3 omitido -->
 
-  <link rel="stylesheet" href="jcpathlab_design.css">
+<!-- jcpathlab_design.css retirado (404) -->
+<style id="jc-ultra-light-mobile-2026">
+  /* Ocultar botones solicitados y barra de búsqueda de Cortana */
+  #btnHeaderReporteBoletas,
+  #btnSidebarBoletas,
+  button[title*="Actualizar"],
+  button[onclick*="refreshData"],
+  button[onclick*="recargar"],
+  a[href*="wa.me/51986396733"],
+  .whatsapp-float-btn,
+  .btn-whatsapp-flotante,
+  #btnCasoGemeloO1,
+  #btnWhatsAppCockpitO1,
+  #btnToggleEditorFullWidth,
+  #btnEditorOpenCapProtocols,
+  #re_btnCrearPlantilla,
+  #editorPhotoDock .cockpit-dock-divider,
+  #editorPhotoDock .cockpit-photos-wrap {
+    display: none !important;
+  }
+  #re_catMacro, #re_catMicro, #re_catDiag {
+    min-width: 195px !important;
+    width: auto !important;
+    flex: 0 1 220px !important;
+  }
+  #re_planMacro, #re_planMicro, #re_planDiag {
+    min-width: 260px !important;
+    width: auto !important;
+    flex: 1 1 320px !important;
+  }
+
+  /* === REFINAMIENTO EDITORIAL MÉDICO: SELECTS VISIBLES Y BARRA CORTANA DUPLEX === */
+  .cockpit-select,
+  select.editor-select,
+  #reportEditorModalOverlay select,
+  #patientRegistrationModal select {
+    height: 31px !important;
+    min-height: 31px !important;
+    max-height: none !important;
+    line-height: 1.3 !important;
+    padding: 4px 26px 4px 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #f8fafc !important;
+    background-color: #0f172a !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    border-radius: 7px !important;
+    overflow: visible !important;
+    text-overflow: ellipsis !important;
+  }
+  .cockpit-select option,
+  select.editor-select option,
+  #reportEditorModalOverlay select option,
+  #patientRegistrationModal select option {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+  }
+  #reportEditorModalOverlay input.editor-input,
+  #patientRegistrationModal input {
+    min-height: 31px !important;
+    color: #f8fafc !important;
+    background-color: rgba(15, 23, 42, 0.92) !important;
+  }
+  #cortanaTableSearchBar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin: 6px 0 10px 0 !important;
+    padding: 10px 14px !important;
+    background: rgba(15, 23, 42, 0.72) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  }
+  #cortanaTableSearchBar .cortana-search-box {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  #cortanaSearchInput {
+    display: block !important;
+    flex: 1 1 auto !important;
+    height: 42px !important;
+    padding: 0 14px !important;
+    background: rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 10px !important;
+    color: #f8fafc !important;
+    font-size: 13.5px !important;
+    outline: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  }
+  #cortanaSearchInput:focus {
+    border-color: rgba(56, 189, 248, 0.5) !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16) !important;
+  }
+  #cortanaSearchInput::placeholder {
+    color: #94A3B8 !important;
+  }
+  #cortanaOpenChatBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 42px !important;
+    padding: 0 20px !important;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(14, 165, 233, 0.25) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+  }
+  #cortanaOpenChatBtn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 20px rgba(14, 165, 233, 0.42) !important;
+    filter: brightness(1.06) !important;
+    color: #ffffff !important;
+  }
+
+  /* Mantener visible el botón Cortana en la cabecera superior */
+  #btnHeaderGroqAI {
+    display: inline-flex !important;
+  }
+
+  /* Optimización ultra‑ligera: bajo consumo RAM/CPU y responsive */
+  #tableBody tr {
+    content-visibility: auto;
+    contain-intrinsic-size: 48px;
+  }
+
+  @media (max-width: 1024px), (prefers-reduced-motion: reduce) {
+    * {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .table-container,
+    .glass-card,
+    .modal-content {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18) !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+    .table-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+</style>
+<style id="KRYPTON_EDITORIAL_SUIZO_OPT">
+  /* DISEÑO EDITORIAL CLÍNICO EN CAPAS — PASO 1 (PALETA, SUPERFICIES Y BORDES SUTILES) */
+  :root {
+    /* Sistema de superficies oscuras en capas */
+    --bg-canvas: #0B0F17;
+    --bg-surface: #111827;
+    --bg-elevated: #182234;
+    --bg-input: #0E1522;
+    /* Bordes sutiles */
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-focus: rgba(56, 189, 248, 0.45);
+    /* Jerarquía de texto y acento controlado */
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --accent-primary: #0EA5E9;
+    /* Variables heredadas sincronizadas */
+    --color-bg-master: #0B0F17;
+    --color-surface: #111827;
+    --color-text-clinical: #F1F5F9;
+    --color-cobalt: #0EA5E9;
+    --color-emerald: #10B981;
+  }
+
+  /* Reducción de coste VRAM por backdrop-filter en paneles y modales */
+  .modal-overlay, .glass-panel, [class*="backdrop"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Superficies en capas en el Editor Clínico (#reportEditorModalOverlay) */
+  #reportEditorModalOverlay .report-editor-container,
+  #reportEditorModalOverlay .report-editor-body,
+  #reportEditorModalOverlay .report-editor-left-col,
+  #reportEditorModalOverlay .report-editor-right-col {
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* Contenedores y cajas principales sin bordes de colores chillones */
+  #reportEditorModalOverlay .editor-panel,
+  #reportEditorModalOverlay .patient-info-panel,
+  #reportEditorModalOverlay .editor-box-card,
+  #reportEditorModalOverlay .macro-box,
+  #reportEditorModalOverlay .micro-box,
+  #reportEditorModalOverlay .diag-box,
+  #reportEditorModalOverlay .editor-box,
+  #reportEditorModalOverlay .cockpit-card {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: none !important;
+  }
+
+  /* Cabeceras de sección, barras internas y footer elevados */
+  #reportEditorModalOverlay .panel-header,
+  #reportEditorModalOverlay .editor-box-header,
+  #reportEditorModalOverlay .patient-panel-header,
+  #reportEditorModalOverlay .report-editor-footer,
+  #reportEditorModalOverlay .cockpit-flow-bar,
+  #reportEditorModalOverlay .editor-toolbar,
+  #reportEditorModalOverlay .rich-toolbar {
+    background-color: var(--bg-elevated) !important;
+    border-color: var(--border-subtle) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+    box-shadow: none !important;
+  }
+
+  /* Badges de sección clínicos sobrios */
+  #reportEditorModalOverlay .box-badge,
+  #reportEditorModalOverlay .patient-header-title {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* Garantía absoluta de clicabilidad en el footer real del editor */
+  #reportEditorModalOverlay .report-editor-footer,
+  #reportEditorModalOverlay .report-editor-footer .footer-right,
+  #reportEditorModalOverlay .report-editor-footer .editor-btn-footer,
+  #re_btnEmitirBoleta, #re_btnSalir, #re_btnDescargarPdf, #re_btnFirma, #re_btnPreview, #re_btnGuardar {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 2050 !important;
+  }
+
+  /* Jerarquía de texto y campos de entrada oscuros sobrios */
+  #reportEditorModalOverlay label,
+  #reportEditorModalOverlay .field-label,
+  #reportEditorModalOverlay .form-group label {
+    color: var(--text-secondary) !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea, [contenteditable="true"] {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+  }
+
+  ::placeholder {
+    color: var(--text-muted) !important;
+  }
+
+  input:focus, select:focus, textarea:focus, [contenteditable="true"]:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14) !important;
+    outline: none !important;
+  }
+</style>
+<script id="KRYPTON_OBSERVABILIDAD_CORE">
+  window.logError = function(context, err) {
+    try {
+      var payload = {
+        context: context,
+        message: err && err.message ? err.message : String(err),
+        timestamp: new Date().toISOString()
+      };
+      console.error('[GOLIATH-OBS] ' + context + ':', err);
+      var logs = JSON.parse(localStorage.getItem('goliath_error_logs') || '[]');
+      logs.push(payload);
+      localStorage.setItem('goliath_error_logs', JSON.stringify(logs.slice(-50)));
+    } catch (eFallback) {
+      console.error('[GOLIATH-OBS-FALLBACK]', context, err);
+    }
+  };
+</script>
+<link rel="stylesheet" href="estilos_diseno_elite_modal.css"><script src="real_supabase_backup.js?v=20261218_234156"></script>
 </head>
-
-
-
-
-
 <body>
-
-
-
-
-
-    <div class="app-container clinic-san-clemente" id="appContainer">
-
-
-
-
-
-        <!-- Menú Lateral Izquierdo -->
-
-
-
-
-
-        <aside class="sidebar" id="appSidebar">
-
-
-
-
-
-            <!-- Cabecera del Sidebar eliminada por directiva de diseño institucional -->
-
-
-
-
-
-
-
-
-
-
-
-            <!-- Menú de Navegación -->
-
-
-
-
-
-            <nav class="sidebar-nav">
-
-
-
-
-
-                <!-- Sección Administración (Acordeón) -->
-
-
-
-
-
-                <div class="nav-group active" id="adminGroup">
-
-
-
-
-
-                    <button type="button" class="nav-group-header" id="adminGroupBtn" onclick="window.toggleAdminGroup && window.toggleAdminGroup(this)" style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; background: transparent; border: none; color: inherit; cursor: pointer;">
-
-
-
-
-
-                        <div style="display: flex; align-items: center; gap: 10px;">
-
-
-
-
-
-                            <i class="fa-solid fa-user-shield"></i>
-
-
-
-
-
-                            <span class="nav-group-title">ADMINISTRACIÓN</span>
-
-
-
-
-
-                        </div>
-
-
-
-
-
-                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
-
-
-
-
-
-                    </button>
-
-
-
-
-
-                    <div class="nav-group-items" id="adminGroupItems">
-
-
-
-
-
-                        <button type="button" class="nav-item-btn" data-target="usuario" onclick="window.switchSidebarView('usuario', this)">
-
-
-
-
-
-                            <i class="fa-regular fa-square-check"></i>
-
-
-
-
-
-                            <span class="nav-item-text">LISTA DE USUARIOS</span>
-
-
-
-
-
-                        </button>
-
-
-
-
-
-                        <button type="button" class="nav-item-btn" data-target="plantilla" onclick="window.switchSidebarView('plantilla', this)">
+<div class="app-container" id="appContainer">
+<aside class="sidebar" id="appSidebar">
+<div class="sidebar-header"><div class="logo-container"><div class="logo-circle"><i class="fa-solid fa-microscope"></i></div><div class="logo-text-wrapper"><span class="logo-text">JC PATH LAB</span><span class="logo-subtitle">Anatomia Patologica</span></div></div></div>
+<nav class="sidebar-nav"><div class="nav-group active" id="adminGroup"><button type="button" class="nav-group-header" id="adminGroupBtn" onclick="window.toggleAdminGroup(this)"><span class="nav-group-title"><i class="fa-solid fa-layer-group"></i> <span>PANEL CLINICO</span></span><i class="fa-solid fa-chevron-down arrow-icon"></i></button><div class="nav-group-items"><button type="button" class="nav-item-btn" data-target="plantilla" onclick="window.switchSidebarView('plantilla', this)">
 
 
 
@@ -13867,186 +13865,37 @@ html body .report-editor-container {
 
 
 
-<!DOCTYPE html>
-<html lang="es" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JC Path Lab - Slice Reportes & Portal Clínico Soberano</title>
-    <!-- SEO JSON-LD MedicalBusiness -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalBusiness",
-      "name": "JC Path Lab - Anatomía Patológica y Biopsias",
-      "image": "https://jcpathlab.com/assets/logo.png",
-      "description": "Laboratorio de Patología Quirúrgica, Inmunohistoquímica y Citología con Asistente IA Cortana Concierge y Visor WSI de Alta Gama.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Lima",
-        "addressCountry": "PE"
-      },
-      "telephone": "+51999999999",
-      "openingHours": "Mo-Su 08:00-20:00"
-    }
-    </script>
-    <!-- Tailwind CSS & FontAwesome Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-deep: #0B1120;
-            --bg-card: #0F172A;
-            --cyan-clinical: #0284C7;
-            --emerald-ready: #10B981;
-            --amber-process: #F59E0B;
-            --violet-ai: #7C3AED;
-            --text-clinical: #F8FAFC;
-        }
-        body {
-            background-color: var(--bg-deep);
-            color: var(--text-clinical);
-            font-family: 'Inter', sans-serif;
-        }
-        .font-mono-correlativo {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        #tableBody tr {
-            content-visibility: auto;
-            contain-intrinsic-size: 0 60px;
-        }
-        .wsi-badge-pulse {
-            animation: pulseGlow 2s infinite;
-        }
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+                    <!-- Botón Acceso Rápido Reporte de Boletas -->
 
-    <!-- Header / Navbar Principal -->
-    <header class="sticky top-0 z-50 bg-[#0F172A]/90 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center justify-between shadow-xl">
-        <div class="flex items-center space-x-4">
-            <div class="flex items-center space-x-2">
-                <div class="w-3 h-3 rounded-full bg-[#10B981] wsi-badge-pulse" id="wsiStatusBadge" title="WSI Servidor Activo - 60 FPS"></div>
-                <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">JC PATH LAB</span>
-            </div>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-cyan-400 font-mono-correlativo border border-slate-700">GOLIATH OMEGA v12.0</span>
-        </div>
 
-        <!-- Botonera de Utilidades Superiores (IDs exigidos por contrato) -->
-        <div class="flex items-center space-x-3">
-            <!-- Botón Cortana IA (#btnHeaderGroqAI) -->
-            <button type="button" id="btnHeaderGroqAI" class="header-utility-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-purple-900/60 to-indigo-900/60 border border-purple-500/40 text-purple-200 font-semibold text-sm hover:bg-purple-800/50 transition-all shadow-md" onclick="window.abrirCortanaConcierge && window.abrirCortanaConcierge()" title="Activar Asistente Cortana IA (Groq LPUs + Gemini)">
-                <i class="fa-solid fa-robot text-purple-400"></i>
-                <span class="header-btn-text">Cortana IA</span>
-            </button>
 
-            <!-- Botón Pieza 3D (#btnHeaderPieza3D) -->
-            <button type="button" class="header-utility-btn header-btn-desktop-only inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-900/50 to-sky-900/50 border border-sky-500/40 text-sky-300 font-semibold text-sm hover:bg-sky-800/50 transition-all shadow-md" id="btnHeaderPieza3D" onclick="window.abrirVisorSurgical3D && window.abrirVisorSurgical3D()" title="Abrir Mapeo de la Pieza Quirúrgica en 3D con Three.js?v=20261108_elite_soberano">
-                <i class="fa-solid fa-cube text-sky-400"></i>
-                <span class="header-btn-text">Pieza 3D</span>
-            </button>
-        </div>
-    </header>
 
-    <!-- Contenido Principal / Tabla de Reportes Clínicos -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-            <div>
-                <h1 class="text-2xl font-bold tracking-tight text-slate-100">Slice Reportes y Auditoría Forense</h1>
-                <p class="text-sm text-slate-400">Sistema clínico de alta velocidad con retículo Zero-Loss y filtrado Levenshtein &lt;=2.</p>
-            </div>
-            <div class="flex items-center gap-3 w-full md:w-auto">
-                <div class="relative flex-1 md:w-72">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                        <i class="fa-solid fa-search"></i>
-                    </span>
-                    <input type="text" id="searchInputReportes" placeholder="Buscar paciente, correlativo..." class="w-full pl-10 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-cyan-500 transition-colors font-mono-correlativo">
-                </div>
-            </div>
-        </div>
 
-        <!-- Contenedor Tabla -->
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-2xl flex-1">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-950/80 border-b border-slate-800 text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                            <th class="py-3.5 px-4">Correlativo</th>
-                            <th class="py-3.5 px-4">Paciente / Historia</th>
-                            <th class="py-3.5 px-4">Médico Solicitante</th>
-                            <th class="py-3.5 px-4">Estado</th>
-                            <th class="py-3.5 px-4 text-right">Acciones PDF</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody" class="divide-y divide-slate-800/60 text-sm">
-                        <!-- Filas inyectadas por JS o cargadas por SQLite WAL -->
-                        <tr class="hover:bg-slate-800/30 transition-colors">
-                            <td class="py-4 px-4 font-mono-correlativo text-cyan-400 font-semibold">26Q-383</td>
-                            <td class="py-4 px-4">
-                                <div class="font-medium text-slate-200">Caso Clínico Patología 383</div>
-                                <div class="text-xs text-slate-400 font-mono-correlativo">DNI: 45891234</div>
-                            </td>
-                            <td class="py-4 px-4 text-slate-300">Dr. Josehp Christopher Castillo Cuenca</td>
-                            <td class="py-4 px-4">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-800/60">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> FIRMADO / LISTO
-                                </span>
-                            </td>
-                            <td class="py-4 px-4 text-right">
-                                <button onclick="window.descargarPdfReporte && window.descargarPdfReporte('26Q-383')" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium transition-colors shadow-sm inline-flex items-center gap-1.5">
-                                    <i class="fa-solid fa-file-pdf"></i> PDF 1-Clic
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </main>
+                                        <!-- Botón Visor Quirúrgico 3D -->
 
-    <!-- Footer Institucional -->
-    <footer class="bg-[#0F172A] border-t border-slate-800 py-4 px-6 text-center text-xs text-slate-500">
-        JC Path Lab S.A.C. &copy; 2026 — Arquitectura Web Reactiva Zero-Loss &bull; Seguridad HIPAA y Ley 29733 Garantizada.
-    </footer>
 
-    <!-- Scripts de Integración -->
-    <script>
-        window.abrirCortanaConcierge = function() {
-            console.log("[Cortana Concierge]: Activando asistente clínico inteligente con motor Groq & Gemini...");
-            alert("Cortana Concierge activada. Analizando bóveda soberana de llaves y memoria Goliath.");
-        };
 
-        window.abrirVisorSurgical3D = function() {
-            console.log("[Visor 3D]: Cargando geometrías Three.js de pieza quirúrgica...");
-        };
 
-        window.descargarPdfReporte = function(correlativo) {
-            console.log("[PDF Engine]: Generando reporte seguro en 1-clic para: " + correlativo);
-            alert("Descargando PDF certificado para el caso: " + correlativo);
-        };
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const searchInput = document.getElementById("searchInputReportes");
-            if (searchInput) {
-                searchInput.addEventListener("input", (e) => {
-                    const query = e.target.value.toLowerCase();
-                    const rows = document.querySelectorAll("#tableBody tr");
-                    rows.forEach(row => {
-                        const text = row.textContent.toLowerCase();
-                        row.style.display = text.includes(query) ? "" : "none";
-                    });
-                });
-            }
-        });
-    </script>
-</body>
-</html>
+                    <button type="button" class="header-utility-btn" id="btnHeaderPieza3D" class="header-utility-btn header-btn-desktop-only" onclick="window.abrirVisorSurgical3D && window.abrirVisorSurgical3D()" style="display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, rgba(2, 132, 199, 0.35) 0%, rgba(3, 105, 161, 0.5) 100%); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; font-weight: 700;" title="Abrir Mapeo de la Pieza Quirúrgica en 3D con Three.js?v=20261108_elite_soberano">
+
+
+
+
+
+                        <i class="fa-solid fa-cube" style="color: #38bdf8;"></i>
+
+
+
+
+
+                        <span class="header-btn-text">Pieza 3D</span>
+
+
+
+
+
+                    </button>
 
 
 
@@ -14082,7 +13931,7 @@ html body .report-editor-container {
 
 
 
-                    <button id="btnForceAppUpdate" class="header-utility-btn" title="Actualizar sistema y limpiar memoria en 1 clic" onclick="try { ['patientDatabaseLocal', 'patientDatabase', 'pacientesDB', 'patientDatabaseLocal_bak1', 'patientDatabaseLocal_bak2', 'patientDatabaseLocal_bak3', 'activePatientDb'].forEach(function(k){ localStorage.removeItem(k); }); sessionStorage.clear(); if('caches' in window){ caches.keys().then(function(keys){ return Promise.all(keys.map(function(c){ return caches.delete(c); })); }); } if(window.indexedDB){ try { indexedDB.deleteDatabase('ClinicaReportesDB'); } catch(e){} } if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(function(regs){ return Promise.all(regs.map(function(r){ return r.unregister(); })); }); } } catch(e){} window.location.reload(true);" style="display:inline-flex; align-items:center; gap:6px; font-weight:600; padding:6px 12px; border-radius:6px; font-size:0.82rem; cursor:pointer; background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(2, 132, 199, 0.4)); border: 1px solid rgba(56, 189, 248, 0.5); color: #38bdf8;">
+                    <a href="junco.html" target="_blank" class="header-utility-btn" title="Reporte Junco (.docx)" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:#0284c7;color:#fff;border-radius:6px;font-size:0.78rem;font-weight:600;margin-right:6px;">Reporte Junco</a><button type="button" id="btnExportarRespaldoJson" class="header-utility-btn" title="Exportar Copia Local (JSON)" onclick="(function(){try{var data={exportedAt:new Date().toISOString(),patients:(window.patientDatabase||JSON.parse(localStorage.getItem('patientDatabaseLocal')||'[]'))};var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_local_'+Date.now()+'.json';a.click();URL.revokeObjectURL(a.href);}catch(e){alert('Error exportando JSON: '+e);}})()" style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:#059669;color:#fff;border:none;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;margin-right:6px;">Exportar JSON</button><button type="button" id="btnImportarRespaldoJson" class="header-utility-btn" title="Importar Respaldo Local (JSON)" onclick="document.getElementById('inputImportarRespaldoJson').click()" style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;background:#475569;color:#fff;border:none;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;margin-right:6px;">Importar JSON</button><input type="file" id="inputImportarRespaldoJson" accept=".json,application/json" style="display:none" onchange="(function(inp){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var parsed=JSON.parse(ev.target.result);var list=Array.isArray(parsed)?parsed:(parsed.patients||[]);if(!Array.isArray(list)||!list.length){alert('JSON sin registros');return;}var cur=window.patientDatabase||[];var map=new Map();cur.forEach(function(p){var k=String(p.codAtencion||p.cod_atencion||'').trim().toUpperCase();if(k)map.set(k,p);});list.forEach(function(p){var k=String(p.codAtencion||p.cod_atencion||'').trim().toUpperCase();if(k)map.set(k,Object.assign({},map.get(k)||{},p));});var merged=Array.from(map.values());if(window.patientDatabase){window.patientDatabase.length=0;window.patientDatabase.push.apply(window.patientDatabase,merged);}localStorage.setItem('patientDatabaseLocal',JSON.stringify(merged));if(typeof window.applyFilters==='function')window.applyFilters(false);alert('Importados '+list.length+' registros correctamente.');}catch(err){alert('Error importando JSON: '+err);}};r.readAsText(f);inp.value='';})(this)" /><button id="btnForceAppUpdate" class="header-utility-btn" title="Actualizar sistema y limpiar memoria en 1 clic" onclick="try { ['patientDatabaseLocal', 'patientDatabase', 'pacientesDB', 'patientDatabaseLocal_bak1', 'patientDatabaseLocal_bak2', 'patientDatabaseLocal_bak3', 'activePatientDb'].forEach(function(k){ localStorage.removeItem(k); }); sessionStorage.clear(); if('caches' in window){ caches.keys().then(function(keys){ return Promise.all(keys.map(function(c){ return caches.delete(c); })); }); } if(window.indexedDB){ try { indexedDB.deleteDatabase('ClinicaReportesDB'); } catch(e){} } if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(function(regs){ return Promise.all(regs.map(function(r){ return r.unregister(); })); }); } } catch(e){} window.location.reload(true);" style="display:inline-flex; align-items:center; gap:6px; font-weight:600; padding:6px 12px; border-radius:6px; font-size:0.82rem; cursor:pointer; background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(2, 132, 199, 0.4)); border: 1px solid rgba(56, 189, 248, 0.5); color: #38bdf8;">
 
 
 
@@ -14106,25 +13955,7 @@ html body .report-editor-container {
 
 
 
-                    <button type="button" class="groq-ai-btn" id="btnHeaderGroqAI" onclick="window.openGroqCopilotModal && window.openGroqCopilotModal()" title="Copiloto IA de Patología (Groq LPU en 0.2s)">
 
-
-
-
-
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-
-
-
-
-
-                        <span>Copiloto IA</span>
-
-
-
-
-
-                    </button>
 
 
 
@@ -15480,13 +15311,9 @@ html body .report-editor-container {
 
 
 
-                            <button type="button" class="tab-btn" data-service="C" onclick="window.switchServiceTab && window.switchServiceTab('C', this)"><i class="fa-solid fa-vial" style="margin-right: 6px;"></i><span class="tab-btn-text">Serv. Citología (C)</span></button>
-
-
-
-
-
-                        </nav>
+                                <button type="button" class="tab-btn" data-service="C" onclick="window.switchServiceTab && window.switchServiceTab('C', this)"><i class="fa-solid fa-vial" style="margin-right: 6px;"></i><span class="tab-btn-text">Serv. Citología (C)</span></button>
+                                <button type="button" class="tab-btn" data-service="D" onclick="window.switchServiceTab && window.switchServiceTab('D', this)" style="border-color: rgba(245, 158, 11, 0.45); color: #fbbf24;"><i class="fa-solid fa-clone" style="margin-right: 6px;"></i><span class="tab-btn-text">Duplicados (D)</span></button>
+                            </nav>
 
 
 
@@ -15546,19 +15373,7 @@ html body .report-editor-container {
 
 
 
-                                <button type="button" class="cortana-btn-chat" id="cortanaOpenChatBtn" title="Conversar con Cortana en este lugar">
 
-
-
-
-
-                                    <i class="fa-solid fa-comments"></i> <span>Chat Cortana</span>
-
-
-
-
-
-                                </button>
 
 
 
@@ -22644,67 +22459,24 @@ html body .report-editor-container {
 
 
 
-                        <div style="display: flex; gap: 4px; flex-wrap: wrap; align-items: center;">
+<div style="display: flex; gap: 4px; flex-wrap: wrap; align-items: center;">
+    <button type="button" class="tab-header-btn active" id="re_tabBtnTodoJunto" data-tab="tab_descrip" onclick="if(window.switchEditorTab){try{window.switchEditorTab('tab_descrip')}catch(e){console.error('Error switching tab:', e);}}"><i class="fa-solid fa-list-check"></i> Todo Junto (3 en 1)</button>
 
+    <!-- Pestañas 100% Pantalla y Asistente Sinóptico ocultadas con exclusión total de eventos por seguridad UX -->
+    <button type="button" class="tab-header-btn" data-tab="tab_macro_full" style="display: none !important; color: #38bdf8; font-weight: 700;" tabindex="-1" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Macroscopía (100% Pantalla)</button>
 
+    <button type="button" class="tab-header-btn" data-tab="tab_micro_full" style="display: none !important; color: #c084fc; font-weight: 700;" tabindex="-1" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Microscopía (100% Pantalla)</button>
 
+    <button type="button" class="tab-header-btn" data-tab="tab_diag_full" style="display: none !important; color: #34d399; font-weight: 700;" tabindex="-1" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Diagnóstico (100% Pantalla)</button>
 
+    <button type="button" class="tab-header-btn" id="re_tabBtnSynoptic" data-tab="tab_synoptic" style="display: none !important; color: #a855f7; font-weight: 700;" tabindex="-1" aria-hidden="true"><i class="fa-solid fa-brain"></i> Asistente Sinóptico CAP</button>
 
-                            <button type="button" class="tab-header-btn active" data-tab="tab_descrip"><i class="fa-solid fa-list-check"></i> Todo Junto (3 en 1)</button>
+    <button type="button" class="tab-header-btn" id="re_tabBtnImg01" data-tab="tab_img01" onclick="if(window.switchEditorTab){try{window.switchEditorTab('tab_img01')}catch(e){console.error('Error switching tab:', e);}}"><i class="fa-regular fa-image"></i> Imagen 01</button>
 
+    <button type="button" class="tab-header-btn" id="re_tabBtnImg02" data-tab="tab_img02" onclick="if(window.switchEditorTab){try{window.switchEditorTab('tab_img02')}catch(e){console.error('Error switching tab:', e);}}"><i class="fa-regular fa-image"></i> Imagen 02</button>
 
-
-
-
-                            <!-- Pestañas 100% Pantalla y Asistente Sinóptico ocultadas para máxima limpieza ergonómica -->
-
-
-
-
-
-                            <button type="button" class="tab-header-btn" data-tab="tab_macro_full" style="display: none !important; color: #38bdf8; font-weight: 700;"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Macroscopía (100% Pantalla)</button>
-
-
-
-
-
-                            <button type="button" class="tab-header-btn" data-tab="tab_micro_full" style="display: none !important; color: #c084fc; font-weight: 700;"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Microscopía (100% Pantalla)</button>
-
-
-
-
-
-                            <button type="button" class="tab-header-btn" data-tab="tab_diag_full" style="display: none !important; color: #34d399; font-weight: 700;"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Diagnóstico (100% Pantalla)</button>
-
-
-
-
-
-                            <button type="button" class="tab-header-btn" id="re_tabBtnSynoptic" data-tab="tab_synoptic" style="display: none !important; color: #a855f7; font-weight: 700;"><i class="fa-solid fa-brain"></i> Asistente Sinóptico CAP</button>
-
-
-
-
-
-                            <button type="button" class="tab-header-btn" data-tab="tab_img01"><i class="fa-regular fa-image"></i> Imagen 01</button>
-
-
-
-
-
-                            <button type="button" class="tab-header-btn" data-tab="tab_img02"><i class="fa-regular fa-image"></i> Imagen 02</button>
-
-
-
-
-
-                            <button type="button" class="tab-header-btn" id="re_tabBtnMacro360" data-tab="tab_macro360" style="color: #38bdf8; font-weight: 700;"><i class="fa-solid fa-cube"></i> Macroscopía 360°</button>
-
-
-
-
-
-                        </div>
+    <button type="button" class="tab-header-btn" id="re_tabBtnMacro360" data-tab="tab_macro360" style="color: #38bdf8; font-weight: 700;" onclick="if(window.switchEditorTab){try{window.switchEditorTab('tab_macro360')}catch(e){console.error('Error switching tab:', e);}}"><i class="fa-solid fa-cube"></i> Macroscopía 360°</button>
+</div>
 
 
 
@@ -27088,139 +26860,7 @@ html body .report-editor-container {
 
 
 
-                            <i class="fa-solid fa-file-code" style="color: #059669;"></i> Generar Archivo Maestro (real_supabase_backup.js?v=20261106_v1252_macro_live
-
-
-
-
-
-                        </strong>
-
-
-
-
-
-                        <span style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-top: 4px;">
-
-
-
-
-
-                            Crea una copia congelada con los 1,120+ expedientes para arranque instantáneo de la web.
-
-
-
-
-
-                        </span>
-
-
-
-
-
-                    </div>
-
-
-
-
-
-                    <button type="button" class="btn btn-success" style="white-space: nowrap; padding: 8px 16px; font-weight: 700; font-size: 0.85rem;" onclick="window.exportMasterJsBackup && window.exportMasterJsBackup();">
-
-
-
-
-
-                        <i class="fa-solid fa-code"></i> Generar .JS
-
-
-
-
-
-                    </button>
-
-
-
-
-
-                </div>
-
-
-
-
-
-
-
-
-
-
-
-                <!-- Opción 3: Restaurar desde Respaldo JSON -->
-
-
-
-
-
-                <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-
-
-
-
-
-                    <div>
-
-
-
-
-
-                        <strong style="color: var(--text-primary); font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
-
-
-
-
-
-                            <i class="fa-solid fa-upload" style="color: #d97706;"></i> Restaurar Datos desde Archivo JSON
-
-
-
-
-
-                        </strong>
-
-
-
-
-
-                        <span style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-top: 4px;">
-
-
-
-
-
-                            Carga un archivo de respaldo previo. Se fusionará de forma segura sin crear duplicados.
-
-
-
-
-
-                        </span>
-
-
-
-
-
-                    </div>
-
-
-
-
-
-                    <div>
-
-
-
-
-
-                        <input type="file" id="backupJsonFileInput" accept=".json" style="display: none;" onchange="if (this.files && this.files[0]) { window.importDatabaseBackupJSON && window.importDatabaseBackupJSON(this.files[0]); this.value = ''; }">
+                            <i class="fa-solid fa-file-code" style="color: #059669;"></i> Generar Archivo Maestro (real_supabase_backup.js?v=20261218_234156''; }">
 
 
 
@@ -27796,19 +27436,7 @@ html body .report-editor-container {
 
 
 
-    <script src="real_supabase_backup.js"></script>
-
-
-
-
-
-    <script>
-
-
-
-
-
-    if (typeof window !== 'undefined' && Array.isArray(window.REAL_SUPABASE_BACKUP)) {
+<script>if(window.REAL_SUPABASE_BACKUP&&!Array.isArray(window.REAL_SUPABASE_BACKUP)&&Array.isArray(window.REAL_SUPABASE_BACKUP.pacientes)){window.REAL_SUPABASE_BACKUP=window.REAL_SUPABASE_BACKUP.pacientes;} if (typeof window.REAL_SUPABASE_BACKUP !== 'undefined' && Array.isArray(window.REAL_SUPABASE_BACKUP)) {
 
 
 
@@ -27826,13 +27454,13 @@ html body .report-editor-container {
 
 
 
-    }
+    }</script>
 
 
 
 
 
-    </script>
+
 
 
 
@@ -27935,9 +27563,11 @@ html body .report-editor-container {
 
 
               try {
+                  if (window.__localMergeReady !== true) return;
 
-
-                  var pts = window.REAL_SUPABASE_PATIENTS || window.realSupabaseBackup || window.REAL_SUPABASE_BACKUP || window.patientDatabase || [];
+                  var pts = (Array.isArray(window.patientDatabase) && window.patientDatabase.length > 0)
+                      ? window.patientDatabase
+                      : (window.REAL_SUPABASE_PATIENTS || window.realSupabaseBackup || window.REAL_SUPABASE_BACKUP || []);
 
 
                   if (!Array.isArray(pts) || pts.length === 0) return;
@@ -27980,29 +27610,22 @@ html body .report-editor-container {
 
 
                       var s = item.service;
-
-
-                      if (!s || (s !== 'C' && s !== 'Q' && s !== 'I')) {
-
-
-                          if (codeUpper.includes('C-') || codeUpper.endsWith('C') || /C[-_\s0-9]|^C\d|\dC\d/.test(codeUpper) || espUpper.includes('PAPANICOLAOU') || espUpper.includes('CITOLOG')) {
-
-
+                      if (codeUpper.includes('Q-') || /\dQ[-_\s]?\d/.test(codeUpper)) {
+                          s = 'Q';
+                          item.service = 'Q';
+                      } else if (codeUpper.includes('C-') || /\dC[-_\s]?\d/.test(codeUpper)) {
+                          s = 'C';
+                          item.service = 'C';
+                      } else if (codeUpper.includes('I-') || /\dI[-_\s]?\d/.test(codeUpper)) {
+                          s = 'I';
+                          item.service = 'I';
+                      } else if (!s || (s !== 'C' && s !== 'Q' && s !== 'I')) {
+                          if (codeUpper.endsWith('C') || espUpper.includes('PAPANICOLAOU') || espUpper.includes('CITOLOG')) {
                               s = 'C';
-
-
                           } else {
-
-
                               s = 'Q';
-
-
                           }
-
-
                           item.service = s;
-
-
                       }
 
 
@@ -28149,7 +27772,21 @@ html body .report-editor-container {
 
 
 
-                  var displaySet = cleanPts.slice(0, 30);
+                  var pageSize = 30;
+                  var totalPages = Math.max(1, Math.ceil(cleanPts.length / pageSize));
+                  if (!window._lastDirectFilterKey) window._lastDirectFilterKey = '';
+                  var filterKey = String(sTab) + '||' + String(q || '');
+                  if (filterKey !== window._lastDirectFilterKey) {
+                      window.currentDirectPage = 1;
+                      window._lastDirectFilterKey = filterKey;
+                  }
+                  var curPage = parseInt(window.currentDirectPage || 1, 10);
+                  if (isNaN(curPage) || curPage < 1) curPage = 1;
+                  if (curPage > totalPages) curPage = totalPages;
+                  window.currentDirectPage = curPage;
+                  var startIdx = (curPage - 1) * pageSize;
+                  var endIdx = Math.min(startIdx + pageSize, cleanPts.length);
+                  var displaySet = cleanPts.slice(startIdx, endIdx);
 
 
                   var tbody = document.getElementById('tableBody');
@@ -28287,7 +27924,7 @@ html body .report-editor-container {
                                       '<button type="button" class="action-btn download-pdf-btn" onclick="window.handleAction ? window.handleAction(\'descargar_pdf\',\'' + cod + '\') : (window.descargarPdfDirecto ? window.descargarPdfDirecto(\'' + cod + '\') : window.open(\'imprimir.html?autoDownload=true&codAtencion=\' + encodeURIComponent(\'' + cod + '\'), \'_blank\'))" title="Descargar PDF Oficial" style="background:#0284c7;color:#fff;border:none;min-height:28px;padding:4px 8px;border-radius:5px;cursor:pointer;font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;"><i class="fa-solid fa-download" style="pointer-events:none;"></i></button>' +
 
 
-                                      '<button type="button" class="action-btn kebab-btn" onclick="window.toggleActionMenu ? window.toggleActionMenu(event,\'' + cod + '\') : null" title="Más opciones" style="background:#334155;color:#fff;border:none;min-height:28px;width:28px;padding:0;border-radius:5px;cursor:pointer;font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;"><i class="fa-solid fa-ellipsis-vertical" style="pointer-events:none;"></i></button>' +
+                                      '<button type="button" class="action-btn delete-row-btn" onclick="event.stopPropagation(); if (confirm(\'¿Está seguro de eliminar el registro ' + cod + '? Esta acción no se puede deshacer.\')) { window.handleAction && window.handleAction(\'eliminar\', \'' + cod + '\'); }" title="Eliminar Registro" style="background:#dc2626;color:#fff;border:none;min-height:28px;padding:4px 8px;border-radius:5px;cursor:pointer;font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;"><i class="fa-solid fa-trash" style="pointer-events:none;"></i></button>' + '<button type="button" class="action-btn kebab-btn" onclick="window.toggleActionMenu ? window.toggleActionMenu(event,\'' + cod + '\') : null" title="Más opciones" style="background:#334155;color:#fff;border:none;min-height:28px;width:28px;padding:0;border-radius:5px;cursor:pointer;font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;"><i class="fa-solid fa-ellipsis-vertical" style="pointer-events:none;"></i></button>' +
 
 
                                   '</div>' +
@@ -28308,7 +27945,44 @@ html body .report-editor-container {
                       var info = document.getElementById('patientsTableInfo');
 
 
-                      if (info) info.textContent = 'Mostrando 1 - ' + displaySet.length + ' de ' + cleanPts.length + ' registros';
+                      if (info) info.textContent = 'Mostrando ' + (cleanPts.length ? (startIdx + 1) : 0) + ' - ' + endIdx + ' de ' + cleanPts.length + ' registros';
+                      var pagEl = document.getElementById('patientsPagination');
+                      if (pagEl) {
+                          if (totalPages <= 1) {
+                              pagEl.innerHTML = '';
+                          } else {
+                              var pHtml = '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">';
+                              var btnStyle = 'padding:6px 11px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer;font-size:0.82rem;font-weight:600;';
+                              var activeStyle = 'padding:6px 11px;border-radius:8px;border:1px solid #38bdf8;background:#0284c7;color:#ffffff;cursor:pointer;font-size:0.82rem;font-weight:700;';
+                              var disStyle = 'padding:6px 11px;border-radius:8px;border:1px solid #1e293b;background:#0f172a;color:#475569;cursor:not-allowed;font-size:0.82rem;font-weight:600;';
+                              pHtml += '<button type="button" ' + (curPage <= 1 ? 'disabled style="' + disStyle + '"' : 'style="' + btnStyle + '" onclick="window.goToDirectPage(1)"') + ' title="Primera página">«</button>';
+                              pHtml += '<button type="button" ' + (curPage <= 1 ? 'disabled style="' + disStyle + '"' : 'style="' + btnStyle + '" onclick="window.goToDirectPage(' + (curPage - 1) + ')"') + ' title="Anterior">‹ Anterior</button>';
+                              var winStart = Math.max(1, curPage - 2);
+                              var winEnd = Math.min(totalPages, curPage + 2);
+                              if (winStart > 1) {
+                                  pHtml += '<button type="button" style="' + btnStyle + '" onclick="window.goToDirectPage(1)">1</button>';
+                                  if (winStart > 2) pHtml += '<span style="color:#64748b;padding:0 4px;">...</span>';
+                              }
+                              for (var p = winStart; p <= winEnd; p++) {
+                                  pHtml += '<button type="button" style="' + (p === curPage ? activeStyle : btnStyle) + '" onclick="window.goToDirectPage(' + p + ')">' + p + '</button>';
+                              }
+                              if (winEnd < totalPages) {
+                                  if (winEnd < totalPages - 1) pHtml += '<span style="color:#64748b;padding:0 4px;">...</span>';
+                                  pHtml += '<button type="button" style="' + btnStyle + '" onclick="window.goToDirectPage(' + totalPages + ')">' + totalPages + '</button>';
+                              }
+                              pHtml += '<button type="button" ' + (curPage >= totalPages ? 'disabled style="' + disStyle + '"' : 'style="' + btnStyle + '" onclick="window.goToDirectPage(' + (curPage + 1) + ')"') + ' title="Siguiente">Siguiente ›</button>';
+                              pHtml += '<button type="button" ' + (curPage >= totalPages ? 'disabled style="' + disStyle + '"' : 'style="' + btnStyle + '" onclick="window.goToDirectPage(' + totalPages + ')"') + ' title="Última página">»</button>';
+                              pHtml += '</div>';
+                              pagEl.innerHTML = pHtml;
+                          }
+                      }
+                      if (!window.goToDirectPage) {
+                          window.goToDirectPage = function(p) {
+                              window.currentDirectPage = p;
+                              var si = document.getElementById('searchInput') || document.getElementById('searchPatientsInput');
+                              window.renderTableDirecto(window.currentServiceTab || 'Q', si ? si.value : '');
+                          };
+                      }
 
 
                   }
@@ -28563,7 +28237,7 @@ html body .report-editor-container {
 
 
 
-    <script src="plantillas_data.js?v=20261108_elite_soberano" defer></script>
+    <script src="plantillas_data.js?v=20261127_v1310"></script>
 
 
 
@@ -28599,19 +28273,10 @@ html body .report-editor-container {
 
 
 
-    <script src="script.js?v=20261113_guardar_infallible_ok" defer></script>
-
-
-
-
+    <script src="script.js?v=20261217_1630" defer></script>
 
     <!-- Script de Lógica del Listado -->
-
-
-
-
-
-    <script type="module" src="main.js?v=20261113_guardar_infallible_ok"></script>
+    <script type="module" src="main.js?v=20261217_1630"></script>
 
 
 
@@ -38970,102 +38635,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reportes - JC Path Lab</title>
-
-    <!-- SEO & JSON‑LD -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "MedicalBusiness",
-        "name": "JC Path Lab",
-        "url": "https://www.jcpathlab.cl",
-        "logo": "https://www.jcpathlab.cl/assets/logo.svg",
-        "sameAs": [
-            "https://www.facebook.com/jcpathlab",
-            "https://www.twitter.com/jcpathlab"
-        ],
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Av. Los Conquistadores 1234",
-            "addressLocality": "Santiago",
-            "addressRegion": "RM",
-            "postalCode": "8320000",
-            "addressCountry": "CL"
-        },
-        "telephone": "+56 2 1234 5678",
-        "priceRange": "$$"
-    }
-    </script>
-
-    <!-- Estilos -->
-    <link rel="stylesheet" href="styles/main.css">
-    <style>
-        :root{
-            --bg-dark:#0F172A;
-            --bg-light:#F8FAFC;
-            --blue:#0284C7;
-            --green:#10B981;
-            --amber:#F59E0B;
-            --red:#EF4444;
-        }
-        body{margin:0;font-family:Arial,sans-serif;background-color:var(--bg-dark);color:var(--bg-light);}
-        .mobile-bottom-dock{
-            position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;
-            background-color:var(--bg-dark);border-top:1px solid #2d3748;padding:0.5rem 0;
-        }
-        .mobile-dock-btn{
-            background:none;border:none;color:var(--bg-light);font-size:1rem;cursor:pointer;
-        }
-        .mobile-dock-btn:hover{color:var(--blue);}
-    </style>
-</head>
-<body>
-
-    <!-- Contenido principal -->
-    <main id="mainContent">
-        <section id="reportList">
-            <!-- Placeholder para la lista de reportes -->
-        </section>
-    </main>
-
     <!-- BARRA DE NAVEGACIÓN MÓVIL INFERIOR Y ACCESO RÁPIDO ANDROID -->
-    <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Navegación móvil">
-        <button class="mobile-dock-btn" id="btnHomeMobile" aria-label="Inicio" type="button">
-            <svg width="24" height="24" fill="currentColor"><!-- icono home --></svg>
-        </button>
-        <button class="mobile-dock-btn" id="btnSearchMobile" aria-label="Buscar" type="button">
-            <svg width="24" height="24" fill="currentColor"><!-- icono search --></svg>
-        </button>
-        <button class="mobile-dock-btn" id="btnInstallAppMobile" aria-label="Instalar App" type="button">
-            <svg width="24" height="24" fill="currentColor"><!-- icono download --></svg>
-        </button>
-        <button class="mobile-dock-btn" id="btnProfileMobile" aria-label="Perfil" type="button">
-            <svg width="24" height="24" fill="currentColor"><!-- icono user --></svg>
-        </button>
-    </nav>
 
-    <!-- Scripts -->
-    <script src="scripts/ui_report_editor.js"></script>
-    <script src="scripts/db_service.js"></script>
-    <script src="scripts/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const installBtn = document.getElementById('btnInstallAppMobile');
-            if (installBtn) {
-                installBtn.addEventListener('click', () => {
-                    console.log('Solicitud de instalación iniciada');
-                });
-            }
-        });
-    </script>
-</body>
-</html>
+
+
+
+
+    <nav class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Navegación móvil">
 
 
 
@@ -39143,7 +38719,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-        <button type="button" class="mobile-dock-btn" id="btnInstallApp" onclick="if(window.deferredInstallPrompt){window.deferredInstallPrompt.prompt();} else { alert('Para instalar en tu celular Android:\n1. Toca el menú del navegador (tres puntos ⋮)\n2. Selecciona «Instalar aplicación» o «Agregar a la pantalla principal»\n\nQuedará como una app nativa con acceso offline y cámara.'); }">
+        <button type="button" class="mobile-dock-btn" id="btnInstallAppMobile" onclick="if(window.deferredInstallPrompt){window.deferredInstallPrompt.prompt();} else { alert('Para instalar en tu celular Android:\n1. Toca el menú del navegador (tres puntos ⋮)\n2. Selecciona «Instalar aplicación» o «Agregar a la pantalla principal»\n\nQuedará como una app nativa con acceso offline y cámara.'); }">
 
 
 
@@ -39425,175 +39001,19 @@ window.cortanaFiltrar = function(tipo) {
 
 
 
-<!DOCTYPE html>
-<html lang="es" class="h-full bg-[#0F172A]">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slice Reportes | JC Path Lab</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        dark: {
-                            900: '#0B1120',
-                            800: '#0F172A',
-                            700: '#1E293B',
-                            600: '#334155'
-                        },
-                        clinical: {
-                            cyan: '#0284C7',
-                            emerald: '#10B981',
-                            amber: '#F59E0B',
-                            violet: '#7C3AED',
-                            rose: '#EF4444'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="h-full text-[#F8FAFC] font-sans antialiased bg-[#0F172A] flex flex-col justify-between">
-    <header class="bg-[#1E293B] border-b border-[#334155] px-6 py-4 flex items-center justify-between shadow-lg">
-        <div class="flex items-center space-x-4">
-            <div class="flex items-center space-x-2">
-                <span class="w-3 h-3 rounded-full bg-[#10B981] animate-pulse"></span>
-                <h1 class="text-xl font-bold tracking-wide text-[#F8FAFC]">JC PATH LAB <span class="text-[#0284C7] font-mono text-sm">GOLIATH OMEGA</span></h1>
-            </div>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-[#0284C7]/20 text-[#0284C7] font-mono border border-[#0284C7]/30">SLICE REPORTES v12.0</span>
-        </div>
-        <div class="flex items-center space-x-3">
-            <span id="tenant-indicator" class="text-xs text-[#94A3B8] font-mono">Dr. Josehp Christopher Castillo Cuenca - Master Tenant</span>
-            <button onclick="window.location.reload()" class="p-2 rounded-lg bg-[#334155] hover:bg-[#475569] text-[#F8FAFC] transition-colors" title="Recargar vista">
-                <i class="fa-solid fa-rotate"></i>
-            </button>
-        </div>
-    </header>
+        if (typeof window.setCurrentService === 'function') window.setCurrentService('C');
 
-    <main class="flex-1 p-6 max-w-7xl w-full mx-auto space-y-6">
-        <div class="bg-[#1E293B] border border-[#334155] rounded-xl p-6 shadow-xl">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
-                <div>
-                    <h2 class="text-lg font-semibold text-[#F8FAFC]">Panel de Control de Cortes Histológicos</h2>
-                    <p class="text-sm text-[#94A3B8]">Gestión monótona Zero-Loss y filtrado dinámico asistido por Cortana.</p>
-                </div>
-                <div class="flex items-center space-x-2 w-full md:w-auto">
-                    <div class="relative flex-1 md:w-80">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#94A3B8]">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </span>
-                        <input type="text" id="searchInput" placeholder="Buscar por código, paciente..." class="w-full pl-10 pr-4 py-2 bg-[#0F172A] border border-[#334155] rounded-lg text-sm text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-[#0284C7] font-mono" oninput="handleSearchInput(event)">
-                    </div>
-                </div>
-            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                <div onclick="if(typeof window.setCurrentService === 'function') window.setCurrentService('C'); if(typeof window.applyFilters === 'function') window.applyFilters(true);" class="bg-[#0F172A] border border-[#334155] hover:border-[#0284C7] p-4 rounded-xl cursor-pointer transition-all">
-                    <div class="text-xs text-[#94A3B8] font-mono">SERVICIO</div>
-                    <div class="text-xl font-bold text-[#0284C7] mt-1">Citología / Cortes</div>
-                </div>
-                <div onclick="filtrarEstado('proceso')" class="bg-[#0F172A] border border-[#334155] hover:border-[#F59E0B] p-4 rounded-xl cursor-pointer transition-all">
-                    <div class="text-xs text-[#94A3B8] font-mono">ESTADO</div>
-                    <div class="text-xl font-bold text-[#F59E0B] mt-1">En Proceso</div>
-                </div>
-                <div class="bg-[#0F172A] border border-[#334155] p-4 rounded-xl">
-                    <div class="text-xs text-[#94A3B8] font-mono">LISTOS / FIRMADOS</div>
-                    <div class="text-xl font-bold text-[#10B981] mt-1" id="count-listos">0</div>
-                </div>
-                <div class="bg-[#0F172A] border border-[#334155] p-4 rounded-xl">
-                    <div class="text-xs text-[#94A3B8] font-mono">TOTAL REGISTROS</div>
-                    <div class="text-xl font-bold text-[#F8FAFC] mt-1" id="count-total">0</div>
-                </div>
-            </div>
 
-            <div class="overflow-x-auto border border-[#334155] rounded-lg">
-                <table class="w-full text-left border-collapse" id="tabla-reportes">
-                    <thead>
-                        <tr class="bg-[#0F172A] text-[#94A3B8] text-xs font-mono border-b border-[#334155]">
-                            <th class="p-3">CORRELATIVO</th>
-                            <th class="p-3">PACIENTE</th>
-                            <th class="p-3">MUESTRA</th>
-                            <th class="p-3">ESTADO</th>
-                            <th class="p-3 text-right">ACCIONES</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-[#334155] text-sm" id="tbody-reportes">
-                        <tr>
-                            <td colspan="5" class="p-6 text-center text-[#64748B] font-mono">Esperando sincronización de base de datos WAL...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </main>
 
-    <footer class="bg-[#1E293B] border-t border-[#334155] px-6 py-4 text-center text-xs text-[#94A3B8] font-mono">
-        JC Path Lab © 2026 — Autoridad Suprema Dr. Josehp Christopher Castillo Cuenca. Arquitectura Zero-Loss Activada.
-    </footer>
 
-    <script>
-        window.setCurrentService = function(service) {
-            console.log("Servicio activo:", service);
-        };
+        if (typeof window.applyFilters === 'function') window.applyFilters(true);
 
-        window.applyFilters = function(reset) {
-            console.log("Aplicando filtros, reset:", reset);
-            const tbody = document.getElementById('tbody-reportes');
-            if (tbody) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td class="p-3 font-mono text-[#0284C7]">26Q-383</td>
-                        <td class="p-3">Paciente Demo JC Path Lab</td>
-                        <td class="p-3">Cortes Histológicos</td>
-                        <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30">FIRMADO / LISTO</span></td>
-                        <td class="p-3 text-right"><button onclick="descargarPdf('26Q-383')" class="px-3 py-1 bg-[#0284C7] hover:bg-[#0369a1] text-white rounded text-xs font-semibold transition-colors">PDF 1-Clic</button></td>
-                    </tr>
-                `;
-            }
-            const countListos = document.getElementById('count-listos');
-            if (countListos) countListos.textContent = "1";
-            const countTotal = document.getElementById('count-total');
-            if (countTotal) countTotal.textContent = "1";
-        };
 
-        function filtrarEstado(tipo) {
-            if (tipo === 'listo') {
-                if (typeof window.setCurrentService === 'function') window.setCurrentService('C');
-                if (typeof window.applyFilters === 'function') window.applyFilters(true);
-            } else if (tipo === 'proceso') {
-                if (typeof window.setCurrentService === 'function') window.setCurrentService('P');
-                if (typeof window.applyFilters === 'function') window.applyFilters(true);
-            }
-        }
 
-        function handleSearchInput(event) {
-            const query = event.target.value;
-            console.log("Búsqueda fonética en curso:", query);
-        }
 
-        function descargarPdf(correlativo) {
-            console.log("Descargando PDF para correlativo:", correlativo);
-        }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof window.applyFilters === 'function') {
-                window.applyFilters(true);
-            }
-        });
-    </script>
-    <!-- Enlace flotante de WhatsApp eliminado por orden técnica estricta -->
-</body>
-</html>
+    } else if (tipo === 'proceso') {
 
 
 
@@ -39683,36 +39103,421 @@ window.cortanaFiltrar = function(tipo) {
 
 
 
-window.cortanaAbrirChat = function() {
+(function initCortanaCarbonDuplexSuite() {
+    const DUPLEX_URL = 'http://127.0.0.1:8799/api/conversar';
+    const bar = document.getElementById('cortanaTableSearchBar');
+    const searchInput = document.getElementById('cortanaSearchInput');
+    const clearBtn = document.getElementById('cortanaClearBtn');
+    const openChatBtn = document.getElementById('cortanaOpenChatBtn');
+    const panel = document.getElementById('cortanaInlinePanel');
+    const closeBtn = document.getElementById('cortanaInlineCloseBtn');
+    const msgBox = document.getElementById('cortanaInlineMessages');
+
+    // Inyectar estilos elegantes para el panel conversacional y chips rapidos
+    const st = document.createElement('style');
+    st.textContent = `
+      .cortana-duplex-chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:2px; }
+      .cortana-chip { background:rgba(30,41,59,0.85); color:#cbd5e1; border:1px solid rgba(148,163,184,0.25); border-radius:999px; padding:3px 11px; font-size:11.5px; font-weight:600; cursor:pointer; transition:all .15s ease; }
+      .cortana-chip:hover, .cortana-chip.active { background:rgba(2,132,199,0.28); color:#e0f2fe; border-color:#38bdf8; }
+      .cortana-voice-btn { display:inline-flex; align-items:center; gap:6px; height:42px; padding:0 18px; background:rgba(16,185,129,0.12); color:#34D399; border:none; border-radius:10px; font-weight:600; letter-spacing:0.02em; font-size:12.5px; cursor:pointer; transition:background .2s ease, transform .15s ease; }
+      .cortana-voice-btn:hover { background:rgba(16,185,129,0.22); }
+      .cortana-voice-btn.listening { background:rgba(239,68,68,0.25); color:#fca5a5; border-color:#ef4444; box-shadow:0 0 12px rgba(239,68,68,0.45); }
+      #cortanaInlinePanel { display: none !important; }
+      .cortana-inline-header { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(2,132,199,0.14); border-bottom:1px solid rgba(56,189,248,0.22); }
+      .cortana-inline-profile { display:flex; align-items:center; gap:10px; color:#f8fafc; font-size:13px; }
+      .cortana-inline-titles { display:flex; flex-direction:column; line-height:1.25; }
+      .cortana-inline-titles span { font-size:11px; color:#7dd3fc; }
+      .cortana-inline-close-btn { background:transparent; border:1px solid rgba(148,163,184,0.3); color:#cbd5e1; border-radius:6px; width:28px; height:28px; cursor:pointer; }
+      #cortanaInlineMessages { max-height:240px; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; font-size:13px; }
+      .cortana-msg { padding:9px 12px; border-radius:9px; line-height:1.45; max-width:92%; }
+      .cortana-msg.ai { background:rgba(30,41,59,0.9); border-left:3px solid #38bdf8; color:#f1f5f9; align-self:flex-start; }
+      .cortana-msg.user { background:rgba(2,132,199,0.28); border:1px solid rgba(56,189,248,0.4); color:#ffffff; align-self:flex-end; }
+      .cortana-chat-compose { display:flex; gap:8px; padding:10px 14px; border-top:1px solid rgba(148,163,184,0.18); background:rgba(9,14,26,0.9); }
+      .cortana-chat-compose input { flex:1; height:36px; padding:0 12px; border-radius:8px; border:1px solid rgba(56,189,248,0.35); background:#0f172a; color:#f8fafc; font-size:13px; }
+      .cortana-chat-compose button { height:36px; padding:0 15px; border-radius:8px; border:none; background:#0284c7; color:#fff; font-weight:700; cursor:pointer; }
+      .cortana-case-link { display:inline-block; margin:3px 4px 0 0; padding:2px 8px; border-radius:5px; background:rgba(56,189,248,0.18); border:1px solid rgba(56,189,248,0.4); color:#7dd3fc; font-weight:700; font-size:11.5px; cursor:pointer; text-decoration:none; }
+    `;
+    document.head.appendChild(st);
+
+    function norm(s) {
+        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function getAllPatients() {
+        if (Array.isArray(window.REAL_SUPABASE_BACKUP) && window.REAL_SUPABASE_BACKUP.length) return window.REAL_SUPABASE_BACKUP;
+        try {
+            const loc = JSON.parse(localStorage.getItem('patientDatabaseLocal') || '[]');
+            if (loc.length) return loc;
+        } catch(e) {}
+        return [];
+    }
+
+    function filtrarTablaMulticriterio(rawQuery) {
+        const q = norm(rawQuery);
+        if (clearBtn) clearBtn.style.display = q ? 'inline-flex' : 'none';
+        const mob = document.getElementById('mobileQuickSearchInput');
+        const codIn = document.getElementById('codAtencion');
+        const nomIn = document.getElementById('nomPaciente');
+        const apeIn = document.getElementById('apePaciente');
+        const dniIn = document.getElementById('dni');
+        const medIn = document.getElementById('medSolicitante');
+
+        // Limpiar filtros previos especificos antes de aplicar busqueda global
+        [codIn, nomIn, apeIn, dniIn, medIn].forEach(el => { if (el) el.value = ''; });
+        if (mob) {
+            mob.value = rawQuery || '';
+            mob.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (/^\d{7,8}$/.test(q) && dniIn) {
+            dniIn.value = q;
+        } else if (/^\d{2}[qci][-\s]?\d+/i.test(q) && codIn) {
+            codIn.value = rawQuery.trim();
+        }
+        if (typeof window.applyFilters === 'function') {
+            window.applyFilters(true);
+        }
+
+        // Filtro adicional instantaneo sobre filas renderizadas si busca por diagnostico/organo/estado
+        if (q && !/^\d{7,8}$/.test(q) && !/^\d{2}[qci]/i.test(q)) {
+            setTimeout(() => {
+                const rows = document.querySelectorAll('#tableBody tr');
+                if (rows.length > 1) {
+                    const tokens = q.split(/\s+/).filter(Boolean);
+                    rows.forEach(tr => {
+                        const txt = norm(tr.textContent);
+                        const matchRow = tokens.every(t => txt.includes(t));
+                        tr.style.display = matchRow ? '' : 'none';
+                    });
+                }
+            }, 60);
+        }
+    }
+
+    function buscarExpedientesInteligente(consulta) {
+        const pats = getAllPatients();
+        const q = norm(consulta)
+            .replace(/\b(buscame|buscar|busca|muestrame|mostrar|dame|casos|pacientes|informes|del|de|la|el|los|las|con|por|favor|cortana)\b/g, ' ')
+            .replace(/\s+/g, ' ').trim();
+        if (!q) return pats.slice(0, 8);
+
+        if (q.includes('pendiente') || q.includes('proceso') || q.includes('sin firmar')) {
+            return pats.filter(p => !p.firmado && norm(p.estado) !== 'completado');
+        }
+        if (q.includes('firmado') || q.includes('listo') || q.includes('completado')) {
+            return pats.filter(p => p.firmado || norm(p.estado) === 'completado');
+        }
+        const tokens = q.split(/\s+/).filter(t => t.length >= 2);
+        return pats.filter(p => {
+            const blob = norm([
+                p.codAtencion, p.codigo, p.dni, p.paciente, p.nombres, p.apellidos,
+                p.medSolicitante, p.clinica, p.especimen, p.muestra, p.diagnostico, p.diagFinal, p.fecRegistro, p.fecEntrega
+            ].join(' '));
+            return tokens.every(t => blob.includes(t));
+        });
+    }
+
+    function agregarMensajeCortana(html, rol) {
+        if (!msgBox) return;
+        const div = document.createElement('div');
+        div.className = 'cortana-msg ' + (rol === 'user' ? 'user' : 'ai');
+        div.innerHTML = html;
+        msgBox.appendChild(div);
+        msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    async function procesarConsultaCortana(texto) {
+        const clean = String(texto || '').trim();
+        if (!clean) return;
+        if (panel) panel.style.display = 'block';
+        agregarMensajeCortana(clean.replace(/</g, '&lt;'), 'user');
+
+        // 1. Comando directo abrir/imprimir informe
+        const mCod = clean.match(/\b(2\d[QCIqci][-\s]?\d{1,4})\b/);
+        if (mCod && /\b(abre|abrir|edita|editar)\b/i.test(clean)) {
+            const cod = mCod[1].toUpperCase().replace(/\s+/g, '-');
+            agregarMensajeCortana(`Abriendo ficha clínica <b>${cod}</b>...`, 'ai');
+            if (typeof window.handleAction === 'function') window.handleAction('editar', cod);
+            return;
+        }
+        if (mCod && /\b(pdf|imprim|descarg|vista previa)\b/i.test(clean)) {
+            const cod = mCod[1].toUpperCase().replace(/\s+/g, '-');
+            agregarMensajeCortana(`Abriendo informe A4 oficial de <b>${cod}</b>...`, 'ai');
+            window.open('imprimir.html?codAtencion=' + encodeURIComponent(cod), '_blank');
+            return;
+        }
+
+        // 2. Busqueda local multicriterio instantanea (<2ms)
+        const hallados = buscarExpedientesInteligente(clean);
+        if (searchInput) {
+            const qFiltro = mCod ? mCod[1] : clean.replace(/\b(buscame|buscar|busca|muestrame|casos|pacientes|del|de|con|cortana)\b/gi, '').trim();
+            if (qFiltro.length >= 2 && hallados.length > 0 && hallados.length <= 200) {
+                searchInput.value = qFiltro;
+                filtrarTablaMulticriterio(qFiltro);
+            }
+        }
+
+        let resumenLocal = '';
+        if (hallados.length > 0) {
+            const top = hallados.slice(0, 6).map(p => {
+                const cod = p.codAtencion || p.codigo || '';
+                const nom = p.paciente || ((p.apellidos || '') + ', ' + (p.nombres || ''));
+                const est = (p.firmado || norm(p.estado) === 'completado') ? '✅' : '⏳';
+                return `<a class="cortana-case-link" onclick="window.handleAction ? window.handleAction('editar','${cod}') : window.open('imprimir.html?codAtencion=${cod}','_blank')">${est} ${cod} • ${nom}</a>`;
+            }).join('');
+            resumenLocal = `Encontré <b>${hallados.length}</b> expediente(s) relacionados en JC PATH LAB:<br>${top}`;
+            agregarMensajeCortana(resumenLocal, 'ai');
+        }
+
+        // 3. Enlace en vivo con el Cerebro Gemini Carbon Duplex local (http://127.0.0.1:8799/api/conversar)
+        try {
+            const ctrl = new AbortController();
+            const tId = setTimeout(() => ctrl.abort(), 12000);
+            const ctxBreve = hallados.slice(0, 5).map(p => `${p.codAtencion||p.codigo}: ${p.paciente||''} | DNI:${p.dni||''} | Muestra:${p.especimen||''} | Entrega:${p.fecEntrega||''}`).join(' ; ');
+            const r = await fetch(DUPLEX_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    mensaje: `[CORTANA WEB JC PATH LAB] Consulta del Dr. Castillo: "${clean}". Coincidencias en BD (${hallados.length}): ${ctxBreve || 'ninguna exacta'}. Responde breve y ejecutivo.`,
+                    modo_hibrido: true
+                }),
+                signal: ctrl.signal
+            });
+            clearTimeout(tId);
+            if (r.ok) {
+                const data = await r.json();
+                const respTxt = data.respuesta || data.resultado || data.mensaje || '';
+                if (respTxt) {
+                    agregarMensajeCortana(`<span style="color:#38bdf8;font-weight:700;">🧠 Carbon Duplex:</span> ` + String(respTxt).slice(0, 650).replace(/\n/g, '<br>'), 'ai');
+                    return;
+                }
+            }
+        } catch (eDuplex) {
+            if (hallados.length === 0) {
+                agregarMensajeCortana(`No hallé coincidencias directas para "<b>${clean.replace(/</g,'&lt;')}</b>" en la base cargada. Pruebe por apellido, DNI, código (ej. <code>26Q-394</code>), médico o muestra (ej. <code>próstata</code>).`, 'ai');
+            }
+        }
+    }
+
+    // Construir UI interna del panel e inyectar boton de Voz + Chips
+    if (bar && searchInput) {
+        const searchBox = bar.querySelector('.cortana-search-box');
 
 
 
+        searchInput.placeholder = "Buscar por paciente, DNI, código (26Q-394), médico, muestra o pregunte a Cortana y pulse Enter...";
+        let tDeb = null;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(tDeb);
+            tDeb = setTimeout(() => filtrarTablaMulticriterio(searchInput.value), 120);
+        });
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                procesarConsultaCortana(searchInput.value);
+            }
+        });
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                filtrarTablaMulticriterio('');
+            });
+        }
+    }
 
+    if (panel && !panel.querySelector('.cortana-chat-compose')) {
+        if (msgBox && !msgBox.children.length) {
+            agregarMensajeCortana('Hola Dr. Castillo. Soy <b>Cortana IA</b> acoplada a su <b>Cerebro Gemini Carbon Duplex</b>. Puede buscar por paciente, DNI, código, médico, órgano o dar órdenes como <i>"abre 26Q-394"</i> o <i>"búscame morcelados del Dr. Escalante"</i> (por texto o micrófono).', 'ai');
+        }
+        const comp = document.createElement('div');
+        comp.className = 'cortana-chat-compose';
+        comp.innerHTML = `<input type="text" id="cortanaChatInput" placeholder="Converse con Cortana Carbon Duplex (ej. 'casos de próstata de octubre' o 'abrir 26Q-392')..." autocomplete="off"><button type="button" id="cortanaChatSendBtn"><i class="fa-solid fa-paper-plane"></i> Enviar</button>`;
+        panel.appendChild(comp);
+        const cIn = comp.querySelector('#cortanaChatInput');
+        const cBtn = comp.querySelector('#cortanaChatSendBtn');
+        cBtn.addEventListener('click', () => { const v = cIn.value; cIn.value = ''; procesarConsultaCortana(v); });
+        cIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const v = cIn.value; cIn.value = ''; procesarConsultaCortana(v); } });
+    }
 
-    const fab = document.getElementById('cortanaFabBtn');
+    window.cortanaAbrirChat = function() {
+        if (!panel) return;
+        const vis = panel.style.display !== 'none';
+        panel.style.display = vis ? 'none' : 'block';
+        if (!vis) {
+            const cIn = document.getElementById('cortanaChatInput');
+            if (cIn) cIn.focus();
+        }
+    };
+    if (openChatBtn) openChatBtn.addEventListener('click', window.cortanaAbrirChat);
+    if (closeBtn) closeBtn.addEventListener('click', () => { if (panel) panel.style.display = 'none'; });
 
+    // === GARANTE INFALIBLE DE PLANTILLAS Y BOTONES DE CABINA (IMAGEN 2) ===
+    function ensureTemplatesWiredAndPopulated() {
+        const cats = window.defaultCategories || [];
+        const tpls = window.defaultTemplates || [];
+        if (!cats.length || !tpls.length) return;
 
+        const pairs = [
+            { catId: 're_catMacro', planId: 're_planMacro', tipo: 'Macroscopica', field: 'macro', boxId: 're_macroDesc' },
+            { catId: 're_catMicro', planId: 're_planMicro', tipo: 'Microscopica', field: 'micro', boxId: 're_microDesc' },
+            { catId: 're_catDiag',  planId: 're_planDiag',  tipo: 'Microscopica', field: 'diag',  boxId: 're_diagnostico' }
+        ];
 
+        const uniqueCatNames = Array.from(new Set(cats.map(c => String(c.categoria || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es'));
 
+        function fillPlansFor(pair, catVal) {
+            const planEl = document.getElementById(pair.planId);
+            if (!planEl) return;
+            const prevVal = planEl.value;
+            planEl.innerHTML = '<option value="">SELECCIONAR PLANTILLA (' + (catVal ? 'filtrada' : 'todas') + ')</option>';
+            let list = tpls;
+            if (catVal) {
+                const selCatObj = cats.find(c => String(c.id) === String(catVal));
+                const selName = selCatObj ? String(selCatObj.categoria || '').trim().toUpperCase() : String(catVal).trim().toUpperCase();
+                const matchingCatIds = new Set(cats.filter(c => String(c.categoria || '').trim().toUpperCase() === selName).map(c => String(c.id)));
+                matchingCatIds.add(String(catVal));
+                const filtered = tpls.filter(t => matchingCatIds.has(String(t.categoryId)));
+                if (filtered.length > 0) list = filtered;
+            }
+            list.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = String(t.id);
+                opt.textContent = t.titulo;
+                planEl.appendChild(opt);
+            });
+            if (prevVal && Array.from(planEl.options).some(o => o.value === String(prevVal))) {
+                planEl.value = String(prevVal);
+            }
+        }
 
-    if (fab) fab.click();
+        pairs.forEach(pair => {
+            const catEl = document.getElementById(pair.catId);
+            const planEl = document.getElementById(pair.planId);
+            if (!catEl || !planEl) return;
 
+            if (catEl.options.length <= 1) {
+                const prevCat = catEl.value;
+                catEl.innerHTML = '<option value="">SELECCIONAR ESPECIALIDAD</option>';
+                uniqueCatNames.forEach(name => {
+                    const match = cats.find(c => String(c.categoria || '').trim() === name && c.tipo === pair.tipo)
+                               || cats.find(c => String(c.categoria || '').trim() === name);
+                    if (match) {
+                        const opt = document.createElement('option');
+                        opt.value = String(match.id);
+                        opt.textContent = name;
+                        catEl.appendChild(opt);
+                    }
+                });
+                if (prevCat) catEl.value = prevCat;
+            }
 
+            if (planEl.options.length <= 1) {
+                fillPlansFor(pair, catEl.value);
+            }
 
+            if (!catEl._kryptonBound) {
+                catEl._kryptonBound = true;
+                catEl.addEventListener('change', () => {
+                    fillPlansFor(pair, catEl.value);
+                });
+            }
 
+            if (!planEl._kryptonBound) {
+                planEl._kryptonBound = true;
+                planEl.addEventListener('change', () => {
+                    const tpl = tpls.find(t => String(t.id) === String(planEl.value));
+                    if (!tpl) return;
+                    // Si elige en Macroscopia y micro/diag estan vacios o pide plantilla completa, rellena su caja (y ofrece sincronia limpia)
+                    const setBox = (boxId, textVal) => {
+                        if (!textVal) return;
+                        const box = document.getElementById(boxId);
+                        if (!box) return;
+                        if (box.tagName === 'TEXTAREA' || box.tagName === 'INPUT') {
+                            box.value = textVal;
+                        } else {
+                            box.innerHTML = String(textVal).replace(/\n/g, '<br>');
+                        }
+                        box.dispatchEvent(new Event('input', { bubbles: true }));
+                    };
+                    setBox(pair.boxId, tpl[pair.field] || '');
+                    if (pair.field === 'macro') {
+                        const miBox = document.getElementById('re_microDesc');
+                        const diBox = document.getElementById('re_diagnostico');
+                        const miEmpty = miBox && !(miBox.value || miBox.textContent || '').trim();
+                        const diEmpty = diBox && !(diBox.value || diBox.textContent || '').trim();
+                        if (miEmpty && tpl.micro) setBox('re_microDesc', tpl.micro);
+                        if (diEmpty && tpl.diag) setBox('re_diagnostico', tpl.diag);
+                    }
+                });
+            }
+        });
+    }
 
-    else if (typeof window.abrirChatCortanaModal === 'function') window.abrirChatCortanaModal();
+    // Asegurar que los botones de Fase 1, Fase 2, Crear Macroscopia y Pestañas funcionen siempre
+    document.addEventListener('click', (ev) => {
+        const tabBtn = ev.target.closest('.tab-header-btn');
+        if (tabBtn) {
+            const tabId = tabBtn.getAttribute('data-tab');
+            if (tabId) {
+                document.querySelectorAll('.tab-header-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('#reportEditorModalOverlay .tab-pane').forEach(p => {
+                    p.classList.remove('active');
+                    p.style.display = 'none';
+                });
+                tabBtn.classList.add('active');
+                const pane = document.getElementById(tabId);
+                if (pane) {
+                    pane.classList.add('active');
+                    pane.style.display = '';
+                }
+            }
+            return;
+        }
 
+        const p1 = ev.target.closest('.cockpit-phase-btn.phase-1');
+        if (p1) {
+            if (window.switchEditorTab) window.switchEditorTab('tab_descrip');
+            const m = document.getElementById('re_macroDesc');
+            if (m) {
+                m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                m.focus();
+                m.style.outline = '2px solid #38bdf8';
+                setTimeout(() => { m.style.outline = ''; }, 1400);
+            }
+            if (window.showToast) window.showToast('Fase 1 activa: Macroscopía y Casetes', 'info', 2200);
+            return;
+        }
 
+        const p2 = ev.target.closest('.cockpit-phase-btn.phase-2');
+        if (p2) {
+            if (window.switchEditorTab) window.switchEditorTab('tab_descrip');
+            const mi = document.getElementById('re_microDesc');
+            const di = document.getElementById('re_diagnostico');
+            if (mi) {
+                mi.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                mi.focus();
+                mi.style.outline = '2px solid #10b981';
+                if (di) di.style.outline = '2px solid #10b981';
+                setTimeout(() => { mi.style.outline = ''; if (di) di.style.outline = ''; }, 1400);
+            }
+            if (window.showToast) window.showToast('Fase 2 activa: Microscopía y Diagnóstico', 'success', 2200);
+            return;
+        }
 
+        const btnVis = ev.target.closest('#btnCrearMacroVision');
+        if (btnVis && typeof window.crearMacroscopiaDesdeImagen === 'function') {
+            ev.preventDefault();
+            window.crearMacroscopiaDesdeImagen();
+        }
+    }, true);
 
-
-};
-
-
-
-
-
+    setTimeout(ensureTemplatesWiredAndPopulated, 400);
+    setTimeout(ensureTemplatesWiredAndPopulated, 1500);
+    document.addEventListener('click', (ev) => {
+        if (ev.target.closest('.edit-btn, [onclick*="editar"], #reportEditorModalOverlay select')) {
+            setTimeout(ensureTemplatesWiredAndPopulated, 120);
+        }
+    });
+})();
 </script>
 
 
@@ -39725,31 +39530,14 @@ window.cortanaAbrirChat = function() {
 
 
 
-    <!-- Cortana Virtual Assistant (Texto Puro, 100% Offline, Cero Créditos) -->
-
-
-
-
-
+    <!-- Módulo de Inserción Macro/Micro (Núcleo Funcional) -->
     <script src="macro_micro_inserter.js?v=20261108_elite_soberano" defer></script>
+    
+    <!-- Módulo de Visión Colmena (Núcleo Funcional) -->
+    <script src="MODULO_VISION/modulo_vision_colmena.js?v=20261113_vision_ok" defer></script>
 
-
-
-
-
-    <script src="cortana_chat.js?v=20261113_sin_botones_chips" defer></script>
-  <script src="MODULO_VISION/modulo_vision_colmena.js?v=20261113_vision_ok" defer></script>
-
-
-    <!-- ingreso_masivo_macro.js omitido (0 errores 404) -->
-
-
-
-
-
+    <!-- Clientes de Tiempo Real y OCR (Núcleo Funcional) -->
     <script src="realtime_client.js"></script>
-
-
     <script src="ocr_bayesian_matcher.js"></script>
 
 
@@ -39757,9 +39545,546 @@ window.cortanaAbrirChat = function() {
 
 
 
-<!-- JCPATHLAB_WA_FLOTANTE_V1 -->
-<a href="https://wa.me/51986396733?text=Hola%20JC%20PATH%20LAB%2C%20deseo%20informaci%C3%B3n%20sobre%20biopsias%20o%20resultados." target="_blank" rel="noopener" aria-label="WhatsApp JC PATH LAB" style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#10b981;color:#052e16;font-family:system-ui,sans-serif;font-weight:800;font-size:14px;padding:11px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);text-decoration:none;">WhatsApp +51 986 396 733</a>
-</body>
+<!-- Boton flotante WhatsApp suprimido definitivamente por orden del Dr. Castillo -->
+<!-- CORTANA_CONTROL_TOTAL_Y_FLOTANTE_V1 -->
+<style>
+  #cortanaFloatToggleBtn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3500;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 20px rgba(14,165,233,0.35);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  #cortanaFloatToggleBtn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 24px rgba(14,165,233,0.5); }
+  #cortanaFloatWindow {
+    display: none;
+    position: fixed;
+    right: 18px;
+    bottom: 72px;
+    width: 368px;
+    max-width: calc(100vw - 24px);
+    height: 438px;
+    max-height: 438px;
+    background: rgba(17, 24, 39, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+    z-index: 3600;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #cortanaFloatWindow.open { display: flex; }
+  .cf-head {
+    background: #182234;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: move;
+    user-select: none;
+  }
+  .cf-title { font-size: 12px; font-weight: 600; color: #F1F5F9; display: flex; align-items: center; gap: 8px; }
+  .cf-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #7dd3fc 0%, #0284c7 60%, #0f172a 100%);
+    border: 2px solid #38BDF8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: #fff; flex-shrink: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cf-avatar.speaking { animation: cortanaPulse 0.9s infinite alternate; }
+  @keyframes cortanaPulse {
+    from { transform: scale(1); box-shadow: 0 0 8px rgba(56,189,248,0.5); }
+    to { transform: scale(1.12); box-shadow: 0 0 18px rgba(16,185,129,0.85); border-color: #34D399; }
+  }
+  .cf-head-btns { display: flex; align-items: center; gap: 6px; }
+  .cf-icon-btn { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: #94A3B8; border-radius: 6px; width: 26px; height: 26px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+  .cf-icon-btn.active { color: #34D399; border-color: rgba(16,185,129,0.4); }
+  .cf-close { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: #94A3B8; border-radius: 6px; width: 26px; height: 26px; cursor: pointer; }
+  .cf-mic-btn { height: 36px; width: 38px; padding: 0; border-radius: 8px; border: 1px solid rgba(16,185,129,0.35); background: rgba(16,185,129,0.14); color: #34D399; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .cf-mic-btn.listening { background: rgba(239,68,68,0.25); color: #FCA5A5; border-color: #EF4444; }
+  .cf-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+  .cf-msg { padding: 8px 11px; border-radius: 8px; line-height: 1.45; max-width: 90%; word-wrap: break-word; }
+  .cf-msg.bot { background: #182234; border: 1px solid rgba(255,255,255,0.06); color: #F1F5F9; align-self: flex-start; }
+  .cf-msg.usr { background: rgba(14,165,233,0.22); border: 1px solid rgba(56,189,248,0.35); color: #fff; align-self: flex-end; }
+  .cf-chips { padding: 6px 10px; display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.06); background: #0E1522; }
+  .cf-chip { background: #182234; color: #94A3B8; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 3px 8px; font-size: 11px; cursor: pointer; }
+  .cf-chip:hover { color: #F1F5F9; border-color: rgba(56,189,248,0.45); }
+  .cf-bar { padding: 10px; background: #0E1522; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 8px; }
+  .cf-bar input { flex: 1; height: 36px; padding: 0 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: #0B0F17; color: #F1F5F9; font-size: 12.5px; outline: none; }
+  .cf-bar input:focus { border-color: rgba(56,189,248,0.45); }
+  .cf-bar button { height: 36px; padding: 0 14px; border-radius: 8px; border: none; background: #0EA5E9; color: #fff; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+</style>
+
+<button type="button" id="cortanaFloatToggleBtn" onclick="window.toggleCortanaFloat && window.toggleCortanaFloat()">
+  <i class="fa-solid fa-comments"></i> <span>Cortana</span>
+</button>
+
+<div id="cortanaFloatWindow" role="dialog" aria-label="Chat Flotante Cortana">
+  <div class="cf-head" id="cortanaFloatHeader">
+    <div class="cf-title">
+      <div class="cf-avatar" id="cortanaAvatarOrb" style="overflow:hidden;padding:0;"><img src="assets/cortana/cortana_avatar_face.jpg" alt="Cortana" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></div>
+      <div>
+        <div>Cortana • Control Total</div>
+        <div style="font-size:10px;color:#94A3B8;font-weight:400;">Arrastre aquí para mover</div>
+      </div>
+    </div>
+    <div class="cf-head-btns">
+      <button type="button" id="cortanaTtsToggleBtn" class="cf-icon-btn active" title="Activar/Silenciar Voz de Cortana" onclick="window.toggleCortanaVoz && window.toggleCortanaVoz()"><i class="fa-solid fa-volume-high"></i></button>
+      <button type="button" class="cf-close" onclick="window.toggleCortanaFloat && window.toggleCortanaFloat()">&times;</button>
+    </div>
+  </div>
+  <div class="cf-msgs" id="cortanaFloatMsgs">
+    <div class="cf-msg bot" id="cortanaGreetingMsg">Buenos días, Dr. Castillo. ¿En qué le puedo ayudar?</div>
+  </div>
+  <!-- Mini-consola limpia sin chips redundantes -->
+  <div class="cf-bar">
+    <button type="button" id="cortanaFloatMicBtn" class="cf-mic-btn" title="Hablar con Cortana" onclick="window.cortanaDictarFloat && window.cortanaDictarFloat()"><i class="fa-solid fa-microphone"></i></button>
+    <input type="text" id="cortanaFloatInput" placeholder="Escriba o hable una orden..." onkeydown="if(event.key==='Enter'){event.preventDefault();window.enviarOrdenCortanaFloat();}">
+    <button type="button" onclick="window.enviarOrdenCortanaFloat()">Enviar</button>
+  </div>
+</div>
+
+<script>
+(function initCortanaControlTotal() {
+  try {
+    var cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (cu && cu.perfil === 'Usuario') {
+      var bT = document.getElementById('cortanaFloatToggleBtn');
+      var wF = document.getElementById('cortanaFloatWindow');
+      var bC = document.getElementById('cortanaOpenChatBtn');
+      if (bT) bT.style.display = 'none';
+      if (wF) wF.style.display = 'none';
+      if (bC) bC.style.display = 'none';
+      return;
+    }
+  } catch (eRole) {}
+  var cortanaVozActiva = true;
+  (function ajustarSaludo() {
+    var g = document.getElementById('cortanaGreetingMsg');
+    if (!g) return;
+    var h = new Date().getHours();
+    var sal = h < 12 ? 'Buenos días' : (h < 19 ? 'Buenas tardes' : 'Buenas noches');
+    g.textContent = sal + ', Dr. Castillo. ¿En qué le puedo ayudar?';
+  })();
+
+  var _cortanaAudioActual = null;
+  function hablarCortana(htmlTxt) {
+    if (!cortanaVozActiva) return;
+    var limpio = String(htmlTxt || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!limpio) return;
+    var orb = document.getElementById('cortanaAvatarOrb');
+    try {
+      if (_cortanaAudioActual) { _cortanaAudioActual.pause(); _cortanaAudioActual = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (orb) orb.classList.add('speaking');
+      fetch('http://127.0.0.1:8799/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ texto: limpio })
+      }).then(function(r) {
+        if (!r.ok) throw new Error('TTS HTTP ' + r.status);
+        return r.blob();
+      }).then(function(blob) {
+        var url = URL.createObjectURL(blob);
+        var au = new Audio(url);
+        _cortanaAudioActual = au;
+        au.onended = function() { if (orb) orb.classList.remove('speaking'); URL.revokeObjectURL(url); };
+        au.onerror = function() { if (orb) orb.classList.remove('speaking'); };
+        au.play().catch(function() { if (orb) orb.classList.remove('speaking'); });
+      }).catch(function() {
+        if (!('speechSynthesis' in window)) { if (orb) orb.classList.remove('speaking'); return; }
+        var u = new SpeechSynthesisUtterance(limpio);
+      u.lang = 'es-PE';
+      u.rate = 1.02;
+      u.pitch = 1.04;
+      var voces = window.speechSynthesis.getVoices() || [];
+      var pref = ['camila', 'dalia', 'elvira', 'paloma', 'salome', 'andrea', 'catalina', 'sofia', 'helena', 'sabina', 'laura'];
+      var vozJoven = null;
+      for (var p = 0; p < pref.length && !vozJoven; p++) {
+        vozJoven = voces.find(function(v) {
+          var n = (v.name || '').toLowerCase();
+          return (v.lang || '').toLowerCase().startsWith('es') && n.includes(pref[p]) && (n.includes('natural') || n.includes('online') || n.includes('neural'));
+        });
+      }
+      if (!vozJoven) {
+        for (var p2 = 0; p2 < pref.length && !vozJoven; p2++) {
+          vozJoven = voces.find(function(v) {
+            return (v.lang || '').toLowerCase().startsWith('es') && (v.name || '').toLowerCase().includes(pref[p2]);
+          });
+        }
+      }
+      if (!vozJoven) {
+        vozJoven = voces.find(function(v) { return (v.lang || '').toLowerCase().startsWith('es') && (v.name || '').toLowerCase().includes('google'); });
+      }
+      if (vozJoven) { u.voice = vozJoven; u.lang = vozJoven.lang; }
+        u.onstart = function() { if (orb) orb.classList.add('speaking'); };
+        u.onend = function() { if (orb) orb.classList.remove('speaking'); };
+        u.onerror = function() { if (orb) orb.classList.remove('speaking'); };
+        window.speechSynthesis.speak(u);
+      });
+    } catch (e) { if (orb) orb.classList.remove('speaking'); }
+  }
+
+  window.toggleCortanaVoz = function() {
+    cortanaVozActiva = !cortanaVozActiva;
+    var btn = document.getElementById('cortanaTtsToggleBtn');
+    if (btn) {
+      btn.classList.toggle('active', cortanaVozActiva);
+      btn.innerHTML = cortanaVozActiva ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+    }
+    if (!cortanaVozActiva && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  };
+
+  window.cortanaDictarFloat = function() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var micBtn = document.getElementById('cortanaFloatMicBtn');
+    var orb = document.getElementById('cortanaAvatarOrb');
+    if (!SR) {
+      addMsg('Su navegador no soporta dictado directo; use Chrome o Edge.', 'bot');
+      return;
+    }
+    var rec = new SR();
+    rec.lang = 'es-PE';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    if (micBtn) micBtn.classList.add('listening');
+    if (orb) orb.classList.add('speaking');
+    rec.onresult = function(ev) {
+      var transcript = ev.results[0][0].transcript;
+      if (transcript) window.cortanaEjecutarOrden(transcript);
+    };
+    rec.onerror = function() {
+      if (micBtn) micBtn.classList.remove('listening');
+      if (orb) orb.classList.remove('speaking');
+    };
+    rec.onend = function() {
+      if (micBtn) micBtn.classList.remove('listening');
+      if (orb) orb.classList.remove('speaking');
+    };
+    rec.start();
+  };
+
+  // Arrastre libre de la ventana flotante por su cabecera
+  (function habilitarArrastre() {
+    var win = document.getElementById('cortanaFloatWindow');
+    var hdr = document.getElementById('cortanaFloatHeader');
+    if (!win || !hdr) return;
+    var dragging = false, offX = 0, offY = 0;
+    hdr.addEventListener('mousedown', function(e) {
+      if (e.target.closest('button')) return;
+      dragging = true;
+      var rect = win.getBoundingClientRect();
+      offX = e.clientX - rect.left;
+      offY = e.clientY - rect.top;
+      win.style.right = 'auto';
+      win.style.bottom = 'auto';
+      win.style.left = rect.left + 'px';
+      win.style.top = rect.top + 'px';
+    });
+    document.addEventListener('mousemove', function(e) {
+      if (!dragging) return;
+      win.style.left = Math.max(4, Math.min(window.innerWidth - win.offsetWidth - 4, e.clientX - offX)) + 'px';
+      win.style.top = Math.max(4, Math.min(window.innerHeight - win.offsetHeight - 4, e.clientY - offY)) + 'px';
+    });
+    document.addEventListener('mouseup', function() { dragging = false; });
+  })();
+
+  function addMsg(txt, cls) {
+    var box = document.getElementById('cortanaFloatMsgs');
+    if (!box) return;
+    var d = document.createElement('div');
+    d.className = 'cf-msg ' + cls;
+    d.innerHTML = txt;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    if (cls === 'bot') hablarCortana(txt);
+  }
+
+  window.toggleCortanaFloat = function(forceOpen) {
+    var w = document.getElementById('cortanaFloatWindow');
+    if (!w) return;
+    if (forceOpen === true) w.classList.add('open');
+    else if (forceOpen === false) w.classList.remove('open');
+    else w.classList.toggle('open');
+    if (w.classList.contains('open')) {
+      var inp = document.getElementById('cortanaFloatInput');
+      if (inp) setTimeout(function(){ inp.focus(); }, 60);
+    }
+  };
+
+  window.enviarOrdenCortanaFloat = function() {
+    var inp = document.getElementById('cortanaFloatInput');
+    if (!inp) return;
+    var txt = inp.value.trim();
+    if (!txt) return;
+    inp.value = '';
+    window.cortanaEjecutarOrden(txt);
+  };
+
+  window.cortanaEjecutarOrden = async function(ordenRaw) {
+    var raw = String(ordenRaw || '').trim();
+    if (!raw) return '';
+    addMsg(raw, 'usr');
+    var low = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    // 1. Abrir / Editar caso por codigo (ej: 26Q-408, 26C-12)
+    var mCod = raw.match(/\b(\d{2}[qcdiQCDI][-\s]?\d{1,5})\b/);
+    if (mCod && /(abre|edita|ver|abrir|editar|mostrar|caso|paciente|informe)/.test(low)) {
+      var cod = mCod[1].toUpperCase().replace(/\s+/g, '-');
+      if (cod.indexOf('-') === -1) cod = cod.slice(0, 3) + '-' + cod.slice(3);
+      if (typeof window.handleAction === 'function') {
+        window.handleAction('editar', cod);
+        addMsg('Abriendo editor del caso <b>' + cod + '</b>.', 'bot');
+        return 'OK';
+      }
+    }
+
+    // 2. Cambio de servicio Q / C / D
+    if (/(citologia|\bc\b)/.test(low) && /(pasa|cambia|ir|ver|muestra|servicio)/.test(low)) {
+      if (typeof window.switchServiceTab === 'function') window.switchServiceTab('C');
+      addMsg('Cambiado a <b>Serv. Citología (C)</b>.', 'bot');
+      return 'OK';
+    }
+    if (/(duplicados|\bd\b)/.test(low)) {
+      if (typeof window.switchServiceTab === 'function') window.switchServiceTab('D');
+      addMsg('Cambiado a <b>Duplicados (D)</b>.', 'bot');
+      return 'OK';
+    }
+    if (/(histopatologia|\bhe\b|\bq\b)/.test(low) && /(pasa|cambia|ir|ver|muestra|servicio)/.test(low)) {
+      if (typeof window.switchServiceTab === 'function') window.switchServiceTab('Q');
+      addMsg('Cambiado a <b>Serv. muestra HE (Q)</b>.', 'bot');
+      return 'OK';
+    }
+
+    // 3. Redaccion directa en Macro / Micro / Diagnostico
+    var mSec = raw.match(/^(macro(?:scopia)?|micro(?:scopia)?|diag(?:nostico)?)\s*:\s*([\s\S]+)$/i);
+    if (mSec) {
+      var sec = mSec[1].toLowerCase();
+      var txtSec = mSec[2].trim();
+      var idTarget = sec.startsWith('macro') ? 're_macroDesc' : (sec.startsWith('micro') ? 're_microDesc' : 're_diagnostico');
+      var el = document.getElementById(idTarget);
+      if (el) {
+        el.innerText = txtSec;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        addMsg('Texto insertado en <b>' + sec.toUpperCase() + '</b>.', 'bot');
+      } else {
+        addMsg('Abra primero un caso para redactar en ' + sec.toUpperCase() + '.', 'bot');
+      }
+      return 'OK';
+    }
+
+    // 4. Botones de accion del Editor
+    if (/^(guarda|guardar|guardar informe)$/.test(low)) {
+      var bG = document.getElementById('re_btnGuardar');
+      if (bG) { bG.click(); addMsg('Ejecutando <b>Guardar</b>.', 'bot'); }
+      else addMsg('El botón Guardar solo está disponible con el editor abierto.', 'bot');
+      return 'OK';
+    }
+    if (/(descarga|descargar|generar|abre|abrir).*pdf|^pdf$/.test(low)) {
+      var bP = document.getElementById('re_btnDescargarPdf');
+      if (bP) { bP.click(); addMsg('Generando y descargando <b>PDF</b>.', 'bot'); }
+      else addMsg('Abra un caso para descargar el PDF.', 'bot');
+      return 'OK';
+    }
+    if (/(vista previa|preview)/.test(low)) {
+      var bV = document.getElementById('re_btnPreview');
+      if (bV) { bV.click(); addMsg('Abriendo <b>Vista Previa</b>.', 'bot'); }
+      return 'OK';
+    }
+    if (/^(firma|firmar)$/.test(low)) {
+      var bF = document.getElementById('re_btnFirma');
+      if (bF) { bF.click(); addMsg('Activando módulo de <b>Firma</b>.', 'bot'); }
+      return 'OK';
+    }
+    if (/^(cerrar editor|salir del editor)$/.test(low)) {
+      var bS = document.getElementById('re_btnSalir');
+      if (bS) { bS.click(); addMsg('Editor cerrado.', 'bot'); }
+      return 'OK';
+    }
+
+    // 5. Navegacion al Laminario Digital WSI
+    if (/(laminario|microscopio|wsi)/.test(low)) {
+      window.open('https://jcastilloc2920.github.io/practicas-microscopia/index.html', '_blank');
+      addMsg('Abriendo <b>Laminario Digital WSI</b> en nueva pestaña.', 'bot');
+      return 'OK';
+    }
+
+    // 6. Filtrado explicito de tabla solo si el medico pide buscar/filtrar
+    var mBus = raw.match(/^(?:buscar|filtrar|encuentra|busca)\s+(.+)$/i);
+    if (mBus) {
+      var term = mBus[1].trim();
+      var sIn = document.getElementById('cortanaSearchInput');
+      if (sIn) {
+        sIn.value = term;
+        sIn.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      addMsg('Filtro aplicado en la tabla para: <b>' + term + '</b>.', 'bot');
+      return 'OK';
+    }
+
+    // 7. Conexion directa con KRYPTON (127.0.0.1:8799) con contexto del caso abierto e indicador Pensando...
+
+    var codAbierto = (document.getElementById('re_codAtencion') || {}).value || '';
+    var boxMsgs = document.getElementById('cortanaFloatMsgs');
+    var loadEl = document.createElement('div');
+    loadEl.className = 'cf-msg bot';
+    loadEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Pensando con KRYPTON...';
+    if (boxMsgs) { boxMsgs.appendChild(loadEl); boxMsgs.scrollTop = boxMsgs.scrollHeight; }
+
+    try {
+      var msgEnvio = codAbierto ? ('[Caso abierto: ' + codAbierto + '] ' + raw) : raw;
+      var resp = await fetch('http://127.0.0.1:8799/api/conversar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mensaje: msgEnvio, sesion_id: 'web_reportes' })
+      });
+      if (loadEl && loadEl.parentNode) loadEl.parentNode.removeChild(loadEl);
+      if (resp.ok) {
+        var j = await resp.json();
+        var rRaw = j && (j.respuesta || j.respuesta_directa || j.mensaje);
+        var pHumano = j && j.meta && j.meta.pensamiento_pase1;
+        var msgK = (rRaw && String(rRaw).indexOf('[RAZONAMIENTO_CARBON_4.0_EJECUTADO]') !== -1 && pHumano) ? pHumano : (rRaw || pHumano);
+        if (msgK) {
+          msgK = String(msgK)
+            .replace(/\[RAZONAMIENTO_CARBON_4\.0_EJECUTADO\][\s\S]*?Estado:[^\n]*\n*/gi, '')
+            .replace(/\s+/g, ' ').trim();
+          if (msgK.length > 160) {
+            var cP = msgK.slice(0, 160);
+            var uP = Math.max(cP.lastIndexOf('.'), cP.lastIndexOf('?'), cP.lastIndexOf('!'));
+            msgK = (uP > 45 ? cP.slice(0, uP + 1) : cP.trim() + '...');
+          }
+          addMsg(msgK, 'bot');
+        }
+        else addMsg('KRYPTON no devolvió respuesta.', 'bot');
+      } else {
+        addMsg('KRYPTON respondió con estado HTTP ' + resp.status + '.', 'bot');
+      }
+    } catch (errSrv) {
+      if (loadEl && loadEl.parentNode) loadEl.parentNode.removeChild(loadEl);
+      addMsg('No se pudo conectar con KRYPTON en esta PC (verifique que la Consola KRYPTON esté encendida).', 'bot');
+    }
+    return 'OK';
+  };
+
+  // Enlazar tambien el boton superior "Chat Cortana" para abrir la ventana flotante
+  var btnTopChat = document.getElementById('cortanaOpenChatBtn');
+  if (btnTopChat) {
+    btnTopChat.addEventListener('click', function() {
+      window.toggleCortanaFloat(true);
+    });
+  }
+})();
+</script>
+<script src='servicios_reniec_soberano.js'></script><script src='conector_dictado_cortana.js'>
+
+/* AUTO_HYDRATE_CASES_V2 */
+(function(){
+    function setBox(id, val) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var txt = (val == null ? "" : String(val)).trim();
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+            el.value = txt;
+        } else {
+            el.innerText = txt;
+        }
+    }
+
+    function hydrateCase(item) {
+        if (!item) return;
+        var mac = item.macro_desc || item.macro || item.descripcion_macro || "";
+        var mic = item.micro_desc || item.micro || item.descripcion_micro || "";
+        var dia = item.diagnostico || item.diagFinal || item.diag || "";
+        
+        setBox("re_macroDesc", mac);
+        setBox("re_macroDesc_full", mac);
+        setBox("re_microDesc", mic);
+        setBox("re_microDesc_full", mic);
+        setBox("re_diagnostico", dia);
+        setBox("re_diagnostico_full", dia);
+        
+        var fi = document.getElementById("re_fechaInforme") || document.getElementById("fecha_informe");
+        if (fi && item.fecha_informe) setBox(fi.id, item.fecha_informe);
+    }
+
+    window.__hydrateBackupCase = hydrateCase;
+
+    function findCase(cod) {
+        var src = window.REAL_SUPABASE_BACKUP || window.real_supabase_backup || [];
+        if (!Array.isArray(src) || !cod) return null;
+        var k = String(cod).trim().toUpperCase();
+        return src.find(function(x) {
+            return [x.cod_atencion, x.codigo, x.cod, x.nro_orden, x.caso].some(function(v) {
+                return v && String(v).trim().toUpperCase() === k;
+            });
+        }) || null;
+    }
+
+    function syncActive() {
+        var inp = document.getElementById("re_codAtencion") || document.querySelector('input[id*="cod" i],input[value*="26Q-"]');
+        var cod = inp ? inp.value : "";
+        var it = findCase(cod);
+        if (it) hydrateCase(it);
+    }
+
+    document.addEventListener("click", function(e) {
+        if (!e.target.closest("tr,button,[data-cod]")) return;
+        [80, 220, 500].forEach(function(ms) {
+            setTimeout(syncActive, ms);
+        });
+    }, true);
+
+    window.addEventListener("hashchange", function() {
+        setTimeout(syncActive, 150);
+    });
+})();
+
+/* AUTO_HYDRATE_OBS_V3 */
+(function(){
+    var fn = window.__hydrateBackupCase;
+    if(!fn) return;
+    var t = null;
+    var mo = new MutationObserver(function(){
+        clearTimeout(t);
+        t = setTimeout(function(){
+            var inp = document.getElementById("re_codAtencion");
+            var cod = inp ? inp.value : "";
+            var src = window.REAL_SUPABASE_BACKUP || window.real_supabase_backup || [];
+            if(!Array.isArray(src) || !cod) return;
+            var it = src.find(function(x){
+                return [x.cod_atencion, x.codigo, x.cod].some(function(v){
+                    return v && String(v).trim().toUpperCase() === cod.trim().toUpperCase();
+                });
+            });
+            if(it) fn(it);
+        }, 180);
+    });
+    mo.observe(document.body, {childList: true, subtree: true});
+})();
+
+/* AUTO_HYDRATE_V4 */
+(function(){function escBr(s){return String(s==null?"":s).trim().replace(/
+||
+/g,"<br>");}function paint(id,val){var el=document.getElementById(id);if(!el)return false;var txt=String(val==null?"":val).trim();if(!txt)return false;if(el.tagName==="INPUT"||el.tagName==="TEXTAREA"){el.value=txt;}else{el.innerHTML=escBr(txt);}el.dispatchEvent(new Event("input",{bubbles:true}));return true;}var MACRO_IDS=["re_macroDesc","re_macroDesc_full","re_catMacro","re_catMacro_full"];var MICRO_IDS=["re_microDesc","re_microDesc_full","re_catMicro","re_catMicro_full"];var DIAG_IDS=["re_diagnostico","re_diagnostico_full","re_catDiag","re_catDiag_full"];window.__hydrateV4=function(item){if(!item)return;var mac=item.macro_desc||item.macro||"";var mic=item.micro_desc||item.micro||"";var dia=item.diagnostico||item.diagFinal||item.diag||"";window.__HYDRATE_DEBUG={cod:item.cod_atencion||item.codigo||"",macLen:mac.length,micLen:mic.length,diaLen:dia.length,at:Date.now()};MACRO_IDS.forEach(function(id){paint(id,mac);});MICRO_IDS.forEach(function(id){paint(id,mic);});DIAG_IDS.forEach(function(id){paint(id,dia);});};setInterval(function(){var inp=document.getElementById("re_codAtencion");var cod=inp?inp.value.trim().toUpperCase():"";if(!cod)return;var src=window.REAL_SUPABASE_BACKUP||window.real_supabase_backup||[];if(!Array.isArray(src))return;var it=src.find(function(x){return [x.cod_atencion,x.codigo,x.cod].some(function(v){return v&&String(v).trim().toUpperCase()===cod;});});if(!it)return;var needM=MACRO_IDS.some(function(id){var e=document.getElementById(id);return e&&!e.innerText.trim();});var needI=MICRO_IDS.some(function(id){var e=document.getElementById(id);return e&&!e.innerText.trim();});if((needM&&it.macro_desc)||(needI&&it.micro_desc)){window.__hydrateV4(it);}},600);})();
+</script></body>
 
 
 
