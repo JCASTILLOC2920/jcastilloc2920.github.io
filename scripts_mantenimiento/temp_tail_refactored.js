@@ -304,7 +304,13 @@ const AVATARS = {
     }
 };
 
-let JCPatbot.state.currentAvatar = Math.random() > 0.5 ? AVATARS.elena : AVATARS.victoria;
+if (typeof JCPatbot === 'undefined') {
+    window.JCPatbot = { state: { currentAvatar: null, conversationHistory: [], lastExamenConsultado: null } };
+} else if (!JCPatbot.state) {
+    JCPatbot.state = { currentAvatar: null, conversationHistory: [], lastExamenConsultado: null };
+}
+
+JCPatbot.state.currentAvatar = Math.random() > 0.5 ? AVATARS.elena : AVATARS.victoria;
 
 // Actualizar la interfaz con el nombre del avatar
 function updateAvatarUI() {

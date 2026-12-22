@@ -4,7 +4,7 @@
 
 // --- CONFIGURACIÓN DE SUPABASE ---
 // ¡ATENCIÓN COMANDANTE! Reemplaza estas dos variables con las tuyas desde supabase.com
-const SUPABASE_URL = 'https://ckeerpvomxozaarjbauo.supabase.co';
+const SUPABASE_URL = 'https://yyylfrnynlgwaxxocixa.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_kFLVRMjYAJ5ITbyhpDd3tg_Mwbpt0L4';
 
 // Inicializar Cliente

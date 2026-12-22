@@ -32,3 +32,8 @@ REPORTE_ESTUDIO_WEB.md
 *.txt
 *.key
 *vault*.key.js
+
+*.sqlite
+*.db
+*pacientes*
+
