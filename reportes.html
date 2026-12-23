@@ -18022,7 +18022,7 @@ html body .report-editor-container {
 
 
 
-                            <button type="button" class="close-btn" onclick="if(window.closeReportEditor){ window.document.getElementById('modalNuevaEmpresa').style.display='none'; } else if(window.closeModal){ window.closeModal('reportEditorModalOverlay'); } else { var m = document.getElementById('reportEditorModalOverlay'); if(m){ m.classList.remove('active'); m.style.display = 'none'; document.body.style.overflow = ''; } }">&times;</button>
+                            <button type="button" class="close-btn" id="btnCloseModalNuevaEmpresa" onclick="const m=document.getElementById('modalNuevaEmpresa');if(m){m.classList.remove('active');m.style.display='none';}document.body.style.overflow='';" aria-label="Cerrar">&times;</button>
 
 
 
@@ -38296,7 +38296,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-            <i class="fa-brands fa-android" style="color:#10b981;"></i>
+            <i class="fa-solid fa-mobile-screen-button" style="color:#10b981;"></i>
 
 
 
