@@ -858,151 +858,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-                const KNOWN_USERS = {
-
-
-
-
-
-                    'drvictorcastaneda': { nombres: 'DR. VICTOR CASTAÑEDA ROBLES', perfil: 'Usuario', usuario: 'drvictorcastaneda', especializacion: 'UROLOGÍA', especialidad: 'UROLOGÍA' },
-
-
-
-
-
-                    'castaneda': { nombres: 'DR. VICTOR CASTAÑEDA ROBLES', perfil: 'Usuario', usuario: 'drvictorcastaneda', especializacion: 'UROLOGÍA', especialidad: 'UROLOGÍA' },
-
-
-
-
-
-                    'bryanflores': { nombres: 'DR. BRYAN FLORES SIERRA', perfil: 'Usuario', usuario: 'bryanflores' },
-
-
-
-
-
-                    'bryan': { nombres: 'DR. BRYAN FLORES SIERRA', perfil: 'Usuario', usuario: 'bryanflores' },
-
-
-
-
-
-                    'clinicacarrion': { nombres: 'CLÍNICA CARRIÓN', perfil: 'Usuario', usuario: 'clinicacarrion' },
-
-
-
-
-
-                    'carrion': { nombres: 'CLÍNICA CARRIÓN', perfil: 'Usuario', usuario: 'clinicacarrion' },
-
-
-
-
-
-                    'carrionventanilla': { nombres: 'CLÍNICA CARRIÓN VENTANILLA', perfil: 'Usuario', usuario: 'carrionventanilla' },
-
-
-
-
-
-                    'sanclemente': { nombres: 'CLÍNICA SAN CLEMENTE', perfil: 'Usuario', usuario: 'sanclemente' },
-
-
-
-
-
-                    'alfaprevenir': { nombres: 'CLÍNICA ALFA PREVENIR', perfil: 'Usuario', usuario: 'alfaprevenir' },
-
-
-
-
-
-                    'mujersegura': { nombres: 'CLINICA LA MUJER', perfil: 'Usuario', usuario: 'Mujersegura' },
-
-
-
-
-
-                    'mujer': { nombres: 'CLINICA LA MUJER', perfil: 'Usuario', usuario: 'Mujersegura' },
-
-
-
-
-
-                    'drdiegochungui': { nombres: 'DR. DIEGO ALONSO CHUNGUI BRAVO', perfil: 'Usuario', usuario: 'drdiegochungui' },
-
-
-
-
-
-                    'drjhonvilca': { nombres: 'DR. JHON VILCA', perfil: 'Usuario', usuario: 'drjhonvilca', clinica: 'CLÍNICA LA LUZ' },
-
-
-
-
-
-                    'clinicalaluz': { nombres: 'CLÍNICA LA LUZ', perfil: 'Usuario', usuario: 'clinicalaluz', clinica: 'CLÍNICA LA LUZ' },
-
-
-
-
-
-                    'laluz': { nombres: 'CLÍNICA LA LUZ', perfil: 'Usuario', usuario: 'clinicalaluz', clinica: 'CLÍNICA LA LUZ' },
-
-
-
-
-
-                    'uroserv': { nombres: 'UROSERV - CENTRO UROLÓGICO ESPECIALIZADO', perfil: 'Usuario', usuario: 'uroserv', clinica: 'UROSERV' },
-
-
-
-
-
-                    'drjorgemunante': { nombres: 'DR. JORGE ALBERTO MUÑANTE ARZAPALO', perfil: 'Usuario', usuario: 'drjorgemunante' },
-
-
-
-
-
-                    'drjaimebecerra': { nombres: 'DR. JAIME VICTOR BECERRA ULFE', perfil: 'Usuario', usuario: 'drjaimebecerra' },
-
-
-
-
-
-                    'drmanuelsanchez': { nombres: 'DR. MANUEL RENATO SANCHEZ ORELLANA', perfil: 'Usuario', usuario: 'drmanuelsanchez' },
-
-
-
-
-
-                    'dralejandroescalante': { nombres: 'DR. ALEJANDRO ESCALANTE ÁLVARO', perfil: 'Usuario', usuario: 'dralejandroescalante' },
-
-
-
-
-
-                    'junco2026': { nombres: 'SR JUNCO', perfil: 'Usuario', usuario: 'JUNCO2026' },
-
-
-
-
-
-                    'admin': { nombres: 'JOSEHP CHRISTOPHER, CASTILLO CUENCA', perfil: 'Administrador', usuario: 'admin' },
-
-
-
-
-
-                    'jcastillo': { nombres: 'JOSEHP CHRISTOPHER, CASTILLO CUENCA', perfil: 'Administrador', usuario: 'admin' }
-
-
-
-
-
-                };
+                const KNOWN_USERS = {}; // Deshabilitado: autenticacion exclusiva via JWT /api/login
 
 
 
@@ -1086,7 +942,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-            if (currentUser && currentUser.usuario === 'admin') { try { localStorage.removeItem('currentUser'); } catch(e) {} currentUser = null; }
+            // Bloqueo contradictorio admin eliminado (JWT unificado)
             if (!currentUser) {
 
 
@@ -2095,7 +1951,7 @@ function parseAtencionSortKey(cod) {
 
 
 
-            window.location.href = 'login.html';
+            try { localStorage.removeItem('jc_api_token'); localStorage.removeItem('currentUser'); sessionStorage.clear(); } catch(e) {} const _ov = document.getElementById('jc-api-login-overlay'); if (_ov) _ov.style.display = 'flex'; else location.reload();
 
 
 
@@ -13122,10 +12978,7 @@ html body .report-editor-container {
     color: #ffffff !important;
   }
 
-  /* Mantener visible el botón Cortana en la cabecera superior */
-  #btnHeaderGroqAI {
-    display: inline-flex !important;
-  }
+  /* #btnHeaderGroqAI regla huerfana eliminada */
 
   /* Optimización ultra‑ligera: bajo consumo RAM/CPU y responsive */
   #tableBody tr {
@@ -13283,7 +13136,7 @@ html body .report-editor-container {
     }
   };
 </script>
-<link rel="stylesheet" href="estilos_diseno_elite_modal.css"><script src="real_supabase_backup.js?v=20261218_234156"></script>
+<!-- estilos_diseno_elite_modal.css retirado (404) --><!-- real_supabase_backup.js retirado (404) -->
 </head>
 <body>
 <div class="app-container" id="appContainer">
@@ -13715,25 +13568,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div class="header-left">
+<div class="header-left">
 
 
 
@@ -13877,7 +13712,7 @@ html body .report-editor-container {
 
 
 
-                    <button type="button" class="header-utility-btn" id="btnHeaderPieza3D" class="header-utility-btn header-btn-desktop-only" onclick="window.abrirVisorSurgical3D && window.abrirVisorSurgical3D()" style="display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, rgba(2, 132, 199, 0.35) 0%, rgba(3, 105, 161, 0.5) 100%); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; font-weight: 700;" title="Abrir Mapeo de la Pieza Quirúrgica en 3D con Three.js?v=20261108_elite_soberano">
+                    <button type="button" id="btnHeaderPieza3D" class="header-utility-btn header-btn-desktop-only" onclick="window.abrirVisorSurgical3D && window.abrirVisorSurgical3D()" style="display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, rgba(2, 132, 199, 0.35) 0%, rgba(3, 105, 161, 0.5) 100%); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; font-weight: 700;" title="Abrir Mapeo de la Pieza Quirúrgica en 3D con Three.js?v=20261108_elite_soberano">
 
 
 
@@ -14153,7 +13988,7 @@ html body .report-editor-container {
 
 
 
-                                <span class="pill-badge" id="pillCountQ">1003</span>
+                                <span class="pill-badge" id="pillCountQ">0</span>
 
 
 
@@ -14183,7 +14018,7 @@ html body .report-editor-container {
 
 
 
-                                <span class="pill-badge" id="pillCountC">216</span>
+                                <span class="pill-badge" id="pillCountC">0</span>
 
 
 
@@ -14243,7 +14078,7 @@ html body .report-editor-container {
 
 
 
-                                <span class="pill-badge" id="pillCountProceso">835</span>
+                                <span class="pill-badge" id="pillCountProceso">0</span>
 
 
 
@@ -14273,7 +14108,7 @@ html body .report-editor-container {
 
 
 
-                                <span class="pill-badge" id="pillCountListos">56</span>
+                                <span class="pill-badge" id="pillCountListos">0</span>
 
 
 
@@ -14303,7 +14138,7 @@ html body .report-editor-container {
 
 
 
-                                <span class="pill-badge" id="pillCountUrgentes">331</span>
+                                <span class="pill-badge" id="pillCountUrgentes">0</span>
 
 
 
@@ -14369,7 +14204,7 @@ html body .report-editor-container {
 
 
 
-                                <span class="cortana-dialog-badge"><i class="fa-solid fa-bolt"></i> 1,252 EXPEDIENTES (< 2ms)</span>
+                                <span class="cortana-dialog-badge"><i class="fa-solid fa-bolt"></i> Cargando... (< 2ms)</span>
 
 
 
@@ -14405,7 +14240,7 @@ html body .report-editor-container {
 
 
 
-                                <button type="button" class="cortana-quick-btn" onclick="window.cortanaFiltrar('todos')" title="Ver todos los 1,252 expedientes">
+                                <button type="button" class="cortana-quick-btn" onclick="window.cortanaFiltrar('todos')" title="Ver todos los expedientes">
 
 
 
@@ -15715,7 +15550,7 @@ html body .report-editor-container {
 
 
 
-                            Mostrando 1 - 30 de 1,222 registros
+                            Mostrando 0 de 0 registros (Cargando...)
 
 
 
@@ -18163,25 +17998,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                            <div style="display: flex; align-items: center; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 10px;">
 
 
 
@@ -18205,7 +18022,7 @@ html body .report-editor-container {
 
 
 
-                            <button type="button" class="close-btn" onclick="if(window.closeReportEditor){ window.closeReportEditor(); } else if(window.closeModal){ window.closeModal('reportEditorModalOverlay'); } else { var m = document.getElementById('reportEditorModalOverlay'); if(m){ m.classList.remove('active'); m.style.display = 'none'; document.body.style.overflow = ''; } }">&times;</button>
+                            <button type="button" class="close-btn" onclick="if(window.closeReportEditor){ window.document.getElementById('modalNuevaEmpresa').style.display='none'; } else if(window.closeModal){ window.closeModal('reportEditorModalOverlay'); } else { var m = document.getElementById('reportEditorModalOverlay'); if(m){ m.classList.remove('active'); m.style.display = 'none'; document.body.style.overflow = ''; } }">&times;</button>
 
 
 
@@ -19057,25 +18874,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div style="display: flex; align-items: center; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 10px;">
 
 
 
@@ -20791,25 +20590,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <h1 id="doctorModalTitle" class="modal-title">Registrar Doctor</h1>
+<h1 id="doctorModalTitle" class="modal-title">Registrar Doctor</h1>
 
 
 
@@ -22590,19 +22371,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">Asistente Sinóptico de Reporte</header>
+Asistente Sinóptico de Reporte</header>
 
 
 
@@ -23920,25 +23689,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                                <span><i class="fa-solid fa-microscope"></i> Descripción Macroscópica (Espacio Completo 100%)</span>
+<span><i class="fa-solid fa-microscope"></i> Descripción Macroscópica (Espacio Completo 100%)</span>
 
 
 
@@ -24160,25 +23911,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                                <span><i class="fa-solid fa-vial-virus"></i> Descripción Microscópica (Espacio Completo 100%)</span>
+<span><i class="fa-solid fa-vial-virus"></i> Descripción Microscópica (Espacio Completo 100%)</span>
 
 
 
@@ -24406,25 +24139,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                                <span><i class="fa-solid fa-stethoscope"></i> Diagnóstico Patológico (Espacio Completo 100%)</span>
+<span><i class="fa-solid fa-stethoscope"></i> Diagnóstico Patológico (Espacio Completo 100%)</span>
 
 
 
@@ -26494,25 +26209,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <h2><i class="fa-solid fa-folder-plus"></i> Guardar como Plantilla</h2>
+<h2><i class="fa-solid fa-folder-plus"></i> Guardar como Plantilla</h2>
 
 
 
@@ -27160,25 +26857,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div class="mobile-360-header-info">
+<div class="mobile-360-header-info">
 
 
 
@@ -29326,25 +29005,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div style="display: flex; align-items: center; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 10px;">
 
 
 
@@ -30100,25 +29761,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div class="wizard-header-title-group">
+<div class="wizard-header-title-group">
 
 
 
@@ -32548,25 +32191,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
 
 
 
@@ -33328,25 +32953,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div class="qr-connect-header-left">
+<div class="qr-connect-header-left">
 
 
 
@@ -33766,25 +33373,7 @@ html body .report-editor-container {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-                <div style="display: flex; align-items: center; gap: 10px;">
+<div style="display: flex; align-items: center; gap: 10px;">
 
 
 
@@ -37099,25 +36688,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-
-
-
-
-
-    <meta http-equiv="Pragma" content="no-cache">
-
-
-
-
-
-    <meta http-equiv="Expires" content="0">
-
-
-
-
-
-            <div class="qr-connect-header-left">
+<div class="qr-connect-header-left">
 
 
 
@@ -38947,7 +38518,7 @@ window.cortanaFiltrar = function(tipo) {
 
 
 
-        if (msg) msg.innerHTML = 'Mostrando <b>todos los registros</b> del archivo patológico (1,252 expedientes).';
+        if (msg) msg.innerHTML = 'Mostrando <b>todos los registros</b> del archivo patológico (archivo patológico real).';
 
 
 
@@ -39993,7 +39564,7 @@ window.cortanaFiltrar = function(tipo) {
   }
 })();
 </script>
-<script src='servicios_reniec_soberano.js'></script><script src='conector_dictado_cortana.js'>
+<!-- servicios_reniec_soberano.js retirado (404) --><script>/* conector_dictado_cortana.js src retirado (404), preservando inline script */
 
 /* AUTO_HYDRATE_CASES_V2 */
 (function(){
@@ -40081,9 +39652,7 @@ window.cortanaFiltrar = function(tipo) {
 })();
 
 /* AUTO_HYDRATE_V4 */
-(function(){function escBr(s){return String(s==null?"":s).trim().replace(/
-||
-/g,"<br>");}function paint(id,val){var el=document.getElementById(id);if(!el)return false;var txt=String(val==null?"":val).trim();if(!txt)return false;if(el.tagName==="INPUT"||el.tagName==="TEXTAREA"){el.value=txt;}else{el.innerHTML=escBr(txt);}el.dispatchEvent(new Event("input",{bubbles:true}));return true;}var MACRO_IDS=["re_macroDesc","re_macroDesc_full","re_catMacro","re_catMacro_full"];var MICRO_IDS=["re_microDesc","re_microDesc_full","re_catMicro","re_catMicro_full"];var DIAG_IDS=["re_diagnostico","re_diagnostico_full","re_catDiag","re_catDiag_full"];window.__hydrateV4=function(item){if(!item)return;var mac=item.macro_desc||item.macro||"";var mic=item.micro_desc||item.micro||"";var dia=item.diagnostico||item.diagFinal||item.diag||"";window.__HYDRATE_DEBUG={cod:item.cod_atencion||item.codigo||"",macLen:mac.length,micLen:mic.length,diaLen:dia.length,at:Date.now()};MACRO_IDS.forEach(function(id){paint(id,mac);});MICRO_IDS.forEach(function(id){paint(id,mic);});DIAG_IDS.forEach(function(id){paint(id,dia);});};setInterval(function(){var inp=document.getElementById("re_codAtencion");var cod=inp?inp.value.trim().toUpperCase():"";if(!cod)return;var src=window.REAL_SUPABASE_BACKUP||window.real_supabase_backup||[];if(!Array.isArray(src))return;var it=src.find(function(x){return [x.cod_atencion,x.codigo,x.cod].some(function(v){return v&&String(v).trim().toUpperCase()===cod;});});if(!it)return;var needM=MACRO_IDS.some(function(id){var e=document.getElementById(id);return e&&!e.innerText.trim();});var needI=MICRO_IDS.some(function(id){var e=document.getElementById(id);return e&&!e.innerText.trim();});if((needM&&it.macro_desc)||(needI&&it.micro_desc)){window.__hydrateV4(it);}},600);})();
+(function(){function escBr(s){return String(s==null?"":s).trim().replace(/\r\n|\r|\n/g,"<br>");}function paint(id,val){var el=document.getElementById(id);if(!el)return false;var txt=String(val==null?"":val).trim();if(!txt)return false;if(el.tagName==="INPUT"||el.tagName==="TEXTAREA"){el.value=txt;}else{el.innerHTML=escBr(txt);}el.dispatchEvent(new Event("input",{bubbles:true}));return true;}var MACRO_IDS=["re_macroDesc","re_macroDesc_full","re_catMacro","re_catMacro_full"];var MICRO_IDS=["re_microDesc","re_microDesc_full","re_catMicro","re_catMicro_full"];var DIAG_IDS=["re_diagnostico","re_diagnostico_full","re_catDiag","re_catDiag_full"];window.__hydrateV4=function(item){if(!item)return;var mac=item.macro_desc||item.macro||"";var mic=item.micro_desc||item.micro||"";var dia=item.diagnostico||item.diagFinal||item.diag||"";window.__HYDRATE_DEBUG={cod:item.cod_atencion||item.codigo||"",macLen:mac.length,micLen:mic.length,diaLen:dia.length,at:Date.now()};MACRO_IDS.forEach(function(id){paint(id,mac);});MICRO_IDS.forEach(function(id){paint(id,mic);});DIAG_IDS.forEach(function(id){paint(id,dia);});};setInterval(function(){var inp=document.getElementById("re_codAtencion");var cod=inp?inp.value.trim().toUpperCase():"";if(!cod)return;var src=window.REAL_SUPABASE_BACKUP||window.real_supabase_backup||[];if(!Array.isArray(src))return;var it=src.find(function(x){return [x.cod_atencion,x.codigo,x.cod].some(function(v){return v&&String(v).trim().toUpperCase()===cod;});});if(!it)return;var needM=MACRO_IDS.some(function(id){var e=document.getElementById(id);return e&&!e.innerText.trim();});var needI=MICRO_IDS.some(function(id){var e=document.getElementById(id);return e&&!e.innerText.trim();});if((needM&&it.macro_desc)||(needI&&it.micro_desc)){window.__hydrateV4(it);}},600);})();
 </script></body>
 
 

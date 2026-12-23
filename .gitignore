@@ -37,3 +37,5 @@ REPORTE_ESTUDIO_WEB.md
 *.db
 *pacientes*
 
+MAPA_ARQUITECTURA_WEB.json
+_mapa_diagnostico.txt
