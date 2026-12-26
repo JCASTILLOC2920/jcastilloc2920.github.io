@@ -49,7 +49,7 @@
           b.classList.remove('active');
           b.setAttribute('aria-selected', 'false');
         });
-        group.querySelectorAll('[data-tab-panel]').forEach(function (p) {
+        group.querySelectorAll('.tab-panel').forEach(function (p) {
           p.classList.remove('active');
           p.hidden = true;
         });
