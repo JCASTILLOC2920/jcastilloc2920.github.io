@@ -1,529 +1,275 @@
 <!DOCTYPE html>
 <html lang="es-PE">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Precios de Biopsias y Papanicolaou en Lima | JC PATH LAB</title>
-    <meta name="description"
-        content="Consulta nuestros precios competitivos en biopsias, citología y Papanicolaou. Transparencia y calidad en diagnósticos patológicos en Lima.">
-
-    <!-- Preload Critical Resources -->
-                        <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Custom Style + PWA -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B1120">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mobile-app.css">
-
-    <style>
-        .prices-hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
-            color: white;
-            padding: 120px 20px 60px;
-            text-align: center;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precios Referenciales de Biopsias y Papanicolaou en Lima | JC PATH LAB</title>
+  <meta name="description" content="Tarifas referenciales de Papanicolaou, biopsias gástricas, próstata, piezas quirúrgicas e inmunohistoquímica en JC PATH LAB Lima Norte.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jcastilloc2920.github.io/precios.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0F3D66">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jcastilloc2920.github.io/precios.html">
+  <meta property="og:title" content="Precios Referenciales de Biopsias y Papanicolaou en Lima | JC PATH LAB">
+  <meta property="og:description" content="Tarifas referenciales de Papanicolaou, biopsias gástricas, próstata, piezas quirúrgicas e inmunohistoquímica en JC PATH LAB Lima Norte.">
+  <meta property="og:image" content="https://jcastilloc2920.github.io/assets/img/microscopio.webp">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261226">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalBusiness",
+      "@id": "https://jcastilloc2920.github.io/#organization",
+      "name": "JC PATH LAB — Laboratorio de Anatomía Patológica",
+      "url": "https://jcastilloc2920.github.io/",
+      "image": "https://jcastilloc2920.github.io/assets/img/microscopio.webp",
+      "telephone": "+51986396733",
+      "email": "jclab59@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Mz M2 Lote 13, Jardines de Chillón",
+        "addressLocality": "Puente Piedra",
+        "addressRegion": "Lima",
+        "addressCountry": "PE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -11.932877,
+        "longitude": -77.0845838
+      },
+      "hasMap": "https://www.google.com/maps/place/JC+PATH+LABS/@-11.9328717,-77.0871587,17z/data=!3m1!4b1!4m6!3m5!1s0x9105d157402c28f9:0xff48d6143ce3a3a9!8m2!3d-11.932877!4d-77.0845838!16s%2Fg%2F11yvsyxlb0",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "07:30",
+          "closes": "20:00"
         }
-
-        .prices-container {
-            max-width: 1200px;
-            /* Increased for grid layout */
-            margin: 0 auto;
-            padding: 40px 20px;
+      ],
+      "priceRange": "$$"
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://jcastilloc2920.github.io/#director",
+      "name": "Dr. Josehp Castillo",
+      "jobTitle": "Médico Especialista en Anatomía Patológica",
+      "medicalSpecialty": "Pathology",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "CMP",
+          "value": "56435"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "RNE",
+          "value": "029091"
         }
-
-        .price-category {
-            margin-bottom: 50px;
-            padding-bottom: 30px;
-            /* Space at the bottom */
-        }
-
-        .category-header {
-            padding: 20px 0;
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .category-header i {
-            font-size: 1.8rem;
-            color: var(--accent);
-        }
-
-        .category-header h2 {
-            margin: 0;
-            color: var(--secondary);
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
-
-        /* Pricing Card Grid System */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .pricing-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-            /* Increased intensity */
-            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-            border-top: 4px solid var(--accent);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 160px;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .pricing-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
-            /* 40% more intense */
-            background-color: #fafbfc;
-            border-top-color: var(--primary);
-        }
-
-        .price-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--secondary);
-            margin-bottom: 15px;
-            line-height: 1.4;
-        }
-
-        .price-value {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-align: right;
-            margin-top: auto;
-        }
-
-        .price-value span {
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            margin-left: 5px;
-            color: var(--text);
-            opacity: 0.7;
-        }
-
-        .cta-section {
-            text-align: center;
-            margin-top: 60px;
-            padding: 40px;
-            background: #e3f2fd;
-            border-radius: 15px;
-        }
-
-        @media (max-width: 768px) {
-            .pricing-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .pricing-card {
-                padding: 20px;
-                min-height: auto;
-            }
-
-            .category-header h2 {
-                font-size: 1.5rem;
-            }
-        }
-
-        /* Price Accordion Styles */
-        .prices-accordion {
-            margin-top: 30px;
-        }
-
-        .accordion-item {
-            background: white;
-            border-radius: 12px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            border: 1px solid #eee;
-        }
-
-        .price-accordion-header {
-            padding: 20px 25px;
-            background: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .price-accordion-header:hover {
-            background-color: #f8fbff;
-        }
-
-        .category-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .category-info i {
-            font-size: 1.5rem;
-            color: var(--accent);
-        }
-
-        .category-info h2 {
-            margin: 0;
-            font-size: 1.25rem;
-            color: var(--secondary);
-            font-weight: 700;
-        }
-
-        .price-accordion-icon {
-            transition: transform 0.3s ease;
-            color: var(--accent);
-        }
-
-        .price-accordion-icon.rotated {
-            transform: rotate(180deg);
-        }
-
-        .price-accordion-content {
-            display: none;
-            padding: 0 25px 25px;
-            border-top: 1px solid #f0f0f0;
-        }
-
-        .price-accordion-content.active {
-            display: block;
-            animation: slideDown 0.3s ease-out;
-        }
-
-        .price-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        .price-table td {
-            padding: 12px 0;
-            border-bottom: 1px solid #f5f5f5;
-        }
-
-        .price-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .study-name {
-            font-weight: 500;
-            color: var(--text);
-        }
-
-        .study-price {
-            text-align: right;
-            font-weight: 700;
-            color: var(--primary);
-            font-size: 1.1rem;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
-
-    <!-- Tailwind CSS (No-conflict mode) & Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>tailwind.config = { corePlugins: { preflight: false } };</script>
-  <link rel="stylesheet" href="jcpathlab_design.css">
+      ],
+      "worksFor": {
+        "@id": "https://jcastilloc2920.github.io/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
-
 <body>
-
-    <!-- Header (Same as index) -->
-    <!-- Header (Standardized) -->
-                            <!-- Header Section -->
-        <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2.5 text-2xl font-black text-white group">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-600 to-emerald-500 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-                    <i class="fas fa-microscope text-base"></i>
-                </span>
-                <span class="font-['Outfit'] font-extrabold tracking-tight">JC <span class="text-cyan-400">PATH LAB</span></span>
-            </a>
-
-            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
-                <a href="index.html" class="text-slate-300 hover:text-cyan-400 transition">Inicio</a>
-                <a href="inmunohistoquimica.html" class="text-slate-300 hover:text-cyan-400 transition">Inmunohistoquímica</a>
-                <a href="patologia-digital.html" class="text-slate-300 hover:text-cyan-400 transition">Patología Digital</a>
-                <a href="macroscopia-360.html" class="text-slate-300 hover:text-cyan-400 transition">Visor 360°</a>
-                <a href="academica.html" class="text-slate-300 hover:text-cyan-400 transition">Área Académica</a>
-                <a href="contacto.html" class="text-slate-300 hover:text-cyan-400 transition">Sede & Contacto</a>
-            </nav>
-
-            <div class="flex items-center gap-3">
-                <a href="https://wa.me/51986396733?text=Hola%20Dr.%20Castillo,%20deseo%20coordinar%20el%20estudio%20de%20una%20biopsia" target="_blank" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5">
-                    <i class="fab fa-whatsapp text-base"></i>
-                    <span>Contactar al Patólogo</span>
-                </a>
-                <button type="button" class="lg:hidden text-slate-300 hover:text-white p-2" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')" aria-label="Abrir Menú">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-
-        <div id="mobile-nav" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3 text-sm">
-            <a href="index.html" class="block py-1 hover:text-cyan-400">Inicio</a>
-            <a href="inmunohistoquimica.html" class="block py-1 hover:text-cyan-400">Inmunohistoquímica (Biomarcadores)</a>
-            <a href="patologia-digital.html" class="block py-1 hover:text-cyan-400">Patología Digital (Lámina Interactiva)</a>
-            <a href="macroscopia-360.html" class="block py-1 hover:text-cyan-400">Visor Macroscópico 360°</a>
-            <a href="academica.html" class="block py-1 hover:text-cyan-400">Área Académica para Residentes</a>
-            <a href="contacto.html" class="block py-1 hover:text-cyan-400">Sede Central y Mapa</a>
-        </div>
-    </header>
-
-    <div class="prices-hero">
-        <h1>Lista de Precios Oficial</h1>
-        <p>Transparencia y precios justos para tu salud</p>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Dr. Josehp Castillo (CMP 56435 | RNE 029091) &bull; Mz M2 Lote 13, Jardines de Chillón, Puente Piedra, Lima, Perú</span>
+      <span>Lunes a Sábado: 07:30 a. m. – 08:00 p. m. &bull; <a href="https://wa.me/51986396733" target="_blank" rel="noopener">+51 986 396 733</a></span>
     </div>
+  </div>
 
-    <div class="prices-container">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>JC PATH LAB</strong>
+          <span>Anatomía Patológica &bull; Lima Norte</span>
+        </span>
+      </a>
 
-        <div class="prices-accordion">
-            <!-- Citología -->
-            <div class="accordion-item">
-                <div class="price-accordion-header service-accordion-header">
-                    <div class="category-info">
-                        <i class="fas fa-microscope"></i>
-                        <h2>Citología y Prevención</h2>
-                    </div>
-                    <i class="fas fa-chevron-down price-accordion-icon service-accordion-icon"></i>
-                </div>
-                <div class="price-accordion-content service-accordion-content">
-                    <table class="price-table">
-                        <tr>
-                            <td class="study-name">Papanicolaou (Cérvico-Vaginal)</td>
-                            <td class="study-price">S/ 20.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Secreción / Descarga del Pezón</td>
-                            <td class="study-price">S/ 40.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Citología de Líquidos (Pleural, Ascítico, Orina)</td>
-                            <td class="study-price">S/ 70.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Aspiración con Aguja Fina (BAAF)</td>
-                            <td class="study-price">S/ 90.00</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="">Inicio</a>
+          <a href="servicios.html" class="">Servicios</a>
+          <a href="inmunohistoquimica.html" class="">Inmunohistoquímica</a>
+          <a href="patologia-digital.html" class="">Patología Digital</a>
+          <a href="precios.html" class="active">Precios</a>
+          <a href="convenios.html" class="">Convenios</a>
+          <a href="contacto.html" class="">Contacto</a>
+      </nav>
 
-            <!-- Biopsias Simples -->
-            <div class="accordion-item">
-                <div class="price-accordion-header service-accordion-header">
-                    <div class="category-info">
-                        <i class="fas fa-vial"></i>
-                        <h2>Biopsias Simples y Endoscópicas</h2>
-                    </div>
-                    <i class="fas fa-chevron-down price-accordion-icon service-accordion-icon"></i>
-                </div>
-                <div class="price-accordion-content service-accordion-content">
-                    <table class="price-table">
-                        <tr>
-                            <td class="study-name">Biopsia Gástrica (Endoscópica)</td>
-                            <td class="study-price">S/ 80.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Biopsia de Esófago, Intestino o Colon</td>
-                            <td class="study-price">S/ 80.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Biopsia de Cérvix / Cuello Uterino</td>
-                            <td class="study-price">S/ 80.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Biopsia de Piel (Punch)</td>
-                            <td class="study-price">S/ 80.00</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Biopsias Quirúrgicas -->
-            <div class="accordion-item">
-                <div class="price-accordion-header service-accordion-header">
-                    <div class="category-info">
-                        <i class="fas fa-hospital-user"></i>
-                        <h2>Biopsias Quirúrgicas y Oncológicas</h2>
-                    </div>
-                    <i class="fas fa-chevron-down price-accordion-icon service-accordion-icon"></i>
-                </div>
-                <div class="price-accordion-content service-accordion-content">
-                    <table class="price-table">
-                        <tr>
-                            <td class="study-name">Cono Cervical (LEEP)</td>
-                            <td class="study-price">S/ 120.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Vesícula Biliar o Apéndice</td>
-                            <td class="study-price">S/ 120.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Útero (Histerectomía simple)</td>
-                            <td class="study-price">S/ 180.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Próstata (Mapeo por 6 frascos)</td>
-                            <td class="study-price">S/ 250.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Mastectomía / Cuadrantectomía</td>
-                            <td class="study-price">S/ 350.00</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Inmunohistoquímica -->
-            <div class="accordion-item">
-                <div class="price-accordion-header service-accordion-header">
-                    <div class="category-info">
-                        <i class="fas fa-dna"></i>
-                        <h2>Inmunohistoquímica (IHC)</h2>
-                    </div>
-                    <i class="fas fa-chevron-down price-accordion-icon service-accordion-icon"></i>
-                </div>
-                <div class="price-accordion-content service-accordion-content">
-                    <table class="price-table">
-                        <tr>
-                            <td class="study-name">Marcador Individual (Ki67, HER2, CD3, etc.)</td>
-                            <td class="study-price">S/ 180.00</td>
-                        </tr>
-                        <tr>
-                            <td class="study-name">Panel de Mama Básico (RE, RP, HER2, Ki67)</td>
-                            <td class="study-price">S/ 750.00</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div class="cta-section">
-            <h3>¿No encuentras el estudio que buscas?</h3>
-            <p>Realizamos todo tipo de estudios anatomopatológicos. Contáctanos para una cotización personalizada.</p>
-            <br>
-            <a href="https://wa.me/51986396733" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Consultar por
-                WhatsApp</a>
-        </div>
-
+      <div class="nav-actions">
+        <a href="https://jcastilloc2920.github.io/ARCHIVO-DE-REPORTES/" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-portal-desktop">Portal Informes</a>
+        <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMobileMenu(this)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
     </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menú móvil">
+      <a href="index.html" class="">Inicio</a>
+      <a href="servicios.html" class="">Servicios</a>
+      <a href="inmunohistoquimica.html" class="">Inmunohistoquímica</a>
+      <a href="patologia-digital.html" class="">Patología Digital</a>
+      <a href="precios.html" class="active">Precios</a>
+      <a href="convenios.html" class="">Convenios</a>
+      <a href="contacto.html" class="">Contacto</a>
+      <a href="https://jcastilloc2920.github.io/ARCHIVO-DE-REPORTES/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Portal Privado de Informes &rarr;</a>
+    </nav>
+  </header>
 
-    <!-- Footer Simple -->
-    <footer style="background: var(--dark); color: white; padding: 40px 20px; text-align: center;">
-        <p>&copy; 2026 JC PATH LAB. Todos los derechos reservados.</p>
-    </footer>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">Tarifario Público Transparente</span>
+        <h1>Precios Referenciales de Biopsias, Citología e IHQ</h1>
+        <p class="lead">Consulte nuestros montos referenciales vigentes o escríbanos por WhatsApp para cotizaciones según número de frascos, bloques o convenio institucional.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="notice-box" role="note">
+          <strong>Nota importante:</strong> Precios referenciales sujetos a variación según convenio con clínicas, volumen de muestras o complejidad diagnóstica.
+        </div>
+        <section style="margin-bottom:28px;">
+          <h2>Citología y Prevención</h2>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead><tr><th>Estudio / Procedimiento</th><th class="price-col">Tarifa Referencial</th></tr></thead>
+              <tbody>
+            <tr><td>Papanicolaou (Cérvico-Vaginal)</td><td class="price-col">S/ 20.00</td></tr>
+            <tr><td>Secreción / Descarga del Pezón</td><td class="price-col">S/ 40.00</td></tr>
+            <tr><td>Citología de Líquidos (Pleural, Ascítico, Orina)</td><td class="price-col">S/ 70.00</td></tr>
+            <tr><td>Aspiración con Aguja Fina (BAAF)</td><td class="price-col">S/ 90.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section style="margin-bottom:28px;">
+          <h2>Biopsias Simples y Endoscópicas</h2>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead><tr><th>Estudio / Procedimiento</th><th class="price-col">Tarifa Referencial</th></tr></thead>
+              <tbody>
+            <tr><td>Biopsia Gástrica (Endoscópica)</td><td class="price-col">S/ 80.00</td></tr>
+            <tr><td>Biopsia de Esófago, Intestino o Colon</td><td class="price-col">S/ 80.00</td></tr>
+            <tr><td>Biopsia de Cérvix / Cuello Uterino</td><td class="price-col">S/ 80.00</td></tr>
+            <tr><td>Biopsia de Piel (Punch)</td><td class="price-col">S/ 80.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section style="margin-bottom:28px;">
+          <h2>Biopsias Quirúrgicas y Oncológicas</h2>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead><tr><th>Estudio / Procedimiento</th><th class="price-col">Tarifa Referencial</th></tr></thead>
+              <tbody>
+            <tr><td>Cono Cervical (LEEP)</td><td class="price-col">S/ 120.00</td></tr>
+            <tr><td>Vesícula Biliar o Apéndice</td><td class="price-col">S/ 120.00</td></tr>
+            <tr><td>Útero (Histerectomía simple)</td><td class="price-col">S/ 180.00</td></tr>
+            <tr><td>Próstata (Mapeo por 6 frascos)</td><td class="price-col">S/ 250.00</td></tr>
+            <tr><td>Mastectomía / Cuadrantectomía</td><td class="price-col">S/ 350.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section style="margin-bottom:28px;">
+          <h2>Inmunohistoquímica (IHC)</h2>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead><tr><th>Estudio / Procedimiento</th><th class="price-col">Tarifa Referencial</th></tr></thead>
+              <tbody>
+            <tr><td>Marcador Individual (Ki67, HER2, CD3, etc.)</td><td class="price-col">S/ 180.00</td></tr>
+            <tr><td>Panel de Mama Básico (RE, RP, HER2, Ki67)</td><td class="price-col">S/ 750.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <div class="card card-highlight-teal">
+          <h3>¿Desea cotizar un estudio específico o un convenio clínico?</h3>
+          <p>Envíenos la foto de su orden médica por WhatsApp al <strong>+51 986 396 733</strong> y le confirmaremos tarifa exacta y tiempo de entrega.</p>
+          <div class="cta-row">
+            <a href="https://wa.me/51986396733?text=Hola%20Dr.%20Castillo%2C%20deseo%20cotizar%20un%20estudio%20de%20anatom%C3%ADa%20patol%C3%B3gica." target="_blank" rel="noopener" class="btn btn-accent">Cotizar por WhatsApp</a>
+            <a href="convenios.html" class="btn btn-outline">Tarifario para Clínicas</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Botón Flotante -->
-    <a href="tel:+51986396733" class="floating-call-btn">
-        <i class="fas fa-phone-alt"></i>
-        <span>Llamar Ahora</span>
-    </a>
+  </main>
 
-
-    <!-- Botones de Contacto Flotantes (SEO & CRO) -->
-    <div class="sticky-contact">
-        <a href="https://wa.me/51986396733" class="sticky-btn whatsapp" target="_blank" rel="noopener noreferrer"
-            aria-label="Contacto por WhatsApp">
-            <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
-        </a>
-        <a href="tel:+51986396733" class="sticky-btn phone" aria-label="Llamar ahora"
-            style="background-color: #0056b3;">
-            <i class="fas fa-phone-alt"></i> <span>Llamar</span>
-        </a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>JC PATH LAB — Anatomía Patológica</h4>
+          <p>Diagnóstico histopatológico, citología, inmunohistoquímica y patología digital con rigor médico bajo dirección del <strong>Dr. Josehp Castillo</strong> (CMP 56435 | RNE 029091).</p>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <ul class="footer-links">
+            <li><a href="servicios.html">Biopsias y Citología</a></li>
+            <li><a href="inmunohistoquimica.html">Inmunohistoquímica (Dabbs)</a></li>
+            <li><a href="patologia-digital.html">Patología Digital WSI</a></li>
+            <li><a href="precios.html">Precios Referenciales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Clínicas y Pacientes</h4>
+          <ul class="footer-links">
+            <li><a href="convenios.html">Convenios Lab-to-Lab</a></li>
+            <li><a href="https://jcastilloc2920.github.io/ARCHIVO-DE-REPORTES/" target="_blank" rel="noopener">Consultar Informe (Portal)</a></li>
+            <li><a href="https://www.google.com/maps/place/JC+PATH+LABS/@-11.9328717,-77.0871587,17z/data=!3m1!4b1!4m6!3m5!1s0x9105d157402c28f9:0xff48d6143ce3a3a9!8m2!3d-11.932877!4d-77.0845838!16s%2Fg%2F11yvsyxlb0" target="_blank" rel="noopener">Google Maps Oficial</a></li>
+            <li><a href="contacto.html">Sede y Horarios</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sede Central</h4>
+          <p>Mz M2 Lote 13, Jardines de Chillón, Puente Piedra, Lima, Perú</p>
+          <p><strong>Horario:</strong> Lunes a Sábado: 07:30 a. m. – 08:00 p. m.</p>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/51986396733" target="_blank" rel="noopener">+51 986 396 733</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 JC PATH LAB &mdash; Dr. Josehp Castillo (CMP 56435 | RNE 029091).</span>
+        <span>Atención en Puente Piedra, Lima Norte y recepción de muestras de todo el Perú.</span>
+      </div>
     </div>
+  </footer>
 
-    <!-- Chatbot HTML Structure -->
-    <div id="chat-container">
-                <div id="chat-header" class="video-mode">
-            <!-- AVATAR VICTORIA (Día) -->
-            <div id="avatar-victoria" class="avatar-video-container" style="display: none;">
-                <video id="victoria-idle" class="avatar-video active" muted loop playsinline data-src="victoriaidle.mp4"></video>
-                <video id="victoria-hablando" class="avatar-video" muted loop playsinline data-src="victoriahablando.mp4"></video>
-                <video id="victoria-pensando" class="avatar-video" muted loop playsinline data-src="victoriapensando.mp4"></video>
-                <video id="victoria-saludo" class="avatar-video" muted playsinline data-src="victoriasaludo.mp4"></video>
-            </div>
-            <!-- AVATAR ELENA (Noche) -->
-            <div id="avatar-elena" class="avatar-video-container" style="display: none;">
-                <video id="elena-idle" class="avatar-video active" muted loop playsinline data-src="idle.mp4"></video>
-                <video id="elena-hablando" class="avatar-video" muted loop playsinline data-src="hablando.mp4"></video>
-                <video id="elena-pensando" class="avatar-video" muted loop playsinline data-src="pensando.mp4"></video>
-                <video id="elena-saludo" class="avatar-video" muted playsinline data-src="saludo.mp4"></video>
-            </div>
-            
-            <div class="chat-header-content">
-                <div class="chat-title-group">
-                    <div class="chat-name" id="bot-name-banner">Victoria</div>
-                    <span>Especialista JC Path Lab</span>
-                </div>
-                <div class="chat-header-actions">
-                    <button id="switch-avatar-btn" class="header-icon-btn" title="Cambiar Asistente" onclick="switchAvatar()">
-                        <i class="fas fa-sync-alt"></i>
-                    </button>
-                    <div class="preview-avatar-wrapper">
-                        <video id="avatar-toggle-preview" muted loop autoplay playsinline data-src="idle.mp4"></video>
-                    </div>
-                    <span class="close-btn">&times;</span>
-                </div>
-            </div>
-        </div>
-        <div id="chat-messages"></div>
-        <div id="typing-indicator">
-            <span class="typing-dot"></span>
-            <span class="typing-dot"></span>
-            <span class="typing-dot"></span>
-            Asistente del Dr. Castillo está escribiendo...
-        </div>
-        <div id="bot-options"></div>
-        <div id="chat-input-container">
-            <input type="text" id="chat-input" placeholder="Escribe tu mensaje aquí...">
-            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
-        </div>
-    </div>
-    <button id="chat-toggle">
-        <i class="fas fa-comments"></i>
-    </button>
+  <a class="wa-float" href="https://wa.me/51986396733?text=Hola%20Dr.%20Castillo%2C%20deseo%20informaci%C3%B3n%20sobre%20estudios%20en%20JC%20PATH%20LAB." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al laboratorio">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41Zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.71.97.99-3.62-.24-.37a9.89 9.89 0 0 1-1.52-5.26C2.16 6.5 6.61 2.04 12.07 2.04c2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.46 9.89-9.91 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+    <span>WhatsApp</span><span class="wa-label-long"> Directo</span>
+  </a>
 
-    <!-- Chatbot Knowledge Base (God Mode) -->
-
-
-    <!-- Scripts -->
-    <script src="main.js"></script>
+  <script>
+    function toggleMobileMenu(btn) {
+      var d = document.getElementById('mobileDrawer');
+      if (!d) return;
+      var open = d.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  </script>
+  
 </body>
-
 </html>
