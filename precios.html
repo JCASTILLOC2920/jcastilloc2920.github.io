@@ -15,7 +15,7 @@
   <meta property="og:title" content="Precios Referenciales de Biopsias y Papanicolaou | JC PATH LAB">
   <meta property="og:description" content="Tarifas referenciales de Papanicolaou, biopsias gástricas, próstata, piezas quirúrgicas e inmunohistoquímica en JC PATH LAB Lima Norte.">
   <meta property="og:image" content="https://jcastilloc2920.github.io/assets/img/microscopio.webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261226_w4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261226_w5">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,7 +89,7 @@
   <div class="topbar">
     <div class="container topbar-inner">
       <span>Dr. Josehp Castillo (CMP 56435 | RNE 029091) &bull; Mz M2 Lote 13, Jardines de Chillón, Puente Piedra, Lima, Perú</span>
-      <span>Lunes a Sábado: 07:30 a. m. – 08:00 p. m. &bull; <a href="https://wa.me/51986396733" target="_blank" rel="noopener">+51 986 396 733</a></span>
+      <span><span class="js-lab-status status-badge" aria-live="polite">Abierto</span> &bull; Lunes a Sábado: 07:30 a. m. – 08:00 p. m. &bull; <a href="https://wa.me/51986396733" target="_blank" rel="noopener">+51 986 396 733</a></span>
     </div>
   </div>
 
@@ -149,16 +149,24 @@
     </section>
     <section class="section">
       <div class="container">
-        <div class="notice-box" role="note">
+                <div class="notice-box" role="note">
           <strong>Nota importante:</strong> Precios referenciales sujetos a variación según convenio con clínicas, volumen de muestras o complejidad diagnóstica.
         </div>
-        <section style="margin-bottom:28px;">
+        <div class="price-filter-bar">
+          <label for="priceSearchInput" class="field-label" style="margin:0;">Buscar estudio:</label>
+          <input id="priceSearchInput" class="field-input" style="flex:1;min-width:220px;" type="search" placeholder="Ej. próstata, gástrica, PAP, IHQ, mama...">
+          <span id="priceMatchCount" style="font-size:0.88rem;color:var(--text-muted);font-weight:600;"></span>
+        </div>
+        <div id="priceEmptyState" class="card" style="display:none;margin-bottom:20px;">
+          <p style="margin:0;">No encontramos ese estudio exacto en la tabla referencial. Escríbanos por WhatsApp al <strong>+51 986 396 733</strong> para cotizarlo al instante.</p>
+        </div>
+        <section class="js-price-section" style="margin-bottom:28px;">
           <h2>Citología y Prevención</h2>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead><tr><th>Estudio / Procedimiento</th><th class="price-col">Tarifa Referencial</th></tr></thead>
               <tbody>
-            <tr><td>Papanicolaou (Cérvico-Vaginal)</td><td class="price-col">S/ 20.00</td></tr>
+            <tr><td>Papanicolaou (Cérvico-Vaginal) <span class="tag-popular">Más solicitado</span></td><td class="price-col">S/ 20.00</td></tr>
             <tr><td>Secreción / Descarga del Pezón</td><td class="price-col">S/ 40.00</td></tr>
             <tr><td>Citología de Líquidos (Pleural, Ascítico, Orina)</td><td class="price-col">S/ 70.00</td></tr>
             <tr><td>Aspiración con Aguja Fina (BAAF)</td><td class="price-col">S/ 90.00</td></tr>
@@ -166,13 +174,13 @@
             </table>
           </div>
         </section>
-        <section style="margin-bottom:28px;">
+        <section class="js-price-section" style="margin-bottom:28px;">
           <h2>Biopsias Simples y Endoscópicas</h2>
           <div class="table-wrap">
             <table class="clinical-table">
               <thead><tr><th>Estudio / Procedimiento</th><th class="price-col">Tarifa Referencial</th></tr></thead>
               <tbody>
-            <tr><td>Biopsia Gástrica (Endoscópica)</td><td class="price-col">S/ 80.00</td></tr>
+            <tr><td>Biopsia Gástrica (Endoscópica) <span class="tag-popular">Más solicitado</span></td><td class="price-col">S/ 80.00</td></tr>
             <tr><td>Biopsia de Esófago, Intestino o Colon</td><td class="price-col">S/ 80.00</td></tr>
             <tr><td>Biopsia de Cérvix / Cuello Uterino</td><td class="price-col">S/ 80.00</td></tr>
             <tr><td>Biopsia de Piel (Punch)</td><td class="price-col">S/ 80.00</td></tr>
@@ -180,7 +188,7 @@
             </table>
           </div>
         </section>
-        <section style="margin-bottom:28px;">
+        <section class="js-price-section" style="margin-bottom:28px;">
           <h2>Biopsias Quirúrgicas y Oncológicas</h2>
           <div class="table-wrap">
             <table class="clinical-table">
@@ -189,13 +197,13 @@
             <tr><td>Cono Cervical (LEEP)</td><td class="price-col">S/ 120.00</td></tr>
             <tr><td>Vesícula Biliar o Apéndice</td><td class="price-col">S/ 120.00</td></tr>
             <tr><td>Útero (Histerectomía simple)</td><td class="price-col">S/ 180.00</td></tr>
-            <tr><td>Próstata (Mapeo por 6 frascos)</td><td class="price-col">S/ 250.00</td></tr>
+            <tr><td>Próstata (Mapeo por 6 frascos) <span class="tag-popular">Más solicitado</span></td><td class="price-col">S/ 250.00</td></tr>
             <tr><td>Mastectomía / Cuadrantectomía</td><td class="price-col">S/ 350.00</td></tr>
               </tbody>
             </table>
           </div>
         </section>
-        <section style="margin-bottom:28px;">
+        <section class="js-price-section" style="margin-bottom:28px;">
           <h2>Inmunohistoquímica (IHC)</h2>
           <div class="table-wrap">
             <table class="clinical-table">
@@ -278,5 +286,6 @@
     }
   </script>
   
+  <script src="assets/js/ux.js?v=20261226_w5" defer></script>
 </body>
 </html>
