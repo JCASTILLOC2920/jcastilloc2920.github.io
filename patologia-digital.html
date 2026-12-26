@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patología Digital WSI y Segunda Opinión | JC PATH LAB Lima</title>
-  <meta name="description" content="Visor interactivo de patología digital WSI en alta resolución y servicio de segunda opinión histopatológica del Dr. Josehp Castillo.">
+  <title>Patología Digital WSI y Segunda Opinión | JC PATH LAB</title>
+  <meta name="description" content="Visor de láminas histológicas digitales WSI 40x y segunda opinión patológica en JC PATH LAB.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jcastilloc2920.github.io/patologia-digital.html">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -12,11 +12,10 @@
   <meta name="theme-color" content="#0F3D66">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jcastilloc2920.github.io/patologia-digital.html">
-  <meta property="og:title" content="Patología Digital WSI y Segunda Opinión | JC PATH LAB Lima">
-  <meta property="og:description" content="Visor interactivo de patología digital WSI en alta resolución y servicio de segunda opinión histopatológica del Dr. Josehp Castillo.">
+  <meta property="og:title" content="Patología Digital WSI y Segunda Opinión | JC PATH LAB">
+  <meta property="og:description" content="Visor de láminas histológicas digitales WSI 40x y segunda opinión patológica en JC PATH LAB.">
   <meta property="og:image" content="https://jcastilloc2920.github.io/assets/img/microscopio.webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261226">
-  
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261226_w4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,8 +61,9 @@
     {
       "@type": "Physician",
       "@id": "https://jcastilloc2920.github.io/#director",
-      "name": "Dr. Josehp Castillo",
-      "jobTitle": "Médico Especialista en Anatomía Patológica",
+      "name": "Dr. Josehp Christopher Castillo Cuenca",
+      "alternateName": "Dr. Josehp Castillo",
+      "jobTitle": "Médico Especialista en Anatomía Patológica y Docente Universitario",
       "medicalSpecialty": "Pathology",
       "identifier": [
         {
@@ -107,12 +107,11 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <a href="index.html" class="">Inicio</a>
-          <a href="servicios.html" class="">Servicios</a>
-          <a href="inmunohistoquimica.html" class="">Inmunohistoquímica</a>
-          <a href="patologia-digital.html" class="active">Patología Digital</a>
-          <a href="precios.html" class="">Precios</a>
-          <a href="convenios.html" class="">Convenios</a>
-          <a href="contacto.html" class="">Contacto</a>
+        <a href="servicios.html" class="">Especialidades</a>
+        <a href="inmunohistoquimica.html" class="active">IHQ y Digital</a>
+        <a href="guia-paciente.html" class="">Pacientes</a>
+        <a href="convenios.html" class="">Médicos y Clínicas</a>
+        <a href="contacto.html" class="">Contacto</a>
       </nav>
 
       <div class="nav-actions">
@@ -124,22 +123,27 @@
     </div>
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menú móvil">
       <a href="index.html" class="">Inicio</a>
-      <a href="servicios.html" class="">Servicios</a>
-      <a href="inmunohistoquimica.html" class="">Inmunohistoquímica</a>
-      <a href="patologia-digital.html" class="active">Patología Digital</a>
-      <a href="precios.html" class="">Precios</a>
-      <a href="convenios.html" class="">Convenios</a>
+      <a href="servicios.html" class="">Especialidades</a>
+      <a href="inmunohistoquimica.html" class="active">IHQ y Digital</a>
+      <a href="guia-paciente.html" class="">Pacientes</a>
+      <a href="convenios.html" class="">Médicos y Clínicas</a>
       <a href="contacto.html" class="">Contacto</a>
       <a href="https://jcastilloc2920.github.io/ARCHIVO-DE-REPORTES/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Portal Privado de Informes &rarr;</a>
     </nav>
+  <div class="subnav-strip">
+    <div class="container subnav-inner">
+      <a href="inmunohistoquimica.html" class="">Inmunohistoquímica (Dabbs)</a>
+        <a href="patologia-digital.html" class="active">Patología Digital WSI 40x</a>
+    </div>
+  </div>
   </header>
 
   <main>
     <section class="page-hero">
       <div class="container">
         <span class="badge">Microscopía Digital 40x y Segunda Opinión</span>
-        <h1>Patología Digital y Revisión de Láminas Virtuales</h1>
-        <p class="lead">Explore láminas histopatológicas reales digitalizadas en alta resolución o solicite una segunda opinión médica sobre biopsias y bloques de parafina.</p>
+        <h1>Patología Digital y Láminas Virtuales WSI</h1>
+        <p class="lead">Explore láminas histopatológicas reales digitalizadas en alta resolución o solicite una segunda opinión especializada sobre su biopsia.</p>
       </div>
     </section>
     <section class="section">
@@ -147,31 +151,19 @@
         <div class="wsi-shell">
           <div class="wsi-list">
             <h3>Casos Demostrativos</h3>
-            <button type="button" class="wsi-case-btn active" onclick="loadWsiSlide(0, this)">
-              <img src="assets/wsi/benign_cephalic_histiocytosis_thumb.webp" alt="Histiocitosis Cefálica Benigna">
-              <div><strong>Histiocitosis Cefálica</strong><br><small>Piel facial &bull; H&amp;E</small></div>
-            </button>
-            <button type="button" class="wsi-case-btn" onclick="loadWsiSlide(1, this)">
-              <img src="assets/wsi/dermatophytic_folliculitis_thumb.webp" alt="Foliculitis Dermatofítica">
-              <div><strong>Foliculitis Dermatofítica</strong><br><small>Folículo piloso &bull; H&amp;E</small></div>
-            </button>
-            <button type="button" class="wsi-case-btn" onclick="loadWsiSlide(2, this)">
-              <img src="assets/wsi/lichenoid_purpura_aureus_thumb.webp" alt="Púrpura Pigmentada Liquenoide">
-              <div><strong>Púrpura Liquenoide</strong><br><small>Dermis papilar &bull; H&amp;E</small></div>
-            </button>
-            <button type="button" class="wsi-case-btn" onclick="loadWsiSlide(3, this)">
-              <img src="assets/wsi/tumor_follicular_infundibulum_thumb.webp" alt="Tumor de Infundíbulo Folicular">
-              <div><strong>Infundíbulo Folicular</strong><br><small>Epidermis &bull; H&amp;E</small></div>
-            </button>
+            <button type="button" class="wsi-case-btn active" onclick="loadWsiSlide(0, this)"><img src="assets/wsi/benign_cephalic_histiocytosis_thumb.webp" alt="Histiocitosis Cefálica Benigna"><div><strong>Histiocitosis Cefálica</strong><br><small>Piel facial &bull; H&amp;E</small></div></button>
+            <button type="button" class="wsi-case-btn" onclick="loadWsiSlide(1, this)"><img src="assets/wsi/dermatophytic_folliculitis_thumb.webp" alt="Foliculitis Dermatofítica"><div><strong>Foliculitis Dermatofítica</strong><br><small>Folículo piloso &bull; H&amp;E</small></div></button>
+            <button type="button" class="wsi-case-btn" onclick="loadWsiSlide(2, this)"><img src="assets/wsi/lichenoid_purpura_aureus_thumb.webp" alt="Púrpura Pigmentada Liquenoide"><div><strong>Púrpura Liquenoide</strong><br><small>Dermis papilar &bull; H&amp;E</small></div></button>
+            <button type="button" class="wsi-case-btn" onclick="loadWsiSlide(3, this)"><img src="assets/wsi/tumor_follicular_infundibulum_thumb.webp" alt="Tumor de Infundíbulo Folicular"><div><strong>Infundíbulo Folicular</strong><br><small>Epidermis &bull; H&amp;E</small></div></button>
             <div class="card" style="margin-top:6px;">
               <h3 id="wsiTitle">Histiocitosis Cefálica Benigna</h3>
               <p id="wsiDesc" style="margin:0;font-size:0.9rem;color:var(--text-muted);">Infiltrado dérmico superficial compuesto por histiocitos no-Langerhans con citoplasma eosinófilo y núcleos arriñonados.</p>
             </div>
-            <a href="https://wa.me/51986396733?text=Hola%20Dr.%20Castillo%2C%20deseo%20solicitar%20una%20segunda%20opini%C3%B3n%20o%20revisi%C3%B3n%20en%20patolog%C3%ADa%20digital." target="_blank" rel="noopener" class="btn btn-accent">Solicitar Segunda Opinión</a>
+            <a href="https://wa.me/51986396733?text=Hola%20Dr.%20Castillo%2C%20deseo%20solicitar%20una%20segunda%20opini%C3%B3n%20en%20patolog%C3%ADa%20digital." target="_blank" rel="noopener" class="btn btn-accent">Solicitar Segunda Opinión</a>
           </div>
           <div>
             <div id="osdViewer" class="wsi-canvas"></div>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">Use la rueda del ratón o los controles del visor para acercar, alejar y recorrer la lámina histológica completa.</p>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">Use la rueda del ratón o los controles del visor para acercar y recorrer la lámina digital.</p>
           </div>
         </div>
       </div>
@@ -184,24 +176,25 @@
       <div class="footer-grid">
         <div>
           <h4>JC PATH LAB — Anatomía Patológica</h4>
-          <p>Diagnóstico histopatológico, citología, inmunohistoquímica y patología digital con rigor médico bajo dirección del <strong>Dr. Josehp Castillo</strong> (CMP 56435 | RNE 029091).</p>
+          <p>Diagnóstico histopatológico, citología, inmunohistoquímica y patología digital bajo dirección del <strong>Dr. Josehp Christopher Castillo Cuenca</strong> (CMP 56435 | RNE 029091).</p>
         </div>
         <div>
-          <h4>Servicios</h4>
+          <h4>Pacientes</h4>
           <ul class="footer-links">
-            <li><a href="servicios.html">Biopsias y Citología</a></li>
-            <li><a href="inmunohistoquimica.html">Inmunohistoquímica (Dabbs)</a></li>
-            <li><a href="patologia-digital.html">Patología Digital WSI</a></li>
+            <li><a href="guia-paciente.html">Guía del Paciente</a></li>
+            <li><a href="traductor-informes-biopsia.html">Traductor de Biopsias</a></li>
             <li><a href="precios.html">Precios Referenciales</a></li>
+            <li><a href="https://jcastilloc2920.github.io/ARCHIVO-DE-REPORTES/" target="_blank" rel="noopener">Consultar Informe</a></li>
           </ul>
         </div>
         <div>
-          <h4>Clínicas y Pacientes</h4>
+          <h4>Médicos y Clínicas</h4>
           <ul class="footer-links">
-            <li><a href="convenios.html">Convenios Lab-to-Lab</a></li>
-            <li><a href="https://jcastilloc2920.github.io/ARCHIVO-DE-REPORTES/" target="_blank" rel="noopener">Consultar Informe (Portal)</a></li>
-            <li><a href="https://www.google.com/maps/place/JC+PATH+LABS/@-11.9328717,-77.0871587,17z/data=!3m1!4b1!4m6!3m5!1s0x9105d157402c28f9:0xff48d6143ce3a3a9!8m2!3d-11.932877!4d-77.0845838!16s%2Fg%2F11yvsyxlb0" target="_blank" rel="noopener">Google Maps Oficial</a></li>
-            <li><a href="contacto.html">Sede y Horarios</a></li>
+            <li><a href="servicios.html">Especialidades Patológicas</a></li>
+            <li><a href="inmunohistoquimica.html">Inmunohistoquímica (Dabbs)</a></li>
+            <li><a href="convenios.html">Convenios y Cobertura Perú</a></li>
+            <li><a href="solicitud.html">Solicitud de Estudio</a></li>
+            <li><a href="cv.html">CV Dr. Josehp Castillo</a></li>
           </ul>
         </div>
         <div>
@@ -209,11 +202,12 @@
           <p>Mz M2 Lote 13, Jardines de Chillón, Puente Piedra, Lima, Perú</p>
           <p><strong>Horario:</strong> Lunes a Sábado: 07:30 a. m. – 08:00 p. m.</p>
           <p><strong>WhatsApp:</strong> <a href="https://wa.me/51986396733" target="_blank" rel="noopener">+51 986 396 733</a></p>
+          <p><a href="https://www.google.com/maps/place/JC+PATH+LABS/@-11.9328717,-77.0871587,17z/data=!3m1!4b1!4m6!3m5!1s0x9105d157402c28f9:0xff48d6143ce3a3a9!8m2!3d-11.932877!4d-77.0845838!16s%2Fg%2F11yvsyxlb0" target="_blank" rel="noopener">Google Maps y Reseñas</a></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 JC PATH LAB &mdash; Dr. Josehp Castillo (CMP 56435 | RNE 029091).</span>
-        <span>Atención en Puente Piedra, Lima Norte y recepción de muestras de todo el Perú.</span>
+        <span>&copy; 2026 JC PATH LAB &mdash; Dr. Josehp Christopher Castillo Cuenca (CMP 56435 | RNE 029091).</span>
+        <span>Atención en Puente Piedra, Lima Norte y recepción de muestras de las 25 regiones del Perú.</span>
       </div>
     </div>
   </footer>
@@ -245,14 +239,7 @@
     var osd = null;
     function initOsd() {
       if (typeof OpenSeadragon === 'undefined') return;
-      osd = OpenSeadragon({
-        id: 'osdViewer',
-        prefixUrl: 'vendor/openseadragon/images/',
-        showNavigationControl: true,
-        maxZoomPixelRatio: 3.5,
-        visibilityRatio: 1.0,
-        constrainDuringPan: true
-      });
+      osd = OpenSeadragon({ id: 'osdViewer', prefixUrl: 'vendor/openseadragon/images/', showNavigationControl: true, maxZoomPixelRatio: 3.5, visibilityRatio: 1.0, constrainDuringPan: true });
       osd.open({ type: 'image', url: WSI_CASES[0].url, buildPyramid: false });
     }
     function loadWsiSlide(idx, btn) {
