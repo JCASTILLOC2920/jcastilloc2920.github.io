@@ -55,8 +55,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   z-index: 40;
   background: rgba(255, 255, 255, 0.98);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-}
+  background-color: rgba(255, 255, 255, 0.97);
+  }
 .nav-wrap {
   display: flex;
   align-items: center;
@@ -598,4 +598,52 @@ details.faq-item .faq-ans {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* F12_PRO_UX_ANIM_TOUCH */
+a, button, .btn, [role="tab"], .nav-links a, .mobile-nav a {
+  min-height: 44px;
+  min-width: 44px;
+}
+.nav-links a, .btn, [role="tab"], .chip, .badge-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 12px;
+}
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+@keyframes jcPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.72; }
+}
+.is-open .status-dot {
+  animation: jcPulseDot 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up, .card, .is-open .status-dot {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 768px) {
+  body { overflow-x: hidden; }
+  .container { padding-inline: 16px; }
+  img { max-width: 100%; height: auto; }
 }

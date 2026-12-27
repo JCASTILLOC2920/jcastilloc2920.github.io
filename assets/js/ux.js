@@ -1,6 +1,28 @@
 (function () {
   'use strict';
 
+
+  function initScrollReveal() {
+    var els = document.querySelectorAll('.card, section h2, .hero-actions, .kpi-grid > div, .timeline-item');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    els.forEach(function (el) {
+      el.classList.add('reveal-up');
+      obs.observe(el);
+    });
+  }
+
   function updateLabStatus() {
     var badges = document.querySelectorAll('.js-lab-status');
     if (!badges.length) return;
@@ -165,6 +187,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     updateLabStatus();
+    initScrollReveal();
     setInterval(updateLabStatus, 60000);
     initTabs();
     initPriceFilter();
