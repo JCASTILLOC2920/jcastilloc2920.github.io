@@ -2,6 +2,20 @@
   'use strict';
 
 
+
+  function initScrollProgress() {
+    if (document.querySelector('.jc-scroll-progress')) return;
+    var bar = document.createElement('div');
+    bar.className = 'jc-scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var max = (h.scrollHeight - h.clientHeight) || 1;
+      bar.style.width = Math.min(100, Math.round((h.scrollTop / max) * 100)) + '%';
+    }, { passive: true });
+  }
+
   function initScrollReveal() {
     var els = document.querySelectorAll('.card, section h2, .hero-actions, .kpi-grid > div, .timeline-item');
     if (!els.length) return;
@@ -188,6 +202,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     updateLabStatus();
     initScrollReveal();
+    initScrollProgress();
     setInterval(updateLabStatus, 60000);
     initTabs();
     initPriceFilter();

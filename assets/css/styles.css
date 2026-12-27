@@ -647,3 +647,25 @@ a, button, .btn, [role="tab"], .nav-links a, .mobile-nav a {
   .container { padding-inline: 16px; }
   img { max-width: 100%; height: auto; }
 }
+
+/* F15_VISUAL_PRO */
+.jc-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #0F4C81 0%, #0284C7 100%);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+.card {
+  border-top: 3px solid #0F4C81;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+.card:hover {
+  box-shadow: 0 12px 24px rgba(15, 76, 129, 0.12);
+}
+.hero-badge, .eyebrow {
+  letter-spacing: 0.04em;
+}
