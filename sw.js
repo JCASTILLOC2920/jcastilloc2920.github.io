@@ -1,5 +1,5 @@
 // Service Worker limpiador de cachés legadas - JC PATH LAB
-const CLEAN_TAG = 'jcpathlab-clean-20261227-f16';
+const CLEAN_TAG = 'jcpathlab-clean-20261227-f17';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

@@ -943,3 +943,63 @@ body {
   .tabs-bar { display: flex; width: 100%; }
   .tab-btn { flex: 1 1 auto; }
 }
+
+
+/* F17_CONTRAST_Y_ANIM */
+.hero .card {
+  color: #0F172A;
+}
+.hero .card p,
+.hero .card li {
+  color: #334155;
+}
+.hero .card .badge {
+  background: #E6FBF8;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+}
+.hero .card-highlight-blue .badge {
+  background: #EFF6FF;
+  color: #0B3559;
+  border: 1px solid #BFDBFE;
+}
+.hero .card .btn-outline {
+  color: #0B3559;
+  border-color: #CBD5E1;
+  background: #F8FAFC;
+}
+.hero .card .btn-outline:hover {
+  background: #EFF6FF;
+  border-color: #0B3559;
+}
+
+/* Animacion sutil de imagen (Ken Burns GPU + hover zoom) sin perder nitidez */
+@keyframes jcKenBurns {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.045) translate3d(0, -2px, 0); }
+}
+.hero-photo-card {
+  overflow: hidden;
+}
+.hero-photo-card img {
+  animation: jcKenBurns 14s ease-in-out infinite;
+  will-change: transform;
+}
+.card-media {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.card-media img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.card:hover .card-media img {
+  transform: scale(1.045);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-card img, .card-media img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
