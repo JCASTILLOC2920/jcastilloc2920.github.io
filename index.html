@@ -113,6 +113,51 @@
   ]
 }
   </script>
+<style id="jc-suizo-animado-v1">
+  :root {
+    --jc-navy: #0B1120;
+    --jc-surface: #0F172A;
+    --jc-cobalt: #0284C7;
+    --jc-emerald: #10B981;
+    --jc-text: #F8FAFC;
+  }
+  @keyframes jcFadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes jcPulseGlow {
+    0%, 100% { box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35); }
+    50% { box-shadow: 0 6px 24px rgba(16, 185, 129, 0.55); }
+  }
+  .jc-reveal, main section, .hero, .card, .service-card {
+    animation: jcFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  a.btn, button, .cta-btn, .btn-primary, .btn-whatsapp, [class*="btn"] {
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.18s ease !important;
+    will-change: transform;
+  }
+  a.btn:hover, button:hover, .cta-btn:hover, .btn-primary:hover, .btn-whatsapp:hover, [class*="btn"]:hover {
+    transform: translateY(-2px) scale(1.02) !important;
+    filter: brightness(1.07) !important;
+    box-shadow: 0 8px 22px rgba(2, 132, 199, 0.38) !important;
+  }
+  a.btn:active, button:active, .cta-btn:active, .btn-primary:active, .btn-whatsapp:active, [class*="btn"]:active {
+    transform: translateY(0) scale(0.97) !important;
+  }
+  .cta-primary, .btn-primary {
+    animation: jcPulseGlow 3.2s ease-in-out infinite;
+  }
+  .card, .service-card {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+  }
+  .card:hover, .service-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 14px 30px rgba(2, 6, 23, 0.32) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
 <body>
   <div class="topbar">
