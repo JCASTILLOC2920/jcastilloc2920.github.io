@@ -1003,3 +1003,73 @@ body {
     transform: none !important;
   }
 }
+
+/* === SWISS_MEDICAL_GPU_ANIMATIONS_20261231 === */
+@keyframes jcHeroEnter {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes jcWaSoftPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.42); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hero-copy,
+  .hero .hero-content,
+  .page-hero .container {
+    animation: jcHeroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .card,
+  .faq-item,
+  .kpi-grid > div,
+  .timeline-item {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.26s ease,
+                opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card:hover,
+  .kpi-grid > div:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline,
+  .wa-float,
+  #backToTop {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.2s ease,
+                background-color 0.2s ease;
+  }
+
+  .btn:hover,
+  .btn-primary:hover,
+  .btn-outline:hover,
+  .wa-float:hover,
+  #backToTop:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .btn:active,
+  .btn-primary:active,
+  .btn-outline:active,
+  .wa-float:active {
+    transform: scale(0.97);
+  }
+
+  .wa-float {
+    animation: jcWaSoftPulse 2.8s infinite;
+  }
+
+  tbody tr {
+    transition: background-color 0.16s ease;
+  }
+}
